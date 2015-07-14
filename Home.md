@@ -7,19 +7,21 @@ There are two versions of the code:
 * currently developed Python/C++ version in PyProbe_nonOrtho ( branch **master** )
 * Legacy fortran version in SHTM_springTip2, ( branch **fortran** ) , details about this version are described [here](http://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_model) 
 
-# Code structure ( C++ & Python version )
+# C++ & Python version
+
+## Code structure 
 
 The code is divided into Python and C++, where performance intensive computations are done in C++ and python is used as convenient scripting interface for doing tasks like file I/O, plotting, memory management. For binding of Python and C++ is used python [ctypes] (https://docs.python.org/2/library/ctypes.html) library. 
 
-dependencies:
+### dependencies:
 * **C++** : g++ ( tested with g++ (Ubuntu 4.8.1-2ubuntu1~12.04) 4.8.1 ),  
 * **Python** : python ( 2.7.3 ), numpy (1.9.2), matplotlib ( 1.4.3 ), ctypes ( 1.1.0 )
 
-C++ source:
+### C++ source:
 * `ProbeParticle.cpp` - implementation of all performance intensive ProbeParticle model as dynamic library which can be called dynamically from python.
 * `Vec3.cpp`,`Mat3.cpp`  math subroutines for operations with 3D vectors and metrices
 
-Python source:
+### Python source:
 * `ProbeParticle.py` - Interface between C++ core and python ising C-types. Here are also defined some python rutines like: 
 * * conversion from Force to frequency shift ( `Fz2df` ), 
 * * evaluation of Lenard-Jones coeffitints ( `getAtomsLJ` ), 
