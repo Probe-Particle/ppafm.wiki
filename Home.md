@@ -3,10 +3,36 @@
 
 This is implementation of efficient and simple model for simulation of High-resolution atomic force microscopy (AFM), scanning probe microscopy (STM) and inelastic tunneling microscopy (IETS) images using classical forcefileds.
 
-There are two versions of the code - 
+There are two versions of the code:
+* currently developed Python/C++ version in PyProbe_nonOrtho ( branch **master** )
+* Legacy fortran version in SHTM_springTip2, ( branch **fortran** ) , details about this version are described [here](http://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_model) 
 
-currently developed Python/C++ version in PyProbe_nonOrtho 
-Legacy fortran version in SHTM_springTip2
+# Code structure ( C++ & Python version )
+
+The code is divided into Python and C++, where performance intensive computations are done in C++ and python is used as convenient scripting interface for doing tasks like file I/O, plotting, memory management. For binding of Python and C++ is used python [ctypes] (https://docs.python.org/2/library/ctypes.html) library. 
+
+dependencies:
+* **C++** : g++ ( tested with g++ (Ubuntu 4.8.1-2ubuntu1~12.04) 4.8.1 ),  
+* **Python** : python ( 2.7.3 ), numpy (1.9.2), matplotlib ( 1.4.3 ), ctypes ( 1.1.0 )
+
+C++ source:
+* ProbeParticle.cpp - implementation of all performance intensive ProbeParticle model as dynamic library which can be called dynamically from python.
+* Vec3.cpp,Mat3.cpp  math subroutines for operations with 3D vectors and metrices
+
+Python source:
+* ProbeParticle.py - Interface between C++ core and python ising C-types. Here are also defined some python rutines like: 
+* * conversion from Force to frequency shift ( `Fz2df` ), 
+* * evaluation of Lenard-Jones coeffitints ( `getAtomsLJ` ), 
+* * copy sample geometry to simulate periodic boundary condition ( `PBCAtoms` ),
+* * automatic setup of imagining area acroding to geometry of nonperiodic sample ( `autoGeom` ),   
+* * and default parameters of simulation ( `params` ) with subroutine to read this parameters from a file ( `loadParams` )
+* test2.py, testServer2.py - two examples of python scripts with run actual computations using ProbeParticle library. The idea is that this files can be modified by user to match particular task.  
+
+
+
+
+
+
   
 ### References
 
