@@ -9,7 +9,7 @@ There are two versions of the code:
 
 # C++ & Python version
 
-# How it works
+## How it works
 
 The code consider basically tree types of interaction between tip ( PP particle) and sample.
 * Pauli-repulsion ( currently approximated by repulsive part of Lenard-Jones potential `r^-12` )
