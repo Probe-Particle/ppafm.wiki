@@ -5,7 +5,7 @@ This is implementation of efficient and simple model for simulation of High-reso
 
 There are two versions of the code:
 * currently developed Python/C++ version in PyProbe_nonOrtho ( branch **master** )
-* Legacy fortran version in SHTM_springTip2, ( branch **fortran** ) , details about this version are described [here](http://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_model) 
+* Legacy fortran version in SHTM_springTip2, ( branch **fortran** ) , details about this version are described [here](http://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_model) ( NOTE: only in this legacy version is currently implemented dynamical matrix computation of vibrational frequency used for IETS imagining )
 
 # C++ & Python version
 
