@@ -72,7 +72,7 @@ Rs       = np.array([atoms[1],atoms[2],atoms[3]]);
 iZs      = np.array( atoms[0])
 ```
 
-In case of non-periodic samples ( such as single molecule ) it is more conveninent let program build proper sampling and scanning box arround the molecule, instead of defining the super-lattice verctors. This can be done by calling `PP.autoGeom( fitCell=True )` function like this:  
+The size and shape of sampling and scanning grid is normally set by parameters `PP.params['gridA']`,`'gridB','gridC','scanMin','scanMax'`. However, in case of non-periodic samples ( such as single molecule ) it is more conveninent let program build proper sampling and scanning box around the molecule, instead of defining the super-lattice verctors. This can be done by calling `PP.autoGeom( fitCell=True )` function like this:  
 
 Before the simulation the geometry of molecule should be shifted to proper position with respect to sampling grid. The shift of the molecule can be set either manually in `PP.params['moleculeShift' ]`, or let program set this parameter automatically using `PP.autoGeom( shiftXY=True )`. 
 
