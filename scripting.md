@@ -88,3 +88,92 @@ gridN = PP.params['gridN']
 
 FF   = np.zeros( (gridN[2],gridN[1],gridN[0],3) )
 ```
+
+### Sample Lenard-Jones and electrostatic potential
+
+```
+PP.setFF( FF, cell  )
+PP.setFF_Pointer( FF )
+PP.getLenardJonesFF( Rs, C6, C12 )
+
+plt.figure(figsize=( 5*nslice,5 )); plt.title( ' FF LJ ' )
+for i in range(nslice):
+	plt.subplot( 1, nslice, i+1 )
+	plt.imshow( FF[i,:,:,2], origin='image', interpolation='nearest' )
+
+
+withElectrostatics = ( abs( PP.params['charge'] )>0.001 )
+if withElectrostatics: 
+	print " # =========== Sample Coulomb "
+	FFel = np.zeros( np.shape( FF ) )
+	CoulombConst = -14.3996448915;  # [ e^2 eV/A ]
+	Qs *= CoulombConst
+	#print Qs
+	PP.setFF_Pointer( FFel )
+	PP.getCoulombFF ( Rs, Qs )
+	plt.figure(figsize=( 5*nslice,5 )); plt.title( ' FFel ' )
+	for i in range(nslice):
+		plt.subplot( 1, nslice, i+1 )
+		plt.imshow( FFel[i,:,:,2], origin='image', interpolation='nearest' )
+	FF += FFel*PP.params['charge']
+	PP.setFF_Pointer( FF )
+	del FFel
+
+plt.figure(figsize=( 5*nslice,5 )); plt.title( ' FF total ' )
+for i in range(nslice):
+	plt.subplot( 1, nslice, i+1 )
+	plt.imshow( FF[i,:,:,2], origin='image', interpolation='nearest' )
+```
+
+### 3D-Scan with ProbeParticle relaxation
+
+for ix,x in enumerate( xTips  ):
+	print "relax ix:", ix
+	rTips[:,0] = x
+	for iy,y in enumerate( yTips  ):
+		rTips[:,1] = y
+		itrav = PP.relaxTipStroke( rTips, rs, fs ) / float( len(zTips) )
+		fzs[:,iy,ix] = fs[:,2].copy()
+		#print itrav
+		#if itrav > 100:
+		#	print " bad convergence > %i iterations per pixel " % itrav
+		#	print " exiting "
+		#	break
+
+### 3D-Scan with ProbeParticle relaxation
+
+
+
+
+
+
+### convert Fz -> df 
+
+```
+dfs = PP.Fz2df( fzs, dz = dz, k0 = PP.params['kCantilever'], f0=PP.params['f0Cantilever'], n=int(PP.params['Amplitude']/dz) )
+```
+
+### Plot results of relaxed 3D-scan
+
+```
+print " # ============  Plot Relaxed Scan 3D "
+
+#slices = range( PP.params['plotSliceFrom'], PP.params['plotSliceTo'], PP.params['plotSliceBy'] )
+#print "plotSliceFrom, plotSliceTo, plotSliceBy : ", PP.params['plotSliceFrom'], PP.params['plotSliceTo'], PP.params['plotSliceBy']
+#print slices 
+#nslice = len( slices )
+
+slices = range( 0, len(dfs) )
+
+for ii,i in enumerate(slices):
+	print " plotting ", i
+	plt.figure( figsize=( 10,10 ) )
+	plt.imshow( dfs[i], origin='image', interpolation=PP.params['imageInterpolation'], cmap=PP.params['colorscale'], extent=extent )
+	z = zTips[i] - PP.params['moleculeShift' ][2]
+	plt.colorbar();
+	plt.xlabel(r' Tip_x $\AA$')
+	plt.ylabel(r' Tip_y $\AA$')
+	plt.title( r"df Tip_z = %2.2f $\AA$" %z  )
+	plt.savefig( 'df_%3i.png' %i, bbox_inches='tight' )
+```
+
