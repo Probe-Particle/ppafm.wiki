@@ -44,7 +44,6 @@ params={
 'charge':      0.00,
 'r0Probe'  :  np.array( [ 0.00, 0.00, 4.00] ),
 'stiffness':  np.array( [ 0.5,  0.5, 20.00] ),
-
 'scanStep': np.array( [ 0.10, 0.10, 0.10] ),
 'scanMin': np.array( [   0.0,     0.0,    5.0 ] ),
 'scanMax': np.array( [  20.0,    20.0,    8.0 ] ),
@@ -59,19 +58,25 @@ params={
 }
 ```
 
-
-An alternative way is to load the parameters from a file using `PP.loadParams`.
-
-This should be done before all other operations ( like allocation of  )
-
+An alternative way is to load the parameters from a file using `PP.loadParams`. This should be done before all other operations ( like definition and allocation of sampling and scanning grid )
 
 ```
 PP.loadParams( 'params.ini' ) # load parametes from ini file
+```
 
+Then we should define system geometry ( positions of atoms and it types )
+
+```
 atoms    = basUtils.loadAtoms('input.xyz', elements.ELEMENT_DICT )
 Rs       = np.array([atoms[1],atoms[2],atoms[3]]);  
 iZs      = np.array( atoms[0])
+```
 
+In case of non-periodic samples ( such as single molecule ) it is more conveninent let program build proper sampling and scanning box arround the molecule, instead of defining the super-lattice verctors. This can be done by calling `PP.autoGeom( fitCell=True )` function like this:  
+
+Before the simulation the geometry of molecule should be shifted to proper position with respect to sampling grid. The shift of the molecule can be set either manually in `PP.params['moleculeShift' ]`, or let program set this parameter automatically using `PP.autoGeom( shiftXY=True )`. 
+
+```
 if not PP.params['PBC' ]:
 	PP.autoGeom( Rs, shiftXY=True,  fitCell=True,  border=3.0 )
 
@@ -79,14 +84,24 @@ Rs[0] += PP.params['moleculeShift' ][0]          # shift molecule so that we sam
 Rs[1] += PP.params['moleculeShift' ][1]          
 Rs[2] += PP.params['moleculeShift' ][2]          
 Rs     = np.transpose( Rs, (1,0) ).copy() 
+```
 
-Qs = np.array( atoms[4] )
 
+
+```
 if PP.params['PBC' ]:
 	iZs,Rs,Qs = PP.PBCAtoms( iZs, Rs, Qs, avec=PP.params['gridA'], bvec=PP.params['gridB'] )
 ```
 
+beside the geometry (position of atoms) the sample properties are defined also by parameters of this atoms,such as Lenard-Jones parameters and charge. In principle it is possible to set parameters (C6,C12 and Q ) of each atom independently by hand (it is just array of numbers). However, more convenient way is to read it from file of L-J parameters by `PP.loadSpecies` for each atom type and set the the parameters for each atom instance by `PP.getAtomsLJ`. Charges for pairwise pointcharge Coulomb interaction are read from 5-th column of geometry file. 
 
+**NOTE:** it is important to do this step after the multiplication of periodic images to neighboring cells. 
+
+```
+Qs       = np.array( atoms[4] )
+FFparams = PP.loadSpecies        ( 'atomtypes.ini'  )
+C6,C12   = PP.getAtomsLJ( PP.params['probeType'], iZs, FFparams )
+```
 
 
 ### Define and allocate arrays   
