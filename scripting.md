@@ -1,3 +1,8 @@
+
+### Examples
+
+Example of python scripts which setup simulation, run it, and plot results are can be seen in `test2.py` and `testServer2.py` files. Here we provide overview of various operations done in this example scripts with a bit more detailed explanation than just inline-comments within the script code.
+
 ### import common libraries
 
 ```
@@ -9,6 +14,8 @@ import basUtils
 ```
 
 ### load  ProbeParticle library
+
+C++ part of ProbeParticle library  ( `ProbeParticle.cpp` ) is compiled into `ProbeParticle_lib.so` binary dynamic library. If we do any change in C++ code, we have to recompile the library. This is done automatically during call of `import  ProbeParticle` if the file `ProbeParticle_lib.so` is not pressent in the directory. So, If we want force recompilation of the C++ dynamic library, we just delelete the library. This can be done e.g. like this: 
 
 ```
 def makeclean( ):
@@ -22,6 +29,41 @@ import  ProbeParticle as PP
 ```
 
 ### setup system and simulation parameters
+
+One way to change simulation parameters is to change the default dictionary `PP.params`. Which is by default e.g. defined like this:
+
+```
+params={
+'PBC': False,
+'gridN':       np.array( [ 150,     150,   50   ] ).astype(np.int32),
+'gridA':       np.array( [ 12.798,  -7.3889,  0.00000 ] ),
+'gridB':       np.array( [ 12.798,   7.3889,  0.00000 ] ),
+'gridC':       np.array( [      0,        0,      5.0 ] ),
+'moleculeShift':  np.array( [  0.0,      0.0,    -2.0 ] ),
+'probeType':   8,
+'charge':      0.00,
+'r0Probe'  :  np.array( [ 0.00, 0.00, 4.00] ),
+'stiffness':  np.array( [ 0.5,  0.5, 20.00] ),
+
+'scanStep': np.array( [ 0.10, 0.10, 0.10] ),
+'scanMin': np.array( [   0.0,     0.0,    5.0 ] ),
+'scanMax': np.array( [  20.0,    20.0,    8.0 ] ),
+'kCantilever'  :  1800.0, 
+'f0Cantilever' :  30300.0,
+'Amplitude'    :  1.0,
+'plotSliceFrom':  16,
+'plotSliceTo'  :  22,
+'plotSliceBy'  :  1,
+'imageInterpolation': 'nearest',
+'colorscale'   : 'gray',
+}
+```
+
+
+An alternative way is to load the parameters from a file using `PP.loadParams`.
+
+This should be done before all other operations ( like allocation of  )
+
 
 ```
 PP.loadParams( 'params.ini' ) # load parametes from ini file
@@ -127,6 +169,7 @@ for i in range(nslice):
 
 ### 3D-Scan with ProbeParticle relaxation
 
+```
 for ix,x in enumerate( xTips  ):
 	print "relax ix:", ix
 	rTips[:,0] = x
@@ -134,17 +177,7 @@ for ix,x in enumerate( xTips  ):
 		rTips[:,1] = y
 		itrav = PP.relaxTipStroke( rTips, rs, fs ) / float( len(zTips) )
 		fzs[:,iy,ix] = fs[:,2].copy()
-		#print itrav
-		#if itrav > 100:
-		#	print " bad convergence > %i iterations per pixel " % itrav
-		#	print " exiting "
-		#	break
-
-### 3D-Scan with ProbeParticle relaxation
-
-
-
-
+```
 
 
 ### convert Fz -> df 
@@ -176,4 +209,3 @@ for ii,i in enumerate(slices):
 	plt.title( r"df Tip_z = %2.2f $\AA$" %z  )
 	plt.savefig( 'df_%3i.png' %i, bbox_inches='tight' )
 ```
-
