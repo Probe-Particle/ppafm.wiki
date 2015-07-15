@@ -42,7 +42,7 @@ Qs = np.array( atoms[4] )
 
 if PP.params['PBC' ]:
 	iZs,Rs,Qs = PP.PBCAtoms( iZs, Rs, Qs, avec=PP.params['gridA'], bvec=PP.params['gridB'] )
-
+```
 
 
 
