@@ -1,7 +1,9 @@
 
 ### Examples
 
-Example of python scripts which setup simulation, run it, and plot results are can be seen in `test2.py` and `testServer2.py` files. Here we provide overview of various operations done in this example scripts with a bit more detailed explanation than just inline-comments within the script code.
+Example of python scripts which setup simulation, run it, and plot results are can be seen in `test2.py` and `testServer2.py` files. 
+
+Here we provide overview of various operations done in this example scripts with a bit more detailed explanation than just inline-comments within the script code. The topics and are discussed in order in which are done in the example the script `test2.py`. The **order** of operations is sometimes important ( e.g. you cannot allocate grid until you set it's size, you cannot do scan until you sample forcefiled etc. ) 
 
 ### import common libraries
 
@@ -86,14 +88,14 @@ Rs[2] += PP.params['moleculeShift' ][2]
 Rs     = np.transpose( Rs, (1,0) ).copy() 
 ```
 
-
+If we used periodic boundary condition, it is necessary to multiply geometry of sample to neighboring unit cells. There is automatic procedure `PP.PBCAtoms()` to do that.
 
 ```
 if PP.params['PBC' ]:
 	iZs,Rs,Qs = PP.PBCAtoms( iZs, Rs, Qs, avec=PP.params['gridA'], bvec=PP.params['gridB'] )
 ```
 
-beside the geometry (position of atoms) the sample properties are defined also by parameters of this atoms,such as Lenard-Jones parameters and charge. In principle it is possible to set parameters (C6,C12 and Q ) of each atom independently by hand (it is just array of numbers). However, more convenient way is to read it from file of L-J parameters by `PP.loadSpecies` for each atom type and set the the parameters for each atom instance by `PP.getAtomsLJ`. Charges for pairwise pointcharge Coulomb interaction are read from 5-th column of geometry file. 
+Beside the geometry (position of atoms) the sample properties are defined also by parameters of this atoms,such as Lenard-Jones parameters and charge. In principle it is possible to set parameters (C6,C12 and Q ) of each atom independently by hand (it is just array of numbers). However, more convenient way is to read it from file of L-J parameters by `PP.loadSpecies()` for each atom type and set the the parameters for each atom instance by `PP.getAtomsLJ()`. Charges for pairwise pointcharge Coulomb interaction are read from 5-th column of geometry file. 
 
 **NOTE:** it is important to do this step after the multiplication of periodic images to neighboring cells. 
 
