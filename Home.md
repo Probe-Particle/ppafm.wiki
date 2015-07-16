@@ -12,7 +12,8 @@ There are two versions of the code:
 # C++ & Python version
 
 ## Examples of results
-![Example of Simulated (right) and experimental (left) High resolution AFM image of self assembled monolayer of PTCDA molecules on Ag(111) surface with Xe tip ( at liquid helium temperature with collibry senzor )](https://github.com/ProkopHapala/ProbeParticleModel/blob/wiki/IMG/PTCDA.png)
+![](https://github.com/ProkopHapala/ProbeParticleModel/blob/wiki/IMG/PTCDA.png)
+_Example of Simulated (right) and experimental (left) High resolution AFM image of self assembled monolayer of PTCDA molecules on Ag(111) surface with Xe tip ( at liquid helium temperature with collibry senzor )_
 
 
 ## How it works
