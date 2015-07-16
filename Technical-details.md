@@ -10,7 +10,7 @@ There are several non-intuitive hits about definition of coordinete system in th
 
 Overview of relative position of various points in space is schematically illustrate on following image: 
 
-![](https://github.com/ProkopHapala/ProbeParticleModel/blob/wiki/IMG/WebPPC_lateral_alignment_nonPBC.png)
+![](https://github.com/ProkopHapala/ProbeParticleModel/blob/wiki/IMG/WebPPC_vertical_alignment.png)
 
 #### Lateral alignment
 
@@ -18,4 +18,4 @@ For **periodic systems** ( `PBC=true` ) the lateral position of sample is taken 
 
 However, for **non-periodic system** it is convenient to use automatic routine `PP.autoGeom`. This routine will make a bounding box around the sample ( according to min an max coordinates of atoms ), and add some border (by default 3.0 Angstroem ) and than shift the molecule in the center of that box. The result should be aligned like this:
 
-![](https://github.com/ProkopHapala/ProbeParticleModel/blob/wiki/IMG/WebPPC_vertical_alignment.png)
+![](https://github.com/ProkopHapala/ProbeParticleModel/blob/wiki/IMG/WebPPC_lateral_alignment_nonPBC.png)
