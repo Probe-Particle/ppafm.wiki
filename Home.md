@@ -25,7 +25,9 @@ The C++ part of code is automatically recompiled every time you import the libra
    
 #### Examples
 
-In `https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples` there are 4 examples which should run out-of-the-box unre LINUX just by running `run.sh` bash script. 
+We have prepared a few `[examples](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples)` which should run out-of-the-box under LINUX just by running `run.sh` bash script. This include 
+ - very simple and fast calculation of [Graphene with nitrogen defects](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/Graphene) using point-charge model of electrostatics 
+ - And a bit more sophisticated calculation of monolayer of PTCDA molecule on Ag111 with DFT Hartree potential as input. The Hartree potential in `LOCPOT.xsf` is downloaded automatically by `wget` from our hosting.
 
 #### Running calculations
 
