@@ -25,7 +25,11 @@ The C++ part of code is automatically recompiled every time you import the libra
    
 #### Examples
 
-In `https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples` there are 4 examples which should run out-of-the-box unre LINUX just by running `run.sh` bash script. As you can see from the content of the directories 2 input files are required:
+In `https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples` there are 4 examples which should run out-of-the-box unre LINUX just by running `run.sh` bash script. 
+
+#### Running calculations
+
+As you can see from the content of the directories 2 input files are required:
   1. `params.ini` which contains input parameters of simulation
   2. `*.xyz` which contains input atomistic geometry (first column atom type, followed by 3 collumns of x,y,z cartesian coordinates of the atom, followed by optinal column of atomic charges ) ... [see example](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/examples/Graphene/Gr6x6N3hole.xyz)   
      - In more sophisticated calculations you can use Hartree potential from DFT calculation instead of atomic charges, in this situation both the atomic geometry can be read from single '*.xsf' file as can be seen in `https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree`
