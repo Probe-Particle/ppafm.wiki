@@ -3,8 +3,45 @@
 
 This is implementation of efficient and simple model for simulation of High-resolution atomic force microscopy (AFM), scanning probe microscopy (STM) and inelastic tunneling microscopy (IETS) images using classical forcefileds.
 
-There are two versions of the code:
-* currently developed Python/C++ version in PyProbe_nonOrtho ( branch **master** )
+The code has a form of python module which imports C/C++ library. This way it should be very friendly to any further development and integration to other projects.
+
+## Quick start
+
+#### Interactive web-page
+
+The quick essence of the simulation (without downloading, installation and compilation) can be seen from our [web-page](http://nanosurf.fzu.cz/ppr/). However computational power is limited and this server is not guarantied to work all time.
+
+#### Instalation and Compilation
+
+The code depend only on `Python 2.7` with standard `numpy` and `matplotlib` modules and `g++` compiler ( if you use different C/C++ compiler it should be possible but you should edit [makefile](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/cpp/Makefile) ). Otherwise it is completely self-contained. 
+
+The code is developed and tested on LINUX. Installation on Windows or OSX should be also possible using `minGW`, but it is not tested and covered in our documentation.
+
+The C++ part of code is automatically recompiled every time you import the library in python. This makes debugging easier since you are sure you work with up-to-date C++ code. On the other hand is may cause some problem for Windows or OSX. In case you need to switch it off please edit corresponding [cpp_utils.make() procedure](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/cpp_utils.py)
+   
+
+#### Examples
+
+In `https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples` there are 4 examples which should run out-of-the-box unre LINUX just by running `run.sh` bash script. As you can see from the content of the directories 2 input files are required:
+  1. `params.ini` which contains input parameters of simulation
+  2. `*.xyz` which contains input atomistic geometry (first column atom type, followed by 3 collumns of x,y,z cartesian coordinates of the atom, followed by optinal column of atomic charges ) ... [see example](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/examples/Graphene/Gr6x6N3hole.xyz)   
+     - In more sophisticated calculations you can use Hartree potential from DFT calculation instead of atomic charges, in this situation both the atomic geometry can be read from single '*.xsf' file as can be seen in `https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree` 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 * Legacy fortran version in SHTM_springTip2, ( branch **fortran** ) , details about this version are described [here](http://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_model) ( NOTE: only in this legacy version is currently implemented dynamical matrix computation of vibrational frequency used for IETS imagining )
 
 
