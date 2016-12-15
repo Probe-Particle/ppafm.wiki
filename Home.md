@@ -1,9 +1,9 @@
 
 # Probe Particle Model
 
-This is implementation of efficient and simple model for simulation of High-resolution atomic force microscopy (AFM), scanning probe microscopy (STM) and inelastic tunneling microscopy (IETS) images using classical forcefileds.
+This is implementation of efficient and simple model for simulation of High-resolution atomic force microscopy (AFM), scanning probe microscopy (STM) and inelastic tunneling microscopy (IETS) images using classical forcefields.
 
-The code has a form of python module which imports C/C++ library. This way it should be very friendly to any further development and integration to other projects.
+The code has a form of python module which imports C/C++ library using `ctypes`. This way it should be very friendly to any further development and integration to other projects.
 
 ## Quick start
 
@@ -11,7 +11,11 @@ The code has a form of python module which imports C/C++ library. This way it sh
 
 The quick essence of the simulation (without downloading, installation and compilation) can be seen from our [web-page](http://nanosurf.fzu.cz/ppr/). However computational power is limited and this server is not guarantied to work all time.
 
-#### Instalation and Compilation
+#### Installation & Compilation
+
+Simply clone the the gihub repository using 
+
+`> git clone https://github.com/ProkopHapala/ProbeParticleModel.git` 
 
 The code depend only on `Python 2.7` with standard `numpy` and `matplotlib` modules and `g++` compiler ( if you use different C/C++ compiler it should be possible but you should edit [makefile](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/cpp/Makefile) ). Otherwise it is completely self-contained. 
 
@@ -19,13 +23,30 @@ The code is developed and tested on LINUX. Installation on Windows or OSX should
 
 The C++ part of code is automatically recompiled every time you import the library in python. This makes debugging easier since you are sure you work with up-to-date C++ code. On the other hand is may cause some problem for Windows or OSX. In case you need to switch it off please edit corresponding [cpp_utils.make() procedure](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/cpp_utils.py)
    
-
 #### Examples
 
 In `https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples` there are 4 examples which should run out-of-the-box unre LINUX just by running `run.sh` bash script. As you can see from the content of the directories 2 input files are required:
   1. `params.ini` which contains input parameters of simulation
   2. `*.xyz` which contains input atomistic geometry (first column atom type, followed by 3 collumns of x,y,z cartesian coordinates of the atom, followed by optinal column of atomic charges ) ... [see example](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/examples/Graphene/Gr6x6N3hole.xyz)   
-     - In more sophisticated calculations you can use Hartree potential from DFT calculation instead of atomic charges, in this situation both the atomic geometry can be read from single '*.xsf' file as can be seen in `https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree` 
+     - In more sophisticated calculations you can use Hartree potential from DFT calculation instead of atomic charges, in this situation both the atomic geometry can be read from single '*.xsf' file as can be seen in `https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree`
+
+As you can see in [run.sh](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/examples/Graphene/run.sh) the calculation is composed of 3 independent steps:
+ 1. Calculation of Lennard-Jones and Electrostatic forcefield over sample. This is done running script
+```python generateLJFF.py -i Gr6x6N3hole.xyz -q``` 
+if you use point-charge electrostatics model or by running
+```
+python generateElFF.py -i LOCPOT.xsf
+python generateLJFF.py -i LOCPOT.xsf
+```
+if you have Hartree potential and geometry stored in LOCPOT.xsf file ( it can be generated eg from [VASP](https://www.vasp.at/) using [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html) utility.
+
+Output `FFLJ_?.xsf` is x,y,z component of Lenard-Jones force in units `[eV/Angstroem]` for posistion of Probe-Particle samplen on grid defined by simpling of input LOCPOT.xsf or defined by `gridA,gridB,gridC,gridN` parameters in `parameters.ini` (dictionary of all parameters can be found in [pyProbeParticle.common.params](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/common.py))
+
+resp. FFel_?.xsf. Note that  
+ 2. Relaxed scan of tip over sample, where position of probe particle is relaxed in order to  minimize its total energy given by sum of interpolated forcefield of sample and spring-potential from tip.
+ 3. Plotting    
+
+
 
 
 
