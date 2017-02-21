@@ -71,14 +71,7 @@ this is the only part of the procedure where dependence on `matplotlib` is requr
 
 
 
-
-
-
-
-
-* Legacy fortran version in SHTM_springTip2, ( branch **fortran** ) , details about this version are described [here](http://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_model) ( NOTE: only in this legacy version is currently implemented dynamical matrix computation of vibrational frequency used for IETS imagining )
-
-
+========== WARRNIG : Following older documentation needs to be corrected and incorporated  
 
 # C++ & Python version
 
