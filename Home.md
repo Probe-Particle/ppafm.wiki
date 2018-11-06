@@ -1,15 +1,11 @@
 
 # Probe Particle Model
 
-This is implementation of efficient and simple model for simulation of High-resolution atomic force microscopy (AFM), scanning probe microscopy (STM) and inelastic tunneling microscopy (IETS) images using classical forcefields.
+This is implementation of efficient and simple model for simulation of High-resolution atomic force microscopy (AFM), scanning probe microscopy (STM) and inelastic tunnelling microscopy (IETS) images using classical forcefields.
 
 The code has a form of python module which imports C/C++ library using `ctypes`. This way it should be very friendly to any further development and integration to other projects.
 
 ## Quick start
-
-#### Interactive web-page
-
-The quick essence of the simulation (without downloading, installation and compilation) can be seen from our [web-page](http://nanosurf.fzu.cz/ppr/). However computational power is limited and this server is not guarantied to work all time.
 
 #### Installation & Compilation
 
@@ -19,22 +15,24 @@ Simply clone the the gihub repository using
 
 The code depend only on `Python 2.7` with standard `numpy` and `matplotlib` modules and `g++` compiler ( if you use different C/C++ compiler it should be possible but you should edit [makefile](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/cpp/Makefile) ). Otherwise it is completely self-contained. 
 
-The code is developed and tested on LINUX. Installation on Windows or OSX should be also possible using `minGW`, but it is not tested and covered in our documentation.
+The code is developed and tested on LINUX. Installation on Windows should be also possible using `minGW`, but it is not tested and covered in our documentation. On OSX the code is running as well as on LINUX; however, sometimes updates of the `g++` compiler or usage of `g++-8` or `clang++` compilers in the [makefile](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/cpp/Makefile) are necessary.
 
 The C++ part of code is automatically recompiled every time you import the library in python. This makes debugging easier since you are sure you work with up-to-date C++ code. On the other hand is may cause some problem for Windows or OSX. In case you need to switch it off please edit corresponding [cpp_utils.make() procedure](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/cpp_utils.py)
    
 #### Examples
 
-We have prepared a few `[examples](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples)` which should run out-of-the-box under LINUX just by running `run.sh` bash script. This include 
+We have prepared a few [examples](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples)`which should run out-of-the-box under LINUX just by running `run.sh` bash script. This include 
  - very simple and fast calculation of [Graphene with nitrogen defects](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/Graphene) using point-charge model of electrostatics 
- - And a bit more sophisticated calculation of monolayer of PTCDA molecule on Ag111 with DFT Hartree potential as input. The Hartree potential in `LOCPOT.xsf` is downloaded automatically by `wget` from our hosting.
+ - A bit more sophisticated calculation of monolayer of PTCDA molecule on Ag111 with DFT Hartree potential as input. The Hartree potential in `LOCPOT.xsf` is downloaded automatically by `wget` from our hosting. (Usually doesn't work on OSX, it is better to download the file manually and update `run.sh` accordingly). There are two examples: first of them is using [monopole](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree) or [quadrupole](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree_dz2) charge on the probe particle.
+ - IETS example recalculating the theoretical data without any electrostatics published in [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101).
 
 #### Running calculations
 
 As you can see from the content of the directories 2 input files are required:
-  1. `params.ini` which contains input parameters of simulation
-  2. `*.xyz` which contains input atomistic geometry (first column atom type, followed by 3 collumns of x,y,z cartesian coordinates of the atom, followed by optinal column of atomic charges ) ... [see example](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/examples/Graphene/Gr6x6N3hole.xyz)   
-     - In more sophisticated calculations you can use Hartree potential from DFT calculation instead of atomic charges, in this situation both the atomic geometry can be read from single '*.xsf' file as can be seen in `https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree`
+  1. `params.ini` which contains input parameters of simulation.
+  2. `*.xyz` which contains input atomistic geometry (first column atom type, followed by 3 columns of x,y,z cartesian coordinates of the atom, followed by optional column of atomic charges ) ... [see example](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/examples/Graphene/Gr6x6N3hole.xyz)   
+     - In more sophisticated calculations you can use Hartree potential from DFT calculation instead of atomic charges, in this situation both the atomic geometry can be read from single `*.xsf` or `*.cube` file. Example of first of them can be seen while running the example in `https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree`
+     - Atomic geometry and parameters of the cell can be also read from `geometry.in` FHI-AIMS file.
 
 As you can see in [run.sh](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/examples/Graphene/run.sh) the calculation is composed of 3 independent steps:
  1. **Calculation of Lennard-Jones and Electrostatic forcefield over sample**. This is done running script
@@ -46,18 +44,35 @@ python generateLJFF.py -i LOCPOT.xsf
 ```
 if you have Hartree potential and geometry stored in LOCPOT.xsf file ( LOCPOT.xsf can be generated e.g. from [VASP](https://www.vasp.at/) using [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html utility, we also tried hartree potential generated from [FHI-aims](https://aimsclub.fhi-berlin.mpg.de/) and [Fireball](https://sites.google.com/site/fireballofficialsite/home)).
 
-Output `FFLJ_?.xsf` is x,y,z component of Lenard-Jones force in units `[eV/Angstroem]` for posistion of Probe-Particle samplen on grid defined by sampling of input LOCPOT.xsf or defined by `gridA,gridB,gridC,gridN` parameters in `parameters.ini` (dictionary of all parameters can be found in [pyProbeParticle.common.params](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/common.py))
+Output `FFLJ_?.xsf` is x,y,z component of Lenard-Jones force in units `[eV/Angstroem]` for posistion of Probe-Particle sample on grid defined by sampling of input LOCPOT.xsf or defined by `gridA,gridB,gridC,gridN` parameters in `parameters.ini` (dictionary of all parameters can be found in [pyProbeParticle.common.params](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/common.py))
 
 The `FFel_?.xsf` contains x,y,z component of Electrostatic filed in `[V/Angstroem]` (scaling by probe charge `Q` is done only in relaxed scan procedure)  
 
  2. **Relaxed scan of tip over sample**, where position of probe particle is relaxed in order to minimize its total energy, i.e. to find balance of force between forces from tip and sample. The sample force is found by interpolation of total force-filed obtained `Ftot = FFLJ + Q*FFel`. Spring-potential from tip. This is done by executing script
 ```python ../../relaxed_scan.py -k 0.5 --qrange -0.05 0.0 2 --pos``` where `-k` denotes tip stiffness in `[N/m]`; `--qrange` range of charges on probe particle; and `--pos` indicates that beside the force also relaxed positions of probe particle should be exported. The results for different stiffness and probe charge are stored to independent directories. 
 
- 3. **Plotting**, where we just read output `OutFz.xsf` and `PPpos_?.xsf` and generate set of images from it. Here  we also convert of vertical force `Fz` to frequency shift `df` for given osicillation amplitudes set by `-a` or `--arange` and given parameters of the cantilever `kCantilever,f0Cantilever`. This is done be executing script  
+ 3. **Plotting**, where we just read output `OutFz.xsf` and `PPpos_?.xsf` and generate set of images from it. Here  we also convert of vertical force `Fz` to frequency shift `df` for given (peak-to-peak) oscillation amplitudes set by `-a` or `--arange` and given parameters of the cantilever `kCantilever,f0Cantilever` (default parameters are for standard Qplus sensor). This is done be executing script  
 ```
 python ../../plot_results.py -k 0.5 --qrange -0.05 0.0 2 --arange 0.5 2.0 2 --pos --df 
 ```   
-this is the only part of the procedure where dependence on `matplotlib` is requred. Instead you can also also use other visualization tools
+Flag `--df` enables plotting of the `df_???.png` images with calculated df data, while `--pos` plots the positions of probe particle positions during the simulated scan into `xy__???.png`
+This is the only part of the procedure where dependence on `matplotlib` is required. Instead you can also use other visualisation tools: 
+    - By adding `--save_df` flag you can save your `df`results in `df.xsf` file, which you can visualise e.g. via VESTA.
+    - Using '--WSxM' flag you will print each height slice into `df_???.xyz` file, readable e.g. by WSxM visualisation tools.
+
+Except for `df` also the z-component of the force acting on the tip can be plotted by using `--df` flag. The IETS signal (using constant-peak-height approximation, see [PRL 119, 166001 (2017)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.166001) for more details) can be plotted via applying `--iets=M,V,W` flag, where: M - probe particle mass [a.u.]; V - bias offset [eV]; W - peak width [eV].
+
+Optional flags are:
+    - `--cbar`: adds a colorbar to the `*.png` images.
+    - `--atoms`: adds a position of atoms saved in `input_plot.xyz` into the plotted `*.png` images.
+    - `--bonds`: adds also lines in between close-by atoms ...
+
+You can also speed up the calculations and spare approx. 1/2 of your disc memory by using `--npy` behind all the scripts. It will save all your intermediate data into "machine readable" `*.npy` files, which on the other hand are hard to be debugged.
+
+## Examples of results
+![](https://github.com/ProkopHapala/ProbeParticleModel/blob/wiki/IMG/PTCDA.png)
+
+_Example of Simulated (right) and experimental (left) High resolution AFM image of self assembled monolayer of PTCDA molecules on Ag(111) surface with Xe tip ( at liquid helium temperature with collibry senzor ). Positive monopole of 0.3 e was used for the simulations_
 
 
 
