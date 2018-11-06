@@ -29,72 +29,95 @@ We have prepared a few [examples](https://github.com/ProkopHapala/ProbeParticleM
 #### Running calculations
 
 As you can see from the content of the directories 2 input files are required:
-  1. `params.ini` which contains input parameters of simulation.
+  1. `params.ini` which contains input parameters of simulation (dictionary of all parameters can be found in [pyProbeParticle.common.params](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/common.py)).
   2. `*.xyz` which contains input atomistic geometry (first column atom type, followed by 3 columns of x,y,z cartesian coordinates of the atom, followed by optional column of atomic charges ) ... [see example](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/examples/Graphene/Gr6x6N3hole.xyz)   
      - In more sophisticated calculations you can use Hartree potential from DFT calculation instead of atomic charges, in this situation both the atomic geometry can be read from single `*.xsf` or `*.cube` file. Example of first of them can be seen while running the example in `https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree`
      - Atomic geometry and parameters of the cell can be also read from `geometry.in` FHI-AIMS file.
 
 As you can see in [run.sh](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/examples/Graphene/run.sh) the calculation is composed of 3 independent steps:
- 1. **Calculation of Lennard-Jones and Electrostatic forcefield over sample**. This is done running script
-```python generateLJFF.py -i input.xyz -q``` 
-if you use point-charge electrostatics model and geometry in `input.xyz` or by 
+ 1. **Calculation of Lennard-Jones and Electrostatic forcefield over sample**. This is done by running script:
+```
+python generateLJFF.py -i input.xyz -q
+``` 
+if you use point-charge electrostatics model and geometry in `input.xyz` or by:
 ```
 python generateElFF.py -i LOCPOT.xsf
 python generateLJFF.py -i LOCPOT.xsf
 ```
-if you have Hartree potential and geometry stored in LOCPOT.xsf file ( LOCPOT.xsf can be generated e.g. from [VASP](https://www.vasp.at/) using [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html utility, we also tried hartree potential generated from [FHI-aims](https://aimsclub.fhi-berlin.mpg.de/) and [Fireball](https://sites.google.com/site/fireballofficialsite/home)).
+if you have Hartree potential and geometry stored in LOCPOT.xsf file ( LOCPOT.xsf can be generated e.g. from [VASP](https://www.vasp.at/) using [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html) utility). Hartree potential from [Fireball](https://sites.google.com/site/fireballofficialsite/home) (`fftpot.xsf`) or generated from [FHI-aims](https://aimsclub.fhi-berlin.mpg.de/) or [CP2K](https://www.cp2k.org) codes (`*.cube` files).
 
-Output `FFLJ_?.xsf` is x,y,z component of Lenard-Jones force in units `[eV/Angstroem]` for posistion of Probe-Particle sample on grid defined by sampling of input LOCPOT.xsf or defined by `gridA,gridB,gridC,gridN` parameters in `parameters.ini` (dictionary of all parameters can be found in [pyProbeParticle.common.params](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/common.py))
+Output `FFLJ_?.xsf` is x,y,z component of Lenard-Jones force in units `[eV/Angstroem]` for posistion of Probe-Particle sample on grid defined by sampling of input LOCPOT.xsf or defined by `gridA,gridB,gridC,gridN` parameters in `parameters.ini`.
 
 The `FFel_?.xsf` contains x,y,z component of Electrostatic filed in `[V/Angstroem]` (scaling by probe charge `Q` is done only in relaxed scan procedure)  
 
- 2. **Relaxed scan of tip over sample**, where position of probe particle is relaxed in order to minimize its total energy, i.e. to find balance of force between forces from tip and sample. The sample force is found by interpolation of total force-filed obtained `Ftot = FFLJ + Q*FFel`. Spring-potential from tip. This is done by executing script
-```python ../../relaxed_scan.py -k 0.5 --qrange -0.05 0.0 2 --pos``` where `-k` denotes tip stiffness in `[N/m]`; `--qrange` range of charges on probe particle; and `--pos` indicates that beside the force also relaxed positions of probe particle should be exported. The results for different stiffness and probe charge are stored to independent directories. 
+ 2. **Relaxed scan of tip over sample**, where position of probe particle is relaxed in order to minimize its total energy, i.e. to find balance of force between forces from tip and sample. The sample force is found by interpolation of total force-filed obtained `Ftot = FFLJ + Q*FFel`. Spring-potential from tip. This is done by executing script:
+```
+python ../../relaxed_scan.py -k 0.5 --qrange -0.05 0.0 2 --pos
+```
+where `-k` denotes tip stiffness in `[N/m]`; `--qrange` range of charges on probe particle; and `--pos` indicates that beside the force also relaxed positions of probe particle should be exported. The results for different stiffness and probe charge are stored to independent directories. 
 
- 3. **Plotting**, where we just read output `OutFz.xsf` and `PPpos_?.xsf` and generate set of images from it. Here  we also convert of vertical force `Fz` to frequency shift `df` for given (peak-to-peak) oscillation amplitudes set by `-a` or `--arange` and given parameters of the cantilever `kCantilever,f0Cantilever` (default parameters are for standard Qplus sensor). This is done be executing script  
+ 3. **Plotting**, where we just read output `OutFz.xsf` and `PPpos_?.xsf` and generate set of images from it. Here  we also convert of vertical force `Fz` to frequency shift `df` for given (peak-to-peak) oscillation amplitudes set by `-a` or `--arange` and given parameters of the cantilever `kCantilever,f0Cantilever` (default parameters are for standard Qplus sensor). This is done be executing script:
 ```
 python ../../plot_results.py -k 0.5 --qrange -0.05 0.0 2 --arange 0.5 2.0 2 --pos --df 
 ```   
 Flag `--df` enables plotting of the `df_???.png` images with calculated df data, while `--pos` plots the positions of probe particle positions during the simulated scan into `xy__???.png`
-This is the only part of the procedure where dependence on `matplotlib` is required. Instead you can also use other visualisation tools: 
-    - By adding `--save_df` flag you can save your `df`results in `df.xsf` file, which you can visualise e.g. via VESTA.
-    - Using '--WSxM' flag you will print each height slice into `df_???.xyz` file, readable e.g. by WSxM visualisation tools.
+This is the only part of the procedure where dependence on `matplotlib` is required. Instead you can also use other visualisation tools:   
+     - By adding `--save_df` flag you can save your `df`results in `df.xsf` file, which you can visualise e.g. via VESTA.   
+     - Using '--WSxM' flag you will print each height slice into `df_???.xyz` file, readable e.g. by WSxM visualisation tools.
 
 Except for `df` also the z-component of the force acting on the tip can be plotted by using `--df` flag. The IETS signal (using constant-peak-height approximation, see [PRL 119, 166001 (2017)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.166001) for more details) can be plotted via applying `--iets=M,V,W` flag, where: M - probe particle mass [a.u.]; V - bias offset [eV]; W - peak width [eV].
 
-Optional flags are:
-    - `--cbar`: adds a colorbar to the `*.png` images.
-    - `--atoms`: adds a position of atoms saved in `input_plot.xyz` into the plotted `*.png` images.
-    - `--bonds`: adds also lines in between close-by atoms ...
+Optional flags are:   
+     - `--cbar`: adds a colorbar to the `*.png` images.   
+     - `--atoms`: adds a position of atoms saved in `input_plot.xyz` into the plotted `*.png` images.   
+     - `--bonds`: adds also lines in between close-by atoms ...
 
 You can also speed up the calculations and spare approx. 1/2 of your disc memory by using `--npy` behind all the scripts. It will save all your intermediate data into "machine readable" `*.npy` files, which on the other hand are hard to be debugged.
+
+#### Note on parameters and double electrostatics:
+
+We strongly recommend to keep all the parameters for the calculations (mainly multipole = `tip`, `sigma`, `PBC` and the second multipole = `tip_base`) in the `params.ini` instead of using flags.
+
+Any line in the `paramas.ini` file can be commented by using `# ` (ideally with space).
+
+Multipole (dipole, quadrupole) charge **is not** multipole moment. Dipole moment can be calculated as `charge * sigma [e*A]`; quadrupole moment is `charge * sigmaˆ2 [e*Aˆ2]`.
+
+CO quadrupole charge vary from -0.05 to -0.30 (using sigma = 0.71 or 0.7) depending on experiment.
+
+Stiffness of 0.24-0.25 N/m (`stiffness 0.24 0.24 20.0`) is mostly used for CO-tips ([Nat. Commun. 7, 11560 (2016)](https://www.nature.com/articles/ncomms11560)).
+
+`gridN` can be assigned automatically (commented or missing in `params.ini`) with division of 0.1 A.
+
+Second electrostatics ([ACS Nano 2018, 12, 5274−5283](https://pubs.acs.org/doi/10.1021/acsnano.7b08997)) can be applied by keyword `tip_base`, which has two parameters: multipole and charge. (The original electrostatics is still handled by keywords `tip` and `charge`) I.e. the metal tip-base dipole, due to Smoluchowski effect, of 1.5 Debye ([Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251)) can be applied by using `tip_base 'pz' 0.44`. This line has to be in the `params.ini` during calculations of `generateElFF.py`, `relaxed_scan.py` and `plot_results.py`. The actual metal tip-base charge is applied only in the last script (Fz and Fz -> df conversion) and does not have any effect on the relaxation.
 
 ## Examples of results
 ![](https://github.com/ProkopHapala/ProbeParticleModel/blob/wiki/IMG/PTCDA.png)
 
 _Example of Simulated (right) and experimental (left) High resolution AFM image of self assembled monolayer of PTCDA molecules on Ag(111) surface with Xe tip ( at liquid helium temperature with collibry senzor ). Positive monopole of 0.3 e was used for the simulations_
 
+## References:
 
+#### Main References:
 
+* [Prokop Hapala, Georgy Kichin, Christian Wagner, F. Stefan Tautz, Ruslan Temirov, and Pavel Jelínek, Mechanism of high-resolution STM/AFM imaging with functionalized tips, Phys. Rev. B 90, 085421 – Published 19 August 2014](http://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.085421)
 
+* [Prokop Hapala, Ruslan Temirov, F. Stefan Tautz, and Pavel Jelínek, Origin of High-Resolution IETS-STM Images of Organic Molecules with Functionalized Tips, Phys. Rev. Lett. 113, 226101 – Published 25 November 2014,](http://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101) 
 
+#### OPLS force-field:
 
+* [W. L. Jorgensen and J. Tirado-Rives, The OPLS [optimized potentials for liquid simulations] potential functions for proteins, energy minimizations for crystals of cyclic peptides and crambin, J. Am. Chem. Soc. 110, 1657 (1988).](https://pubs.acs.org/doi/10.1021/ja00214a001)
 
+#### Using of multipoles (quadrupole):
 
+* [J. Peng, J. Guo, P. Hapala, D. Cao, R. Ma, B. Cheng, L. Xu, M. Ondraćěk,  P. Jelínek, E. Wang, Y. Jiang, Weakly Perturbative Imaging of Interfacial Water with Submolecular Resolution by Atomic Force Microscopy. Nat. Commun. 2018, 9 (1), 122.](https://www.nature.com/articles/s41467-017-02635-5)
 
+#### Double electrostatics:
 
+* [Michael Ellner, Niko Pavliček, Pablo Pou†, Bruno Schuler, Nikolaj Moll, Gerhard Meyer, Leo Gross, and Rubén Peréz, The Electric Field of CO Tips and Its Relevance for Atomic Force Microscopy, Nano Lett., 2016, 16 (3), pp 1974–1980](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251)
 
+* [Fabian Schulz, Juha Ritala, Ondrej Krejčí, Ari Paavo Seitsonen, Adam S. Foster, and Peter Liljeroth, Elemental Identification by Combining Atomic Force Microscopy and Kelvin Probe Force Microscopy, ACS Nano 2018, 12, 5274−5283](https://pubs.acs.org/doi/10.1021/acsnano.7b08997)
 
-
-========== WARRNIG : Following older documentation needs to be corrected and incorporated  
-
-# C++ & Python version
-
-## Examples of results
-![](https://github.com/ProkopHapala/ProbeParticleModel/blob/wiki/IMG/PTCDA.png)
-
-_Example of Simulated (right) and experimental (left) High resolution AFM image of self assembled monolayer of PTCDA molecules on Ag(111) surface with Xe tip ( at liquid helium temperature with collibry senzor )_
-
+========== WARNING : Following older documentation needs to be corrected and incorporated ==========
 
 ## How it works
 
@@ -113,7 +136,6 @@ From python the relaxation is called as `relaxTipStroke` function providing 1D-a
 This splitting of computation ( first sampling of forcefiled on the grid, and than relaxation using interpolation) has several advantages over strightforward computation of interaction on the fly during relaxation process. 
 * **It is faster** - if there is ~100 atoms of sample, summing over each pairwise Lennard-Jones interactions, is much slower, than just interpolating the forcefield from the grid. Because force evaluation is done several-times for each voxel of the 3D scanning grid, it is more efficient to precompute it just once for each voxel, and then interpolate.
 * **It is more flexible and general** - Decoupling of relaxation process and computation of forcefiled allows us to plug-in any forcefield. The original motivation was to used electrostatic forcefield obtained from Hartree potential from DFT calculation. However, it is not limited to that. We can plug in e.g. a derivative of potential energy of probe peraticle (i.e. Xe or CO ) obtained by scanning it in DFT code, in similar way as Guo did in ( [Guo, C. A High-Resolution Model for Non-Contact Atomic Force Microscopy with a Flexible Molecule on the Tip Apex. J. Phys. Chem. C 141229184529007 (2014). doi:10.1021/jp511214e](http://pubs.acs.org/doi/abs/10.1021/jp511214e) ). The only limitation here is computational cost of obtaining such potential from ab-initio calculation.
-
 
 ## Code structure 
 
@@ -137,9 +159,3 @@ The code is divided into Python and C++, where performance intensive computation
 * `test2.py`, `testServer2.py` - two examples of python scripts with run actual computations using ProbeParticle library. The idea is that this files can be modified by user to match particular task. 
 * `basUtils.py` - routines for loading of molecule geometry from [xyz-format](https://en.wikipedia.org/wiki/XYZ_file_format), ( `loadAtoms` ), finding bonds and other.
 * `Element.py` and `elements.py` contains just parameters of atoms form periodic table ( like effective raidus, color for visualization etc. ). It is used by `basUtils.py`. 
-
-### References
-
-* [Prokop Hapala, Georgy Kichin, Christian Wagner, F. Stefan Tautz, Ruslan Temirov, and Pavel Jelínek, Mechanism of high-resolution STM/AFM imaging with functionalized tips, Phys. Rev. B 90, 085421 – Published 19 August 2014](http://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.085421)
-
-* [Prokop Hapala, Ruslan Temirov, F. Stefan Tautz, and Pavel Jelínek, Origin of High-Resolution IETS-STM Images of Organic Molecules with Functionalized Tips, Phys. Rev. Lett. 113, 226101 – Published 25 November 2014,](http://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101) 
