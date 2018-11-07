@@ -136,26 +136,3 @@ From python the relaxation is called as `relaxTipStroke` function providing 1D-a
 This splitting of computation ( first sampling of forcefiled on the grid, and than relaxation using interpolation) has several advantages over strightforward computation of interaction on the fly during relaxation process. 
 * **It is faster** - if there is ~100 atoms of sample, summing over each pairwise Lennard-Jones interactions, is much slower, than just interpolating the forcefield from the grid. Because force evaluation is done several-times for each voxel of the 3D scanning grid, it is more efficient to precompute it just once for each voxel, and then interpolate.
 * **It is more flexible and general** - Decoupling of relaxation process and computation of forcefiled allows us to plug-in any forcefield. The original motivation was to used electrostatic forcefield obtained from Hartree potential from DFT calculation. However, it is not limited to that. We can plug in e.g. a derivative of potential energy of probe peraticle (i.e. Xe or CO ) obtained by scanning it in DFT code, in similar way as Guo did in ( [Guo, C. A High-Resolution Model for Non-Contact Atomic Force Microscopy with a Flexible Molecule on the Tip Apex. J. Phys. Chem. C 141229184529007 (2014). doi:10.1021/jp511214e](http://pubs.acs.org/doi/abs/10.1021/jp511214e) ). The only limitation here is computational cost of obtaining such potential from ab-initio calculation.
-
-## Code structure 
-
-The code is divided into Python and C++, where performance intensive computations are done in C++ and python is used as convenient scripting interface for doing tasks like file I/O, plotting, memory management. For binding of Python and C++ is used python [ctypes] (https://docs.python.org/2/library/ctypes.html) library. 
-
-### dependencies:
-* **C++** : g++ ( tested with g++ (Ubuntu 4.8.1-2ubuntu1~12.04) 4.8.1 ),  
-* **Python** : python ( 2.7.3 ), numpy (1.9.2), matplotlib ( 1.4.3 ), ctypes ( 1.1.0 )
-
-### C++ source:
-* `ProbeParticle.cpp` - implementation of all performance intensive ProbeParticle model as dynamic library which can be called dynamically from python.
-* `Vec3.cpp`,`Mat3.cpp`  math subroutines for operations with 3D vectors and metrices
-
-### Python source:
-* `ProbeParticle.py` - Interface between C++ core and python ising C-types. Here are also defined some python rutines like: 
-* * conversion from Force to frequency shift ( `Fz2df` ), 
-* * evaluation of Lenard-Jones coeffitints ( `getAtomsLJ` ), 
-* * copy sample geometry to simulate periodic boundary condition ( `PBCAtoms` ),
-* * automatic setup of imagining area acroding to geometry of nonperiodic sample ( `autoGeom` ),   
-* * and default parameters of simulation ( `params` ) with subroutine to read this parameters from a file ( `loadParams` )
-* `test2.py`, `testServer2.py` - two examples of python scripts with run actual computations using ProbeParticle library. The idea is that this files can be modified by user to match particular task. 
-* `basUtils.py` - routines for loading of molecule geometry from [xyz-format](https://en.wikipedia.org/wiki/XYZ_file_format), ( `loadAtoms` ), finding bonds and other.
-* `Element.py` and `elements.py` contains just parameters of atoms form periodic table ( like effective raidus, color for visualization etc. ). It is used by `basUtils.py`. 
