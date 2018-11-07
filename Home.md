@@ -9,7 +9,7 @@ The code has a form of python module which imports C/C++ library using `ctypes`.
 
 ## Quick start
 
-#### Installation & Compilation
+### Installation & Compilation
 
 Simply clone the the gihub repository using 
 
@@ -21,7 +21,7 @@ The code is developed and tested on LINUX. Installation on Windows should be als
 
 The C++ part of code is automatically recompiled every time you import the library in python. This makes debugging easier since you are sure you work with up-to-date C++ code. On the other hand is may cause some problem for Windows or OSX. In case you need to switch it off please edit corresponding [cpp_utils.make() procedure](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/cpp_utils.py)
    
-#### Examples
+### Examples
 
 We have prepared a few [examples](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples) which should run out-of-the-box under LINUX just by running `run.sh` bash script. This include 
  - very simple and fast calculation of [Graphene with nitrogen defects](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/Graphene) using point-charge model of electrostatics 
@@ -29,7 +29,7 @@ We have prepared a few [examples](https://github.com/ProkopHapala/ProbeParticleM
 ![](IMG/monopole_and_quadrupole.png)
  - IETS example recalculating the theoretical data without any electrostatics published in [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101).
 
-#### Running calculations
+### Running calculations
 
 As you can see from the content of the directories 2 input files are required:
   1. `params.ini` which contains input parameters of simulation (dictionary of all parameters can be found in [pyProbeParticle.common.params](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/common.py)).
@@ -77,7 +77,7 @@ Optional flags are:
 
 You can also speed up the calculations and spare approx. 1/2 of your disc memory by using `--npy` behind all the scripts. It will save all your intermediate data into "machine readable" `*.npy` files, which on the other hand are hard to be debugged.
 
-#### Note on parameters in params.in and double electrostatics:
+### Note on parameters in params.in and double electrostatics:
 
 We strongly recommend to keep all the parameters for the calculations (mainly multipole = `tip`, `sigma`, `PBC` and the second multipole = `tip_base`) in the `params.ini` instead of using flags.
 
@@ -95,28 +95,28 @@ Second electrostatics ([ACS Nano 2018, 12, 5274−5283](https://pubs.acs.org/doi
 
 ![](IMG/double_electrostatics.png)
 
-## Examples of results
+## Results Example
 ![](IMG/PTCDA_Xe.png)
 
 _Example of Simulated (right) and experimental (left) High resolution AFM image of self assembled monolayer of PTCDA molecules on Ag(111) surface with Xe tip ( at liquid helium temperature with collibry senzor ). Positive monopole of 0.3 e was used for the simulations_
 
 ## References:
 
-#### Main References:
+### Main References:
 
 * [Prokop Hapala, Georgy Kichin, Christian Wagner, F. Stefan Tautz, Ruslan Temirov, and Pavel Jelínek, Mechanism of high-resolution STM/AFM imaging with functionalized tips, Phys. Rev. B 90, 085421 – Published 19 August 2014](http://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.085421)
 
 * [Prokop Hapala, Ruslan Temirov, F. Stefan Tautz, and Pavel Jelínek, Origin of High-Resolution IETS-STM Images of Organic Molecules with Functionalized Tips, Phys. Rev. Lett. 113, 226101 – Published 25 November 2014,](http://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101) 
 
-#### OPLS force-field:
+### OPLS force-field:
 
 * [W. L. Jorgensen and J. Tirado-Rives, The OPLS [optimized potentials for liquid simulations] potential functions for proteins, energy minimizations for crystals of cyclic peptides and crambin, J. Am. Chem. Soc. 110, 1657 (1988).](https://pubs.acs.org/doi/10.1021/ja00214a001)
 
-#### Using of multipoles (quadrupole):
+### Using of multipoles (quadrupole):
 
 * [J. Peng, J. Guo, P. Hapala, D. Cao, R. Ma, B. Cheng, L. Xu, M. Ondraćěk,  P. Jelínek, E. Wang, Y. Jiang, Weakly Perturbative Imaging of Interfacial Water with Submolecular Resolution by Atomic Force Microscopy. Nat. Commun. 2018, 9 (1), 122.](https://www.nature.com/articles/s41467-017-02635-5)
 
-#### Double electrostatics:
+### Double electrostatics:
 
 * [Michael Ellner, Niko Pavliček, Pablo Pou†, Bruno Schuler, Nikolaj Moll, Gerhard Meyer, Leo Gross, and Rubén Peréz, The Electric Field of CO Tips and Its Relevance for Atomic Force Microscopy, Nano Lett., 2016, 16 (3), pp 1974–1980](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251)
 
@@ -135,7 +135,7 @@ The computation of images is divided into two parts:
  [_Bitzek, E., Koskinen, P., Gähler, F., Moseler, M. & Gumbsch, P. Structural relaxation made simple. Phys. Rev. Lett. 97, 170201 (2006)._](http://users.jyu.fi/~pekkosk/resources/pdf/FIRE.pdf) implemented in `FIRE:move()` function. In each step of relaxation the forcefield on the grid is interpolated in `interpolate3DvecWrap` function, considering periodic boundary condition. 
 From python the relaxation is called as `relaxTipStroke` function providing 1D-array of tip positions, and obtaining back 1D-array of Probe-Particle position after the relaxation and of force between tip ProbePartcile and sample at that position. The lateral scan in (x,y) to obtained stack of images is done by calling `relaxTipStroke` at different (x,y) position of tip, where each call of `relaxTipStroke` does one approach along z-direction. This correspond 
 
-#### Why it is splitted like this ?
-This splitting of computation ( first sampling of forcefiled on the grid, and than relaxation using interpolation) has several advantages over strightforward computation of interaction on the fly during relaxation process. 
+### Why it is splited like this ?
+This splitting of computation ( first sampling of forcefiled on the grid, and than relaxation using interpolation) has several advantages over straightforward computation of interaction on the fly during relaxation process. 
 * **It is faster** - if there is ~100 atoms of sample, summing over each pairwise Lennard-Jones interactions, is much slower, than just interpolating the forcefield from the grid. Because force evaluation is done several-times for each voxel of the 3D scanning grid, it is more efficient to precompute it just once for each voxel, and then interpolate.
 * **It is more flexible and general** - Decoupling of relaxation process and computation of forcefiled allows us to plug-in any forcefield. The original motivation was to used electrostatic forcefield obtained from Hartree potential from DFT calculation. However, it is not limited to that. We can plug in e.g. a derivative of potential energy of probe peraticle (i.e. Xe or CO ) obtained by scanning it in DFT code, in similar way as Guo did in ( [Guo, C. A High-Resolution Model for Non-Contact Atomic Force Microscopy with a Flexible Molecule on the Tip Apex. J. Phys. Chem. C 141229184529007 (2014). doi:10.1021/jp511214e](http://pubs.acs.org/doi/abs/10.1021/jp511214e) ). The only limitation here is computational cost of obtaining such potential from ab-initio calculation.
