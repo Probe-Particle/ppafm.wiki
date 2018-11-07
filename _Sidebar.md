@@ -7,7 +7,7 @@
    - [Examples](https://github.com/ProkopHapala/ProbeParticleModel/wiki#examples)
    - [Running Calculations](https://github.com/ProkopHapala/ProbeParticleModel/wiki#running-calculations)
    - [Parameters and Double Electrostatics](https://github.com/ProkopHapala/ProbeParticleModel/wiki#note-on-parameters-in-paramsin-and-double-electrostatics)
- - [Example of Results](https://github.com/ProkopHapala/ProbeParticleModel/wiki#examples-of-results)
+ - [Results Example](https://github.com/ProkopHapala/ProbeParticleModel/wiki#results-example)
  - [References](https://github.com/ProkopHapala/ProbeParticleModel/wiki#references)
    - [Main references](https://github.com/ProkopHapala/ProbeParticleModel/wiki#main-references)
    - [OPLS Force Field](https://github.com/ProkopHapala/ProbeParticleModel/wiki#opls-force-field)
