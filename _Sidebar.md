@@ -1,4 +1,4 @@
-# Home page table of contents:
+# Home Page Table of Contents:
 
 [Probe Particle Model](https://github.com/ProkopHapala/ProbeParticleModel/wiki#probe-particle-model)
 
@@ -15,3 +15,11 @@
    - [Double Electrostatics](https://github.com/ProkopHapala/ProbeParticleModel/wiki#double-electrostatics)
  - [How It Works](https://github.com/ProkopHapala/ProbeParticleModel/wiki#how-it-works)
    - [Why Like This](https://github.com/ProkopHapala/ProbeParticleModel/wiki#why-it-is-splitted-like-this-)
+
+## Other important Wiki pages:
+
+[Technical-details](https://github.com/ProkopHapala/ProbeParticleModel/wiki/Technical-details)
+
+[Complex tip alias double probe particle] (TO DO)
+
+[GUI OpenCL] (TO DO)
