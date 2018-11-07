@@ -3,6 +3,7 @@
 
 This is implementation of efficient and simple model for simulation of High-resolution atomic force microscopy (AFM), scanning probe microscopy (STM) and inelastic tunnelling microscopy (IETS) images using classical forcefields.
 
+
 The code has a form of python module which imports C/C++ library using `ctypes`. This way it should be very friendly to any further development and integration to other projects.
 
 ## Quick start
@@ -24,6 +25,7 @@ The C++ part of code is automatically recompiled every time you import the libra
 We have prepared a few [examples](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples) which should run out-of-the-box under LINUX just by running `run.sh` bash script. This include 
  - very simple and fast calculation of [Graphene with nitrogen defects](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/Graphene) using point-charge model of electrostatics 
  - A bit more sophisticated calculation of monolayer of PTCDA molecule on Ag111 with DFT Hartree potential as input. The Hartree potential in `LOCPOT.xsf` is downloaded automatically by `wget` from our hosting. (Usually doesn't work on OSX, it is better to download the file manually and update `run.sh` accordingly). There are two examples: first of them is using [monopole](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree) or [quadrupole](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree_dz2) charge on the probe particle.
+![](IMG/monopole_and_quadrupole.png)
  - IETS example recalculating the theoretical data without any electrostatics published in [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101).
 
 #### Running calculations
@@ -74,7 +76,7 @@ Optional flags are:
 
 You can also speed up the calculations and spare approx. 1/2 of your disc memory by using `--npy` behind all the scripts. It will save all your intermediate data into "machine readable" `*.npy` files, which on the other hand are hard to be debugged.
 
-#### Note on parameters and double electrostatics:
+#### Note on parameters in params.in and double electrostatics:
 
 We strongly recommend to keep all the parameters for the calculations (mainly multipole = `tip`, `sigma`, `PBC` and the second multipole = `tip_base`) in the `params.ini` instead of using flags.
 
@@ -90,8 +92,10 @@ Stiffness of 0.24-0.25 N/m (`stiffness 0.24 0.24 20.0`) is mostly used for CO-ti
 
 Second electrostatics ([ACS Nano 2018, 12, 5274−5283](https://pubs.acs.org/doi/10.1021/acsnano.7b08997)) can be applied by keyword `tip_base`, which has two parameters: multipole and charge. (The original electrostatics is still handled by keywords `tip` and `charge`) I.e. the metal tip-base dipole, due to Smoluchowski effect, of 1.5 Debye ([Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251)) can be applied by using `tip_base 'pz' 0.44`. This line has to be in the `params.ini` during calculations of `generateElFF.py`, `relaxed_scan.py` and `plot_results.py`. The actual metal tip-base charge is applied only in the last script (Fz and Fz -> df conversion) and does not have any effect on the relaxation.
 
+![](IMG/double_electrostatics.png)
+
 ## Examples of results
-![](https://github.com/ProkopHapala/ProbeParticleModel/blob/wiki/IMG/PTCDA.png)
+![](IMG/PTCDA_Xe.png)
 
 _Example of Simulated (right) and experimental (left) High resolution AFM image of self assembled monolayer of PTCDA molecules on Ag(111) surface with Xe tip ( at liquid helium temperature with collibry senzor ). Positive monopole of 0.3 e was used for the simulations_
 
