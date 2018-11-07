@@ -3,6 +3,7 @@
 
 This is implementation of efficient and simple model for simulation of High-resolution atomic force microscopy (AFM), scanning probe microscopy (STM) and inelastic tunnelling microscopy (IETS) images using classical forcefields.
 
+![](IMG/Main_image.png)
 
 The code has a form of python module which imports C/C++ library using `ctypes`. This way it should be very friendly to any further development and integration to other projects.
 
@@ -120,8 +121,6 @@ _Example of Simulated (right) and experimental (left) High resolution AFM image 
 * [Michael Ellner, Niko Pavliček, Pablo Pou†, Bruno Schuler, Nikolaj Moll, Gerhard Meyer, Leo Gross, and Rubén Peréz, The Electric Field of CO Tips and Its Relevance for Atomic Force Microscopy, Nano Lett., 2016, 16 (3), pp 1974–1980](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251)
 
 * [Fabian Schulz, Juha Ritala, Ondrej Krejčí, Ari Paavo Seitsonen, Adam S. Foster, and Peter Liljeroth, Elemental Identification by Combining Atomic Force Microscopy and Kelvin Probe Force Microscopy, ACS Nano 2018, 12, 5274−5283](https://pubs.acs.org/doi/10.1021/acsnano.7b08997)
-
-========== WARNING : Following older documentation needs to be corrected and incorporated ==========
 
 ## How it works
 
