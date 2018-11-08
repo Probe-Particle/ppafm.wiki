@@ -25,7 +25,7 @@ The C++ part of code is automatically recompiled every time you import the libra
 
 We have prepared a few [examples](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples) which should run out-of-the-box under LINUX just by running `run.sh` bash script. This include 
  - very simple and fast calculation of [Graphene with nitrogen defects](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/Graphene) using point-charge model of electrostatics 
- - A bit more sophisticated calculation of monolayer of PTCDA molecule on Ag111 with DFT Hartree potential as input. The Hartree potential in `LOCPOT.xsf` is downloaded automatically by `wget` from our hosting. (Usually doesn't work on OSX, it is better to download the file manually and update `run.sh` accordingly). There are two examples: first of them is using [monopole](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree) or [quadrupole](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree_dz2) charge on the probe particle.
+ - A bit more sophisticated calculation of monolayer of PTCDA molecule on Ag111 with DFT Hartree potential as input. The Hartree potential in `LOCPOT.xsf` is downloaded automatically by `wget` from our hosting. (Usually doesn't work on OSX, it is better to download the file manually and update `run.sh` accordingly). There are two examples: first of them is using [monopole](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree) or [quadrupole](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree_dz2) charge on the probe particle. The differences between monopole and quadrupole charge is illustrated in figure from Supplementary Information of [Nat. Commun. 7, 11560 (2016)](https://www.nature.com/articles/ncomms11560):
 ![](IMG/monopole_and_quadrupole.png)
  - IETS example recalculating the theoretical data without any electrostatics published in [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101).
 
@@ -68,7 +68,7 @@ This is the only part of the procedure where dependence on `matplotlib` is requi
      - By adding `--save_df` flag you can save your `df`results in `df.xsf` file, which you can visualise e.g. via VESTA.   
      - Using '--WSxM' flag you will print each height slice into `df_???.xyz` file, readable e.g. by WSxM visualisation tools.
 
-Except for `df` also the z-component of the force acting on the tip can be plotted by using `--df` flag. The IETS signal (using constant-peak-height approximation, see [PRL 119, 166001 (2017)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.166001) for more details) can be plotted via applying `--iets=M,V,W` flag, where: M - probe particle mass [a.u.]; V - bias offset [eV]; W - peak width [eV].
+Except for `df` also the z-component of the force acting on the tip can be plotted by using `--df` flag. The IETS signal (using variation of CO frustrated translation peak energy approximation, see [PRL 119, 166001 (2017)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.166001) for more details) can be plotted via applying `--iets=M,V,W` flag, where: M - probe particle mass [a.u.]; V - bias offset [eV]; W - peak width [eV].
 
 Optional flags are:   
      - `--cbar`: adds a colorbar to the `*.png` images.   
@@ -106,15 +106,15 @@ _Example of Simulated (right) and experimental (left) High resolution AFM image 
 
 * [Prokop Hapala, Georgy Kichin, Christian Wagner, F. Stefan Tautz, Ruslan Temirov, and Pavel Jelínek, Mechanism of high-resolution STM/AFM imaging with functionalized tips, Phys. Rev. B 90, 085421 – Published 19 August 2014](http://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.085421)
 
-* [Prokop Hapala, Ruslan Temirov, F. Stefan Tautz, and Pavel Jelínek, Origin of High-Resolution IETS-STM Images of Organic Molecules with Functionalized Tips, Phys. Rev. Lett. 113, 226101 – Published 25 November 2014,](http://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101) 
+* [Prokop Hapala, Ruslan Temirov, F. Stefan Tautz, and Pavel Jelínek, Origin of High-Resolution IETS-STM Images of Organic Molecules with Functionalized Tips, Phys. Rev. Lett. 113, 226101 – Published 25 November 2014](http://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101) 
 
 ### OPLS force-field:
 
-* [W. L. Jorgensen and J. Tirado-Rives, The OPLS [optimized potentials for liquid simulations] potential functions for proteins, energy minimizations for crystals of cyclic peptides and crambin, J. Am. Chem. Soc. 110, 1657 (1988).](https://pubs.acs.org/doi/10.1021/ja00214a001)
+* [W. L. Jorgensen and J. Tirado-Rives, The OPLS [optimized potentials for liquid simulations] potential functions for proteins, energy minimizations for crystals of cyclic peptides and crambin, J. Am. Chem. Soc. 110, 1657 (1988)](https://pubs.acs.org/doi/10.1021/ja00214a001)
 
 ### Using of multipoles (quadrupole):
 
-* [J. Peng, J. Guo, P. Hapala, D. Cao, R. Ma, B. Cheng, L. Xu, M. Ondraćěk,  P. Jelínek, E. Wang, Y. Jiang, Weakly Perturbative Imaging of Interfacial Water with Submolecular Resolution by Atomic Force Microscopy. Nat. Commun. 2018, 9 (1), 122.](https://www.nature.com/articles/s41467-017-02635-5)
+* [J. Peng, J. Guo, P. Hapala, D. Cao, R. Ma, B. Cheng, L. Xu, M. Ondraćěk,  P. Jelínek, E. Wang, Y. Jiang, Weakly Perturbative Imaging of Interfacial Water with Submolecular Resolution by Atomic Force Microscopy. Nat. Commun. 2018, 9 (1), 122](https://www.nature.com/articles/s41467-017-02635-5)
 
 ### Double electrostatics:
 
@@ -127,15 +127,15 @@ _Example of Simulated (right) and experimental (left) High resolution AFM image 
 The code consider basically tree types of interaction between tip ( PP particle) and sample.
 * Pauli-repulsion ( currently approximated by repulsive part of Lenard-Jones potential `r^-12` )
 * van der Waals attraction ( currently approximated by attractive part of Lenard-Jones potential `r^-6` )
-* electrostatic ( currently can be computed as coulomb pairwise interaction between PP and point charges in centers of atoms of sample, or by reading electrostatic force-field obtained by derivative of sample Hartree potential as described in supplementary of [this paper](http://journals.aps.org/prl/supplemental/10.1103/PhysRevLett.113.226101/SI-IETS_v2.pdf).
+* electrostatic ( currently can be computed as coulomb pairwise interaction between PP and point charges in centers of atoms of sample, or by reading electrostatic force-field obtained by derivative of sample Hartree potential as described in supplementary of [PRL 113, 226101 (2014)](http://journals.aps.org/prl/supplemental/10.1103/PhysRevLett.113.226101/SI-IETS_v2.pdf).
 
 The computation of images is divided into two parts:
 * precompute vector Forcefield ( Fx(x,y,z), Fy(x,y,z), Fz(x,y,z) ) over sample and store it on a 3D-grid. ( see `getLenardJonesFF` and `getCoulombFF` functions for more details ). After individial components of forcefiled are sampled ( i.e. Lenard-Jones and electrostatic ) they are summed up to form one single total effective forcefield in which Probe-Particle moves.
 * relax Probe-Particle attached to the tip under influence of the total effective forcefield. The relaxation of Probe-Particle is done using "Fast Inertial Realxation Engine" (FIRE) algorithm ( see.   
- [_Bitzek, E., Koskinen, P., Gähler, F., Moseler, M. & Gumbsch, P. Structural relaxation made simple. Phys. Rev. Lett. 97, 170201 (2006)._](http://users.jyu.fi/~pekkosk/resources/pdf/FIRE.pdf) implemented in `FIRE:move()` function. In each step of relaxation the forcefield on the grid is interpolated in `interpolate3DvecWrap` function, considering periodic boundary condition. 
+ [PRL 97, 170201 (2006)](http://users.jyu.fi/~pekkosk/resources/pdf/FIRE.pdf) implemented in `FIRE:move()` function. In each step of relaxation the forcefield on the grid is interpolated in `interpolate3DvecWrap` function, considering periodic boundary condition. 
 From python the relaxation is called as `relaxTipStroke` function providing 1D-array of tip positions, and obtaining back 1D-array of Probe-Particle position after the relaxation and of force between tip ProbePartcile and sample at that position. The lateral scan in (x,y) to obtained stack of images is done by calling `relaxTipStroke` at different (x,y) position of tip, where each call of `relaxTipStroke` does one approach along z-direction. This correspond 
 
 ### Why it is splited like this ?
 This splitting of computation ( first sampling of forcefiled on the grid, and than relaxation using interpolation) has several advantages over straightforward computation of interaction on the fly during relaxation process. 
 * **It is faster** - if there is ~100 atoms of sample, summing over each pairwise Lennard-Jones interactions, is much slower, than just interpolating the forcefield from the grid. Because force evaluation is done several-times for each voxel of the 3D scanning grid, it is more efficient to precompute it just once for each voxel, and then interpolate.
-* **It is more flexible and general** - Decoupling of relaxation process and computation of forcefiled allows us to plug-in any forcefield. The original motivation was to used electrostatic forcefield obtained from Hartree potential from DFT calculation. However, it is not limited to that. We can plug in e.g. a derivative of potential energy of probe peraticle (i.e. Xe or CO ) obtained by scanning it in DFT code, in similar way as Guo did in ( [Guo, C. A High-Resolution Model for Non-Contact Atomic Force Microscopy with a Flexible Molecule on the Tip Apex. J. Phys. Chem. C 141229184529007 (2014). doi:10.1021/jp511214e](http://pubs.acs.org/doi/abs/10.1021/jp511214e) ). The only limitation here is computational cost of obtaining such potential from ab-initio calculation.
+* **It is more flexible and general** - Decoupling of relaxation process and computation of forcefiled allows us to plug-in any forcefield. The original motivation was to used electrostatic forcefield obtained from Hartree potential from DFT calculation. However, it is not limited to that. We can plug in e.g. a derivative of potential energy of probe peraticle (i.e. Xe or CO ) obtained by scanning it in DFT code, in similar way as Guo did in [JPC C  119, 3, 1483-1488 (2015)](http://pubs.acs.org/doi/abs/10.1021/jp511214e). The only limitation here is computational cost of obtaining such potential from ab-initio calculation.
