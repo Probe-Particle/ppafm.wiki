@@ -6,6 +6,9 @@
    - [Installation and Compilation](https://github.com/ProkopHapala/ProbeParticleModel/wiki#installation--compilation)
    - [Examples](https://github.com/ProkopHapala/ProbeParticleModel/wiki#examples)
    - [Running Calculations](https://github.com/ProkopHapala/ProbeParticleModel/wiki#running-calculations)
+      - [1. Force Field Sampling](https://github.com/ProkopHapala/ProbeParticleModel/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample)
+      - [2. Relaxed Scan](https://github.com/ProkopHapala/ProbeParticleModel/wiki#2-relaxed-scan-of-tip-over-sample)
+      - [3. Plotting](https://github.com/ProkopHapala/ProbeParticleModel/wiki#3-plotting)
    - [Parameters and Double Electrostatics](https://github.com/ProkopHapala/ProbeParticleModel/wiki#note-on-parameters-in-paramsin-and-double-electrostatics)
  - [Results Example](https://github.com/ProkopHapala/ProbeParticleModel/wiki#results-example)
  - [References](https://github.com/ProkopHapala/ProbeParticleModel/wiki#references)
@@ -23,3 +26,7 @@
 [Complex tip alias double probe particle] (TO DO)
 
 [GUI OpenCL] (TO DO)
+
+## Related codes:
+
+[PPSTM](https://github.com/ondrejkrejci/PPSTM/)
