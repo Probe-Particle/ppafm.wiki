@@ -110,7 +110,9 @@ If in IETS you get a loads of negative frequencies, try to change the scanning g
 
 **Double Electrostatics**
 
-Second electrostatics ([ACS Nano 2018, 12, 5274−5283](https://pubs.acs.org/doi/10.1021/acsnano.7b08997)) can be applied by keyword `tip_base`, which has two parameters: multipole and charge. (The original electrostatics is still handled by keywords `tip` and `charge`) I.e. the metal tip-base dipole, due to Smoluchowski effect, of 1.5 Debye ([Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251)) can be applied by using `tip_base 'pz' 0.44`. This line has to be in the `params.ini` during calculations of `generateElFF.py`, `relaxed_scan.py` and `plot_results.py`. The actual metal tip-base charge is applied only in the last script (Fz and Fz -> df conversion) and does not have any effect on the relaxation.
+Second electrostatics ([ACS Nano 2018, 12, 5274−5283](https://pubs.acs.org/doi/10.1021/acsnano.7b08997)) can be applied by keyword `tip_base`, which has two parameters: multipole and charge. (The original electrostatics is still handled by keywords `tip` and `charge`) I.e. the metal tip-base dipole, due to Smoluchowski effect, of 1.5 Debye ([Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251)) can be applied by using `tip_base 'pz' 0.44`. This line has to be in the `params.ini` during calculations of `generateElFF.py`, `relaxed_scan.py` and `plot_results.py`.
+
+The actual metal tip-base charge is applied only in the last script (Fz -> df conversion only!) and does not have any effect on the relaxation or IETS!
 
 ![](IMG/double_electrostatics.png)
 
