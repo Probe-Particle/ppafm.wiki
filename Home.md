@@ -42,26 +42,6 @@ As you can see from the content of the directories 2 input files are required:
 
 As you can see in [run.sh](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/examples/Graphene/run.sh) the calculation is composed of 3 independent steps:
 #### 1. **Calculation of Lennard-Jones and Electrostatic forcefield over sample**.
-<table>
-    <tr>
-        <td>This is done by running script:
-```
-python generateLJFF.py -i input.xyz -q
-``` 
-if you use point-charge electrostatics model and geometry in `input.xyz` or by:
-```
-python generateElFF.py -i LOCPOT.xsf
-python generateLJFF.py -i LOCPOT.xsf
-```
-if you have Hartree potential and geometry stored in LOCPOT.xsf file ( LOCPOT.xsf can be generated e.g. from [VASP](https://www.vasp.at/) using [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html) utility). Hartree potential from [Fireball](https://sites.google.com/site/fireballofficialsite/home) (`fftpot.xsf`) or generated from [FHI-aims](https://aimsclub.fhi-berlin.mpg.de/) or [CP2K](https://www.cp2k.org) codes (`*.cube` files).
-
-Output `FFLJ_?.xsf` is x,y,z component of Lenard-Jones force in units `[eV/Angstroem]` for posistion of Probe-Particle sample on grid defined by sampling of input LOCPOT.xsf or defined by `gridA,gridB,gridC,gridN` parameters in `parameters.ini`.
-
-The `FFel_?.xsf` contains x,y,z component of Electrostatic filed in `[V/Angstroem]` (scaling by probe charge `Q` is done only in relaxed scan procedure) </td>
-    </tr>
-</table>
-
-
 This is done by running script:
 ```
 python generateLJFF.py -i input.xyz -q
@@ -71,7 +51,7 @@ if you use point-charge electrostatics model and geometry in `input.xyz` or by:
 python generateElFF.py -i LOCPOT.xsf
 python generateLJFF.py -i LOCPOT.xsf
 ```
-if you have Hartree potential and geometry stored in LOCPOT.xsf file ( LOCPOT.xsf can be generated e.g. from [VASP](https://www.vasp.at/) using [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html) utility). Hartree potential from [Fireball](https://sites.google.com/site/fireballofficialsite/home) (`fftpot.xsf`) or generated from [FHI-aims](https://aimsclub.fhi-berlin.mpg.de/) or [CP2K](https://www.cp2k.org) codes (`*.cube` files).
+if you have Hartree potential and geometry stored in LOCPOT.xsf file ( LOCPOT.xsf can be generated e.g. from [VASP](https://www.vasp.at/) using [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html) utility). Hartree potential from [Fireball](https://sites.google.com/site/fireballofficialsite/home) (`fftpot.xsf`) or generated from [FHI-aims](https://aimsclub.fhi-berlin.mpg.de/) or [CP2K](https://www.cp2k.org) codes (`*.cube` files). _The computation of electrostatic force is mainly explained in Supplementary Material of [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101)._
 
 Output `FFLJ_?.xsf` is x,y,z component of Lenard-Jones force in units `[eV/Angstroem]` for posistion of Probe-Particle sample on grid defined by sampling of input LOCPOT.xsf or defined by `gridA,gridB,gridC,gridN` parameters in `parameters.ini`.
 
@@ -84,7 +64,7 @@ python ../../relaxed_scan.py -k 0.5 --qrange -0.05 0.0 2 --pos
 ```
 where `-k` denotes tip stiffness in `[N/m]`; `--qrange` range of charges on probe particle; and `--pos` indicates that beside the force also relaxed positions of probe particle should be exported. The results for different stiffness and probe charge are stored to independent directories. 
 
-####3. **Plotting**,
+#### 3. **Plotting**,
 where we just read output `OutFz.xsf` and `PPpos_?.xsf` and generate set of images from it. Here  we also convert of vertical force `Fz` to frequency shift `df` for given (peak-to-peak) oscillation amplitudes set by `-a` or `--arange` and given parameters of the cantilever `kCantilever,f0Cantilever` (default parameters are for standard Qplus sensor). This is done be executing script:
 ```
 python ../../plot_results.py -k 0.5 --qrange -0.05 0.0 2 --arange 0.5 2.0 2 --pos --df 
@@ -92,14 +72,21 @@ python ../../plot_results.py -k 0.5 --qrange -0.05 0.0 2 --arange 0.5 2.0 2 --po
 Flag `--df` enables plotting of the `df_???.png` images with calculated df data, while `--pos` plots the positions of probe particle positions during the simulated scan into `xy__???.png`
 This is the only part of the procedure where dependence on `matplotlib` is required. Instead you can also use other visualisation tools:   
      - By adding `--save_df` flag you can save your `df`results in `df.xsf` file, which you can visualise e.g. via VESTA.   
-     - Using '--WSxM' flag you will print each height slice into `df_???.xyz` file, readable e.g. by WSxM visualisation tools.
+     - Using `--WSxM` flag you will print each height slice into `df_???.xyz` file, readable e.g. by WSxM visualisation tools.
 
-Except for `df` also the z-component of the force acting on the tip can be plotted by using `--df` flag. The IETS signal (using variation of CO frustrated translation peak energy approximation, see [PRL 119, 166001 (2017)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.166001) for more details) can be plotted via applying `--iets=M,V,W` flag, where: M - probe particle mass [a.u.]; V - bias offset [eV]; W - peak width [eV].
+**Further outputs**
 
-Optional flags are:   
-     - `--cbar`: adds a colorbar to the `*.png` images.   
-     - `--atoms`: adds a position of atoms saved in `input_plot.xyz` into the plotted `*.png` images.   
-     - `--bonds`: adds also lines in between close-by atoms ...
+The z-component of the force acting on the tip can be plotted into `Fz_???.png` files by using `--Fz` flag. (Second electrostatics is not taken into account in the plotted force!)
+
+The IETS signal (as calculated in [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101), that means using variation of CO frustrated translation peak energy approximation, see [PRL 119, 166001 (2017)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.166001) for more details) will be calculated and plotted via applying `--iets=M,V,W` flag, where: M - probe particle mass [a.u.]; V - bias offset [eV]; W - peak width [eV].
+
+Both of these quantities can be printed into `*.xyz` files by means of `--WSxM` flag.
+
+**Optional flags:**
+
+ - `--cbar`: adds a colorbar with absolute numbers to the `*.png` images.   
+ - `--atoms`: adds a position of atoms saved in `input_plot.xyz` into the plotted `*.png` images.   
+ - `--bonds`: adds also lines in between close-by atoms ...
 
 You can also speed up the calculations and spare approx. 1/2 of your disc memory by using `--npy` behind all the scripts. It will save all your intermediate data into "machine readable" `*.npy` files, which on the other hand are hard to be debugged.
 
@@ -115,7 +102,13 @@ CO quadrupole charge vary from -0.05 to -0.30 (using sigma = 0.71 or 0.7) depend
 
 Stiffness of 0.24-0.25 N/m (`stiffness 0.24 0.24 20.0`) is mostly used for CO-tips ([Nat. Commun. 7, 11560 (2016)](https://www.nature.com/articles/ncomms11560)).
 
-`gridN` can be assigned automatically (commented or missing in `params.ini`) with division of 0.1 A.
+`gridN` can be assigned automatically (commented or missing in `params.ini`) with division of 0.1 A. 
+
+The scanning height is referred to the position of the last atom of the metal tip-base. The equilibrium position of the probe particle is then by `r0Probe`-z component lower. (4 A is default; e.g. in [Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251) and [ACS Nano 2018, 12, 5274−5283](https://pubs.acs.org/doi/10.1021/acsnano.7b08997) 3 A were used.)
+
+If in IETS you get a loads of negative frequencies, try to change the scanning grid.
+
+**Double Electrostatics**
 
 Second electrostatics ([ACS Nano 2018, 12, 5274−5283](https://pubs.acs.org/doi/10.1021/acsnano.7b08997)) can be applied by keyword `tip_base`, which has two parameters: multipole and charge. (The original electrostatics is still handled by keywords `tip` and `charge`) I.e. the metal tip-base dipole, due to Smoluchowski effect, of 1.5 Debye ([Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251)) can be applied by using `tip_base 'pz' 0.44`. This line has to be in the `params.ini` during calculations of `generateElFF.py`, `relaxed_scan.py` and `plot_results.py`. The actual metal tip-base charge is applied only in the last script (Fz and Fz -> df conversion) and does not have any effect on the relaxation.
 
