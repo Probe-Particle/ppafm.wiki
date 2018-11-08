@@ -1,9 +1,12 @@
 
 # Probe Particle Model
 
-This is implementation of efficient and simple model for simulation of High-resolution atomic force microscopy (AFM), scanning probe microscopy (STM) and inelastic tunnelling microscopy (IETS) images using classical forcefields. The main principle is shown in following image:
+This is implementation of efficient and simple model for simulation of High-resolution atomic force microscopy (AFM), scanning probe microscopy (STM) and inelastic tunnelling microscopy (IETS) images using classical forcefields. The main principle is illustrated in following image:
 
 ![](IMG/Main_image.png)
+
+_The schematics illustrates all the forces acting on the relaxing probe particle (PP - blue ball), which represents the last atom of the flexible tip apex. Those forces are: i) spring forces - representing the forces of the tip and keeping the PP bellow the last atom of the metallic tip-base (yellow ball); ii) Pauli repulsion and van der Waals attraction between the PP and fixed atoms of the substrate approximated by Lennard-Jones potential; iii) Electrostatic forces between sample (calculated via DFT) and (monopole/dipole/quadrupole) charged PP (if PP/flexible tip apex is charged)._
+
 
 The code has a form of python module which imports C/C++ library using `ctypes`. This way it should be very friendly to any further development and integration to other projects.
 
@@ -38,7 +41,28 @@ As you can see from the content of the directories 2 input files are required:
      - Atomic geometry and parameters of the cell can be also read from `geometry.in` FHI-AIMS file.
 
 As you can see in [run.sh](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/examples/Graphene/run.sh) the calculation is composed of 3 independent steps:
- 1. **Calculation of Lennard-Jones and Electrostatic forcefield over sample**. This is done by running script:
+#### 1. **Calculation of Lennard-Jones and Electrostatic forcefield over sample**.
+<table>
+    <tr>
+        <td>This is done by running script:
+```
+python generateLJFF.py -i input.xyz -q
+``` 
+if you use point-charge electrostatics model and geometry in `input.xyz` or by:
+```
+python generateElFF.py -i LOCPOT.xsf
+python generateLJFF.py -i LOCPOT.xsf
+```
+if you have Hartree potential and geometry stored in LOCPOT.xsf file ( LOCPOT.xsf can be generated e.g. from [VASP](https://www.vasp.at/) using [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html) utility). Hartree potential from [Fireball](https://sites.google.com/site/fireballofficialsite/home) (`fftpot.xsf`) or generated from [FHI-aims](https://aimsclub.fhi-berlin.mpg.de/) or [CP2K](https://www.cp2k.org) codes (`*.cube` files).
+
+Output `FFLJ_?.xsf` is x,y,z component of Lenard-Jones force in units `[eV/Angstroem]` for posistion of Probe-Particle sample on grid defined by sampling of input LOCPOT.xsf or defined by `gridA,gridB,gridC,gridN` parameters in `parameters.ini`.
+
+The `FFel_?.xsf` contains x,y,z component of Electrostatic filed in `[V/Angstroem]` (scaling by probe charge `Q` is done only in relaxed scan procedure) </td>
+    </tr>
+</table>
+
+
+This is done by running script:
 ```
 python generateLJFF.py -i input.xyz -q
 ``` 
@@ -53,13 +77,15 @@ Output `FFLJ_?.xsf` is x,y,z component of Lenard-Jones force in units `[eV/Angst
 
 The `FFel_?.xsf` contains x,y,z component of Electrostatic filed in `[V/Angstroem]` (scaling by probe charge `Q` is done only in relaxed scan procedure)  
 
- 2. **Relaxed scan of tip over sample**, where position of probe particle is relaxed in order to minimize its total energy, i.e. to find balance of force between forces from tip and sample. The sample force is found by interpolation of total force-filed obtained `Ftot = FFLJ + Q*FFel`. Spring-potential from tip. This is done by executing script:
+#### 2. **Relaxed scan of tip over sample**,
+where position of probe particle is relaxed in order to minimize its total energy, i.e. to find balance of force between forces from tip and sample. The sample force is found by interpolation of total force-filed obtained `Ftot = FFLJ + Q*FFel`. Spring-potential from tip. This is done by executing script:
 ```
 python ../../relaxed_scan.py -k 0.5 --qrange -0.05 0.0 2 --pos
 ```
 where `-k` denotes tip stiffness in `[N/m]`; `--qrange` range of charges on probe particle; and `--pos` indicates that beside the force also relaxed positions of probe particle should be exported. The results for different stiffness and probe charge are stored to independent directories. 
 
- 3. **Plotting**, where we just read output `OutFz.xsf` and `PPpos_?.xsf` and generate set of images from it. Here  we also convert of vertical force `Fz` to frequency shift `df` for given (peak-to-peak) oscillation amplitudes set by `-a` or `--arange` and given parameters of the cantilever `kCantilever,f0Cantilever` (default parameters are for standard Qplus sensor). This is done be executing script:
+####3. **Plotting**,
+where we just read output `OutFz.xsf` and `PPpos_?.xsf` and generate set of images from it. Here  we also convert of vertical force `Fz` to frequency shift `df` for given (peak-to-peak) oscillation amplitudes set by `-a` or `--arange` and given parameters of the cantilever `kCantilever,f0Cantilever` (default parameters are for standard Qplus sensor). This is done be executing script:
 ```
 python ../../plot_results.py -k 0.5 --qrange -0.05 0.0 2 --arange 0.5 2.0 2 --pos --df 
 ```   
