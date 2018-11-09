@@ -23,7 +23,7 @@
 
 [Technical-details](https://github.com/ProkopHapala/ProbeParticleModel/wiki/Technical-details)
 
-[Complex tip alias double probe particle] (TO DO)
+[Complex tip alias double probe particle](https://github.com/ProkopHapala/ProbeParticleModel/wiki/Complex-Tip-alias-Double-Probe-Particle)
 
 [GUI OpenCL] (TO DO)
 
