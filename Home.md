@@ -116,7 +116,7 @@ The actual metal tip-base charge is applied only in the last script (Fz -> df co
 
 ![](IMG/double_electrostatics.png)
 
-_Image illustrating electrostatic field around CO-tip. Green point (at the corner of triangle) stands for the ... _
+_Image illustrating electrostatic field around CO-tip - from left to right (1-3 and 5 are analytical models)  1) Electrostatic potential around quadrupole on oxygen. 2) Potential around dipole of the metallic tip-base. 3) Electrostatic potential of the whole system. 4) DFT calculated potential around CO-tip on metallic cluster, taken from Supplementary Information of [Nat. Commun. 9, 122 (2018)](https://www.nature.com/articles/s41467-017-02635-5). 5) z-component of the electric field around the whole (CO-tip + metallic tip-base) system. Green point (at the corner of triangle) depicts the last atom of the metallic tip-base, while gray and orange points illustrates positions of carbon and oxygen, respectively. The orange circle represents van der Waals radius of the oxygen atom_
 
 ## Results Example
 ![](IMG/PTCDA_Xe.png)
