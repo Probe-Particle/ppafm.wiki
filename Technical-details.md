@@ -42,4 +42,4 @@ For **periodic systems** ( `PBC=true` ) the lateral position of sample is taken 
 
 However, for **non-periodic system** it is convenient to use automatic routine `PP.autoGeom`. Please note, that this routine is not used in [generateLJFF.py](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/generateLJFF.py) by default. This routine will make a bounding box around the sample ( according to min an max coordinates of atoms ), and add some border (by default 3.0 Angstroem ) and than shift the molecule in the center of that box. The result should be aligned like this:
 
-![](IMG/PPC_lateral_alignment_nonPBC.png)
+![](IMG/PPC_lateral_alignment_autoGeom.png)
