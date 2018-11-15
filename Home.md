@@ -104,13 +104,13 @@ Stiffness of 0.24-0.25 N/m (`stiffness 0.24 0.24 20.0`) is mostly used for CO-ti
 
 `gridN` can be assigned automatically (commented or missing in `params.ini`) with division of 0.1 A. 
 
-The scanning height is referred to the position of _the last atom of the metal tip-base_. The equilibrium position of the probe particle is then by `r0Probe`-z component lower. (4 A is default; e.g. in [Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251) and [ACS Nano 2018, 12, 5274−5283](https://pubs.acs.org/doi/10.1021/acsnano.7b08997) 3 A were used.)
+The scanning height is referred to the position of _the last atom of the metal tip-base_. The equilibrium position of the probe particle is then by `r0Probe`-z component lower. (4 A is default; e.g. in [Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251) and [ACS Nano 12, 5274−5283 (2018)](https://pubs.acs.org/doi/10.1021/acsnano.7b08997) 3 A were used.)
 
 If in IETS you get a loads of negative frequencies, try to change the scanning grid or `gridN`. There are always few negative energies, especially in really close distances.
 
 **Double Electrostatics**
 
-Second electrostatics ([ACS Nano 2018, 12, 5274−5283](https://pubs.acs.org/doi/10.1021/acsnano.7b08997)) can be applied by keyword `tip_base`, which has two parameters: multipole and charge. (The original electrostatics is still handled by keywords `tip` and `charge`) I.e. the metal tip-base dipole, due to Smoluchowski effect, of 1.5 Debye ([Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251)) can be applied by using `tip_base 'pz' 0.44`. This line has to be in the `params.ini` during calculations of `generateElFF.py`, `relaxed_scan.py` and `plot_results.py`.
+Second electrostatics ([ACS Nano 12, 5274−5283 (2018)](https://pubs.acs.org/doi/10.1021/acsnano.7b08997)) can be applied by keyword `tip_base`, which has two parameters: multipole and charge. (The original electrostatics is still handled by keywords `tip` and `charge`) I.e. the metal tip-base dipole, due to Smoluchowski effect, of 1.5 Debye ([Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251)) can be applied by using `tip_base 'pz' 0.44`. This line has to be in the `params.ini` during calculations of `generateElFF.py`, `relaxed_scan.py` and `plot_results.py`.
 
 The actual metal tip-base charge is applied only in the last script (Fz -> df conversion only!) and does not have any effect on the relaxation or IETS!
 
