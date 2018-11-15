@@ -1,6 +1,6 @@
 ## Main:
 
-*Branch with code specialized mainly on simulations of images obtained with CO-tip:*
+**Branch with code specialized mainly on simulations of images obtained with CO-tip:**
 ![](IMG/Double_PP.png)
 _Two probe particles (PP) can move. Both of them interact with substrate via L-J potential and on both of them could be charged ("s" or other multipoles, but the same for both)._
 
@@ -10,35 +10,35 @@ The spring constants in [params.ini](https://github.com/ProkopHapala/ProbePartic
 #### Electrostatics:
 The electrostatics of the metal tip-base can be represented via two metal (Cu) atoms with the same multipole as PPs, like it is illustrated in the figure above, by setting `tip   None` in the [params.ini](https://github.com/ProkopHapala/ProbeParticleModel/blob/complex_tip/pyProbeParticle/defaults/params.ini). E.g. is [PTCDA_Hartree](https://github.com/ProkopHapala/ProbeParticleModel/tree/complex_tip/examples/PTCDA_Hartree) example, where the same model as in [JACS 140 (10), pp 3532–3536 (2018)](https://pubs.acs.org/doi/10.1021/jacs.8b00587). Multipole of PPs (and two Cu atoms) can be changed via `Omultipole` in [params.ini](https://github.com/ProkopHapala/ProbeParticleModel/blob/complex_tip/pyProbeParticle/defaults/params.ini). Optionally, any possible multipole (eg. dipole) at the position of the metal tip-base last atoms can be set by tip `tip pz` in the [params.ini](https://github.com/ProkopHapala/ProbeParticleModel/blob/complex_tip/pyProbeParticle/defaults/params.ini). Example, simulating the same double electrostatics as in [ACS Nano 12, 5274−5283 (2018)](https://pubs.acs.org/doi/10.1021/acsnano.7b08997) used for the best NaCl/Cu results can be found in [PTCDA_Hartree_dz2](https://github.com/ProkopHapala/ProbeParticleModel/tree/complex_tip/examples/PTCDA_Hartree_dz2) example.
 
-### params.ini _example_:
+### _params.ini_ example (as from [JACS 140 (10), pp 3532–3536 (2018)](https://pubs.acs.org/doi/10.1021/jacs.8b00587)):
 
-  PBC              True  
-  nPBC             1         1         1   
-  moleculeShift    0.0       0.0     0.0   
-  useLJ            True 
-  Catom            6                        # Z of the upper PP (C)
-  Oatom            8                        # Z of the lower PP (O)
-  rC0              0.0 0.0  1.85            # Total Metal atom-C length 1.85  
-  rO0              0.0 0.0  1.15            # Total C-O length  1.15  
-  Cklat            0.111                    # the bending spring constant of the harmonic spring potential of tip-C bond  Now it is a bending spring constant. The units should be ev/rad^2, if I am not mistaking
-  Oklat            0.109                    # t he bending spring constant of the harmonic spring potential of C-O bond
-  Ckrad            20.00                    # C radial stiffness (keep 20.0)
-  Okrad            20.00                    # O radial stiffness (keep 20.0)
-  ChargeCuUp       -0.0669933               # charge of upper Cu atom
-  ChargeCuDown     -0.0627402               # charge of lower Cu atom
-  CuUpshift        2.2422001068             # Cu-Cu z distance (important only for electrostatics and if tip = None)
-  Ccharge           0.212718                # charge of upper PP (C)
-  Ocharge          -0.11767                 # charge of upper PP (O)
-  Omultipole       's'                      # Multipole of PPs (and Cu atoms iff tip = None)
-  sigma            0.71                     # Sigma of PPs charge
-  tip              None                     # Multipole of metal tip-base (If None then, Cu atoms charge is checked)
-  tipZdisp         0.0                      # z-shift for the metal tip-base multipole
-  tipsigma         0.71                     # Sigma of metal tip-base 
-  tipcharge        0.00                     # effective charge (or dipole) of the metallic base of the tip (applied if   tip != None)
-scanMin          0.0    0.0    15.5       # start of scanning (x,y,z) 
-scanMax          20.0   20.0    19.0      # end of scanning (x,y,z)
-Amplitude 1.0 # [Å] oscilation amplitude for conversion Fz->df
-'''
+    PBC              True  
+    nPBC             1         1         1   
+    moleculeShift    0.0       0.0     0.0   
+    useLJ            True 
+    Catom            6                        # Z of the upper PP (C)
+    Oatom            8                        # Z of the lower PP (O)
+    rC0              0.0 0.0  1.85            # Total Metal atom-C length 1.85  
+    rO0              0.0 0.0  1.15            # Total C-O length  1.15  
+    Cklat            0.111                    # the bending spring constant of the harmonic spring potential of tip-C bond  Now it is a bending spring constant. The units should be ev/rad^2, if I am not mistaking
+    Oklat            0.109                    # the bending spring constant of the harmonic spring potential of C-O bond
+    Ckrad            20.00                    # C radial stiffness (keep 20.0)
+    Okrad            20.00                    # O radial stiffness (keep 20.0)
+    ChargeCuUp       -0.0669933               # charge of upper Cu atom
+    ChargeCuDown     -0.0627402               # charge of lower Cu atom
+    CuUpshift        2.2422001068             # Cu-Cu z distance (important only for electrostatics and if tip = None)
+    Ccharge           0.212718                # charge of upper PP (C)
+    Ocharge          -0.11767                 # charge of upper PP (O)
+    Omultipole       's'                      # Multipole of PPs (and Cu atoms iff tip = None)
+    sigma            0.71                     # Sigma of PPs charge
+    tip              None                     # Multipole of metal tip-base (If None then, Cu atoms charge is checked)
+    tipZdisp         0.0                      # z-shift for the metal tip-base multipole
+    tipsigma         0.71                     # Sigma of metal tip-base 
+    tipcharge        0.00                     # effective charge (or dipole) of the metallic base of the tip (applied if   tip != None)
+    scanMin          0.0    0.0    15.5       # start of scanning (x,y,z) 
+    scanMax          20.0   20.0    19.0      # end of scanning (x,y,z)
+    Amplitude 1.0                             # [Å] oscilation amplitude for conversion Fz->df
+
 
 ## References:
 
