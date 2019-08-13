@@ -14,9 +14,9 @@ The code has a form of python module which imports C/C++ library using `ctypes`.
 
 ### Installation & Compilation
 
-** UNIX/LINUX & partially MAC OS X users: **
+**UNIX/LINUX & partially MAC OS X users:**
  
-Simply clone the the gihub repository using 
+Simply clone the github repository using 
 
 `> git clone https://github.com/ProkopHapala/ProbeParticleModel.git` 
 
@@ -26,7 +26,7 @@ The code depend only on `Python 2.7` with standard `numpy` and `matplotlib` modu
 
 **Windows users:** [here.](https://github.com/ProkopHapala/ProbeParticleModel/wiki/Windows-Users)
 
-The C++ part of code is automatically recompiled every time you import the library in python. This makes debugging easier since you are sure you work with up-to-date C++ code. On the other hand is may cause some problems for Windows or OS X. In case you need to switch it off please edit corresponding [cpp_utils.make() procedure](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/cpp_utils.py); more details about it can be found [here.](https://github.com/ProkopHapala/ProbeParticleModel/wiki/Windows-Users)
+The C++ part of code is automatically recompiled every time you import the library in python. This makes debugging easier since you are sure you work with up-to-date C++ code. On the other hand is may cause some problems for Windows or OS X. In case you need to switch it off please edit corresponding [cpp_utils.make() procedure](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/cpp_utils.py); more details about it can be found [here.](https://github.com/ProkopHapala/ProbeParticleModel/wiki/Windows-Users#removing-automatic-recompilations)
    
 ### Examples
 
