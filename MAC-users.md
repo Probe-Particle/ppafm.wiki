@@ -12,7 +12,7 @@ Go to Home directory in terminal and run:
 
 `mkdir usr/`
 
-`Chmod +x ./install.rb`
+`chmod +x ./install.rb`
 
 `./install.rb`
 
