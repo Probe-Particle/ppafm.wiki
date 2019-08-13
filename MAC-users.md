@@ -1,6 +1,6 @@
 # Installation
 
-By dafaulte the _C++_ compiler (`g++`) of MAC OS is old version, which cannot read numbers like `1.0d`. The most comfortable way to avoid compilation problems is to install newer _C++_ compiler. We have good experience with compiler within [HOMEBREW](https://brew.sh/) package -- if you install _homebrew_ (optionally [try this](https://github.com/ProkopHapala/ProbeParticleModel/wiki/MAC-users#homebrew-without-sudo), if you don't have administrator rights); change your `g++` compiler for `g++-8` or `clang++` compilers in first two lines of your personal copy of [makefile](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/cpp/Makefile)
+By default, the _C++_ compiler (`g++`) of MAC OS is an old version, which cannot read numbers like `1.0d`. The most comfortable way to avoid compilation problems is to install newer _C++_ compiler. We have good experience with compiler within [HOMEBREW](https://brew.sh/) package -- if you install _homebrew_ (optionally [try this](https://github.com/ProkopHapala/ProbeParticleModel/wiki/MAC-users#homebrew-without-sudo), if you don't have administrator rights); change your `g++` compiler for `g++-8` or `clang++` compilers in first two lines of your personal copy of [makefile](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/cpp/Makefile)
 
 ### Homebrew without sudo:
 
