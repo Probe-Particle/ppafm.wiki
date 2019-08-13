@@ -14,15 +14,19 @@ The code has a form of python module which imports C/C++ library using `ctypes`.
 
 ### Installation & Compilation
 
+** UNIX/LINUX & partially MAC OS X users: **
+ 
 Simply clone the the gihub repository using 
 
 `> git clone https://github.com/ProkopHapala/ProbeParticleModel.git` 
 
-The code depend only on `Python 2.7` with standard `numpy` and `matplotlib` modules and `g++` compiler ( if you use different C/C++ compiler it should be possible but you should edit [makefile](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/cpp/Makefile) ). Otherwise it is completely self-contained. 
+The code depend only on `Python 2.7` with standard `numpy` and `matplotlib` modules and `g++` compiler ( if you use different C/C++ compiler it should be possible but you should edit your copy of [makefile](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/cpp/Makefile) ). Otherwise it is completely self-contained. 
 
-The code is developed and tested on LINUX. Installation on Windows should be also possible using `minGW`, but it is not tested and covered in our documentation. On OSX the code is running as well as on LINUX; however, sometimes updates of the `g++` compiler or usage of `g++-8` or `clang++` compilers in the [makefile](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/cpp/Makefile) are necessary.
+**MAC OS X additional comments:** [here.](https://github.com/ProkopHapala/ProbeParticleModel/wiki/MAC-Users)
 
-The C++ part of code is automatically recompiled every time you import the library in python. This makes debugging easier since you are sure you work with up-to-date C++ code. On the other hand is may cause some problem for Windows or OSX. In case you need to switch it off please edit corresponding [cpp_utils.make() procedure](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/cpp_utils.py)
+**Windows users:** [here.](https://github.com/ProkopHapala/ProbeParticleModel/wiki/Windows-Users)
+
+The C++ part of code is automatically recompiled every time you import the library in python. This makes debugging easier since you are sure you work with up-to-date C++ code. On the other hand is may cause some problems for Windows or OS X. In case you need to switch it off please edit corresponding [cpp_utils.make() procedure](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/cpp_utils.py); more details about it can be found [here.](https://github.com/ProkopHapala/ProbeParticleModel/wiki/Windows-Users)
    
 ### Examples
 
@@ -94,7 +98,7 @@ You can also speed up the calculations and spare approx. 1/2 of your disc memory
 
 We strongly recommend to keep all the parameters for the calculations (mainly multipole = `tip`, `sigma`, `PBC` and the second multipole = `tip_base`) in the `params.ini` instead of using flags.
 
-Any line in the `paramas.ini` file can be commented by using `# ` (ideally with space).
+Any line in the `params.ini` file can be commented by using `# ` (ideally with space).
 
 Multipole (dipole, quadrupole) charge **is not** multipole moment. Dipole moment can be calculated as `charge * sigma [e*A]`; quadrupole moment is `charge * sigmaˆ2 [e*Aˆ2]`.
 
