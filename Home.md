@@ -118,7 +118,7 @@ The actual metal tip-base charge is applied only in the last script (Fz -> df co
 
 _Image illustrating electrostatic field around CO-tip - from left to right (1-3 and 5 are analytical models)  1) Electrostatic potential around quadrupole on oxygen. 2) Potential around dipole of the metallic tip-base. 3) Electrostatic potential of the whole system. 4) DFT calculated potential around CO-tip on metallic cluster, taken from Supplementary Information of [Nat. Commun. 9, 122 (2018)](https://www.nature.com/articles/s41467-017-02635-5). 5) z-component of the electric field around the whole (CO-tip + metallic tip-base) system. Green point (at the corner of triangle) depicts the last atom of the metallic tip-base, while gray and orange points illustrates positions of carbon and oxygen, respectively. The orange circle represents van der Waals radius of the oxygen atom_
 
-*Note:* According to experience, the double electrostatics is important mainly for materials with strong polarization, while for (most of) molecules on metal substrates it has minor effect as you can see on ![PTCDA/Ag(111) simulations without/with (left/right) metal tip-base dipole and quadrupole: Q: -0.3/0.0/0.3 (top/middle/bottom), sigma 0.71.](IMG/10_differences_no_tip_left_tip_dip_3D_right.png) 
+*Note:* According to experience, the double electrostatics is important mainly for materials with strong polarization, while for (most of) molecules on metal substrates it has minor effect as you can see on [PTCDA/Ag(111) simulations without/with (left/right) metal tip-base dipole and quadrupole: Q: -0.3/0.0/0.3 (top/middle/bottom), sigma 0.71.](IMG/10_differences_no_tip_left_tip_dip_3D_right.png) 
 
 ## Results Example
 ![](IMG/PTCDA_Xe.png)
