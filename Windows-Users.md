@@ -1,8 +1,11 @@
-# TO BE DONE SOON
+# Under development
 
 ## Installation:
 
-Installation on Windows should be also possible using `minGW`, but it is not tested and covered in our documentation. We will work on covering in near future.
+* Installation on Windows should be possible using [minGW](http://www.mingw.org/).
+* For Windows 10 users, there is an option of installing [WSL](https://docs.microsoft.com/en-us/windows/wsl/install-win10) (Full Linux running simultaneously with Win; it can be get from Microsoft Store). We suggest installing Ubuntu.
+
+but it is not tested and covered in our documentation. We will work on covering in near future.
 
 Cheers
 
