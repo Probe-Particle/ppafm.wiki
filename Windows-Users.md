@@ -30,3 +30,23 @@ Comment out (by `#` in the beginning of the line):
 16th line: `cpp_utils.make( "PP"  )` of your copy of [core.py](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/core.py)
 
 18th line: `cpp_utils.make("GU")` of your copy of [GridUtils.py](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/GridUtils.py)
+
+### List of known issues
+(as for beginning 2020 -- for future developers)
+
+Issues:
+
+·         Wget:
+
+o   Install pywget and download the file through Python.
+
+o   Requires converting the run.sh scripts to python to use import wget. Then it makes it easy to distribute through PyPi
+
+·         Make:
+
+o   Running GnuMake on Windows is challenging.
+
+o   Installing “make” through conda (m2w64-make) allows the user to then compile using “mingw32-make” (rather than “make”).
+
+o   A better way would be to map “mingw32-make” to “make” in Windows, avoiding the need to precompile and just run the examples immediately.
+
