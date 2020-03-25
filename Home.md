@@ -106,6 +106,12 @@ CO quadrupole charge vary from -0.05 to -0.30 (using sigma = 0.71 or 0.7) depend
 
 Stiffness of 0.24-0.25 N/m (`stiffness 0.24 0.24 20.0`) is mostly used for CO-tips ([Nat. Commun. 7, 11560 (2016)](https://www.nature.com/articles/ncomms11560)).
 
+`PBC` affects only calculations of L-J poetential. The code is always periodic from the nature of its design: `PBC False` means `nPBC 0 0 0` ; `PBC True` means read `nPBC` parameter.
+
+`nPBC` affects only calculations of L-J poetential -- how many cells around the orignal one are used for L-J force-field caclulation. `nPBC 0 0 0` means only the original cell;  `nPBC 1 1 1` 3x3 cells around the original one and so on. See the image bellow.
+
+![](IMG/nPBC_PP.png)
+
 `gridN` can be assigned automatically (commented or missing in `params.ini`) with division of 0.1 A. 
 
 The scanning height is referred to the position of _the last atom of the metal tip-base_. The equilibrium position of the probe particle is then by `r0Probe`-z component lower. (4 A is default; e.g. in [Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251) and [ACS Nano 12, 5274−5283 (2018)](https://pubs.acs.org/doi/10.1021/acsnano.7b08997) 3 A were used.)
