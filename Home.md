@@ -108,7 +108,7 @@ Stiffness of 0.24-0.25 N/m (`stiffness 0.24 0.24 20.0`) is mostly used for CO-ti
 
 `PBC` affects only calculations of L-J poetential. The code is always periodic from the nature of its design: `PBC False` means `nPBC 0 0 0` ; `PBC True` means read `nPBC` parameter.
 
-`nPBC` affects only calculations of L-J poetential -- how many cells around the orignal one are used for L-J force-field caclulation. `nPBC 0 0 0` means only the original cell;  `nPBC 1 1 1` 3x3 cells around the original one and so on. See the image bellow.
+`nPBC` affects only calculations of L-J poetential -- how many cells around the orignal one are used for L-J force-field caclulation. The last number plays no-role. The total amount of cell is given by (nPBC(x).2+1).(nPBC(y).2+1) and the final geometry is always centred in the original geometry as given in the input file. `nPBC 0 0 0` means only the original cell;  `nPBC 1 1 1` 3x3 cells around the original one and so on. See the image bellow for graphical representation.
 
 ![](IMG/nPBC_PP.png)
 
