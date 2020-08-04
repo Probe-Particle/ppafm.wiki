@@ -1,8 +1,8 @@
 # Installation:
 on Windows 10:
-First get [Anaconda](https://docs.anaconda.com/anaconda/install/windows/) with new conda environment:
+First get [Anaconda](https://docs.anaconda.com/anaconda/install/windows/) with new _conda_ environment. Then download the code from github to your computer. (Probably the easiest way is through the [main page](https://github.com/ProkopHapala/ProbeParticleModel), right bottom **code** button and **download ZIP**, then unzip.) Now use the _conda_ environment:
 
-`conda create –name pp_test`
+`conda create –-name pp_test`
 
 `conda activate pp_test`
 
