@@ -20,7 +20,7 @@ Simply clone the github repository using
 
 `> git clone https://github.com/ProkopHapala/ProbeParticleModel.git` 
 
-The code depend only on `Python 2.7` with standard `numpy` and `matplotlib` modules and `g++` compiler ( if you use different C/C++ compiler it should be possible but you should edit your copy of [makefile](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/cpp/Makefile) ). Otherwise it is completely self-contained. 
+The code depend only on `Python 3` (_tested with versions >=3.6_) with standard `numpy` (_>=1.16_) and `matplotlib` (_>=3.0_) modules and `g++` (_>=5.4_) compiler (Especially for [MAC user](https://github.com/ProkopHapala/ProbeParticleModel/wiki/MAC-Users): if you use different C/C++ compiler then you need to edit your copy of the [makefile](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/cpp/Makefile) ). Otherwise it is completely self-contained. 
 
 **MAC OS X additional comments:** [here.](https://github.com/ProkopHapala/ProbeParticleModel/wiki/MAC-Users)
 
