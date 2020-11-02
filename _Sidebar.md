@@ -4,6 +4,7 @@
 
  - [Quick Start](https://github.com/ProkopHapala/ProbeParticleModel/wiki#quick-start)
    - [Installation and Compilation](https://github.com/ProkopHapala/ProbeParticleModel/wiki#installation--compilation)
+   - [Inputs](https://github.com/ProkopHapala/ProbeParticleModel/wiki#inputs)
    - [Examples](https://github.com/ProkopHapala/ProbeParticleModel/wiki#examples)
    - [Running Calculations](https://github.com/ProkopHapala/ProbeParticleModel/wiki#running-calculations)
       - [1. Force Field Sampling](https://github.com/ProkopHapala/ProbeParticleModel/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample)
