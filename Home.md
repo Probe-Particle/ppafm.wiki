@@ -28,6 +28,17 @@ The code depend only on `Python 3` (_tested with versions >=3.6_) with standard 
 
 The C++ part of code is automatically recompiled every time you import the library in python. This makes debugging easier since you are sure you work with up-to-date C++ code. On the other hand is may cause some problems for Windows or OS X. In case you need to switch it off please edit corresponding [cpp_utils.make() procedure](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/cpp_utils.py); more details about it can be found [here.](https://github.com/ProkopHapala/ProbeParticleModel/wiki/Windows-Users#removing-automatic-recompilations)
    
+### Inputs
+
+For the minimal input without any electrostatics only atomic positions are needed:
+* They can be provided in a _bas_ or _xyz_ format in and `*.xyz`file. !! Don't forget to clear the 2nd line of the _xyz_ format !! . You can also add (e.g. Mulliken) charges as an 5th column to this file. See the [**forcefield section**](https://github.com/ProkopHapala/ProbeParticleModel/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample) for more details. Also don't forget to specify the cell into the `params.ini` file.
+* Another option is to use _FHI-AIMS_ geometry format `*.in`. The cell can be read directly from the geometry file, if specified there.
+
+If you have an possibility to calculate the electrostatic = Hartree potential from an DFT codes, this should give you more precise results. At the moment 4 codes are supported: [_Fireball_](https://github.com/fireball-QMD), [_VASP_](https://www.vasp.at), [_FHI-AIMS_](https://aimsclub.fhi-berlin.mpg.de) and [_CP2K_](https://www.cp2k.org). (Using other codes shouldn't be a big problem, but beware of different units. Please write us, if you are unsure, or you are running into problems.) The files can be used to provide everything - information about electrostatics, geometry and cell. Look at the [**forcefield section**](https://github.com/ProkopHapala/ProbeParticleModel/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample) how to run the calculations using these.. With these 4 codes two input file types should be used:
+* `*.xsf` -- from _Fireball_ or _VASP_ (use [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html) to transfer `LOCPOT` into `LOCPOT.xsf`). Potential is in eV (same units as PP is using).
+* `*.cube` -- from _FHI-AIMS_ or _CP2K_. Potential in in Hartree. PP uses internal rescaling.
+* Please do not mix these workflow-paths, otherwise you can encounter problem with units.
+
 ### Examples
 
 We have prepared a few [examples](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples) which should run out-of-the-box under LINUX just by running `run.sh` bash script. This include 
