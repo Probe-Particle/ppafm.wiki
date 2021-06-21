@@ -1,6 +1,6 @@
 The Probe Particle (AFM) Model calculates all the forces that affect the Probe Particle:
 
-![](IMG/Forces.pdf)
+![](IMG/Forces.png)
 
 1. Forces caused by the interaction with (metallic) tip
 
