@@ -1,4 +1,7 @@
 The Probe Particle (AFM) Model calculates all the forces that affect the Probe Particle:
+
+![](IMG/Forces.pdf)
+
 1. Forces caused by the interaction with (metallic) tip
 
    * The lateral forces - _x_ and _y_ are holding the tip in its equilibrium position from its lateral sides. These forces are **harmonic** (spring) forces. For CO they are around 0.24 N/m. Note: For the [Double Probe Particle](https://github.com/ProkopHapala/ProbeParticleModel/wiki/Complex-Tip-alias-Double-Probe-Particle) model different forces are used, see its [wiki](https://github.com/ProkopHapala/ProbeParticleModel/wiki/Complex-Tip-alias-Double-Probe-Particle).
