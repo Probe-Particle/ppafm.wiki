@@ -30,6 +30,8 @@
 
 [GUI OpenCL] (TO DO)
 
+[KPFM approximations](https://github.com/ProkopHapala/ProbeParticleModel/wiki/KPFM-approximations)
+
 ## Related codes:
 
 [PPSTM](https://github.com/ondrejkrejci/PPSTM/)
