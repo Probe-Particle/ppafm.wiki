@@ -106,7 +106,7 @@ Both of these quantities can be printed into `*.xyz` files by means of `--WSxM` 
 
 You can also speed up the calculations and spare approx. 1/2 of your disc memory by using `--npy` behind all the scripts. It will save all your intermediate data into "machine readable" `*.npy` files, which on the other hand are hard to be debugged.
 
-There are also other flags, that are connected with other developments. For example see [KPFM flags here].
+There are also other flags, that are connected with other developments. For example see [KPFM approximations here](https://github.com/ProkopHapala/ProbeParticleModel/wiki/KPFM-approximations).
 
 ### Note on parameters in params.in and double electrostatics:
 
