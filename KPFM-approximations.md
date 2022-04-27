@@ -2,6 +2,8 @@
 
 The KPFM (Kelvin Probe Force Microscopy) _flags_ and _key-words_ in the **PPM/Master** part are only models, that were developed through [QMKPFM project](https://github.com/SINGROUP/KPFM_sim/wiki/QMKPFM). They are based on the equation (1) of [L. Gross et al. AFM and KPFM contrast PRB paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.155455). It is also explained in [this video poster](https://youtu.be/hbAlABSMaRg) starting from 0:40.
 
+This work **IS NOT** connected with PPM related KPFM technique published in [SCIENCE  374, pp. 863-867 (2021)](https://www.science.org/doi/abs/10.1126/science.abk1479).
+
 # Key Words
 
 The _key-words_ are connected only with the _z_-component of electrostatic field above the sample as suggested in [the PRB paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.155455) and so, if you are considering the far-away scans, where your probe-particle is not relaxing, it should accurately capture the KPFM signal, but the exact point of measurements (last PP/last metal atom/C in case of CO?) is still unknown.
