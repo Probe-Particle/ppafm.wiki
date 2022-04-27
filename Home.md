@@ -102,8 +102,11 @@ Both of these quantities can be printed into `*.xyz` files by means of `--WSxM` 
  - `--cbar`: adds a colorbar with absolute numbers to the `*.png` images.   
  - `--atoms`: adds a position of atoms saved in `input_plot.xyz` into the plotted `*.png` images.   
  - `--bonds`: adds also lines in between close-by atoms ...
+ - `--no_int`: allows for plotting of images without any interpolation between pixels
 
 You can also speed up the calculations and spare approx. 1/2 of your disc memory by using `--npy` behind all the scripts. It will save all your intermediate data into "machine readable" `*.npy` files, which on the other hand are hard to be debugged.
+
+There are also other flags, that are connected with other developments. For example see [KPFM flags here].
 
 ### Note on parameters in params.in and double electrostatics:
 
