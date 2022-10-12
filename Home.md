@@ -132,6 +132,20 @@ The scanning height is referred to the position of _the last atom of the metal t
 
 If in IETS you get a loads of negative frequencies, try to change the scanning grid or `gridN`. There are always few negative energies, especially in really close distances.
 
+**Cell definitions**
+
+The code expects, that your system is in the cell starting in 0,0,0, given by the 3 lattice vectors - each of them is a row: **1st** is `gridA`; **2nd** `gridB` and the **last** one is `gridC` (normally 0. 0. _height of cell_ ) - basically the same strategy as in [ASE](https://wiki.fysik.dtu.dk/ase/index.html):
+- For example if your system has centre of mass at 0,0,0 you can run into problems (sometimes problem with FHI-aims).
+- Or if your geometry is bellow 0 in _z_ then the atoms are not captured properly, regardless of stated `PBC` or `nPBC`. 
+- it is also good practise to leave enough space above the top-most atoms in the _z_ direction: 15 Angstrom is pretty safe.
+- which leads to another good practise to shift the system to a lower part of your cell.
+
+**If you are using hartree potential (xsf or cube files)**; Then you do not need to care about these - the points of the grid are exactly the same as in those file with potential.
+- If you want better (more dense) spacing or larger cell, then you need to redo you DFT calculations with adjusted parameters
+
+**If not -- you have to specify:** `gridA` , `gridB` and `gridC` by hand (default values do not make any sense):
+- if you have system that is periodic in _x_ and _y_ (surface) than adjust `gridA` and `gridB` with the exact lattice vector; `gridC` needs to have enough space about the atoms (as mentioned above).
+
 **Double Electrostatics**
 
 Second electrostatics ([ACS Nano 12, 5274−5283 (2018)](https://pubs.acs.org/doi/10.1021/acsnano.7b08997)) can be applied by keyword `tip_base`, which has two parameters: multipole and charge. (The original electrostatics is still handled by keywords `tip` and `charge`) I.e. the metal tip-base dipole, due to Smoluchowski effect, of 1.5 Debye ([Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251)) can be applied by using `tip_base 'pz' 0.44`. This line has to be in the `params.ini` during calculations of `generateElFF.py`, `relaxed_scan.py` and `plot_results.py`.
