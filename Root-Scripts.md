@@ -1,8 +1,8 @@
 # Essential 
 
-* `conv_rho.py`, `conv_rho_mini.py`  - Produce Pauli-Forcefield from convolution of tip&sample electron density. It is used with DensityOverlap version of the code [Ruben Parez et.al.]. `conv_rho_mini.py` seems to be just old version and can be deleted.
-   IMPORTAINCE: Essential
-   ACTION: Keep
+* `conv_rho.py`, `conv_rho_mini.py`  - Produce Pauli-Forcefield from convolution of tip&sample electron density. It is used with DensityOverlap version of the code [Ruben Parez et.al.]. `conv_rho_mini.py` seems to be just old version and can be deleted.\
+   IMPORTAINCE: Essential\
+   ACTION: Keep\
 
 * `generateElFF_point_charges.py` - generate Electrostatic forcefield using point charges
    IMPORTAINCE: Essential
