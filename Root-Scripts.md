@@ -43,7 +43,7 @@
    IMPORTAINCE: Not essential, but nice example if you want to dig deeper into probe-particle model properties \
    ACTION:  move to /utils folder ?
 
-* 'extract_densities.py' - Utility to extract 1D electron density cuts rho(z) from CHGCAR.xsf above each atom of sample. This is useful to guess parameters of Density-Overlpap model for Pauli, LJ-paremeters, or generally rationalize why some atoms are more or less visible at certain height. \
+* `extract_densities.py` - Utility to extract 1D electron density cuts rho(z) from CHGCAR.xsf above each atom of sample. This is useful to guess parameters of Density-Overlpap model for Pauli, LJ-paremeters, or generally rationalize why some atoms are more or less visible at certain height. \
    IMPORTAINCE: Utility. Not essential for PPAFM but sometimes useful in general \
    ACTION:  move to /utils folder ?
 
