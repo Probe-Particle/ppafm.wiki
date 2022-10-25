@@ -102,9 +102,26 @@
    IMPORTAINCE: Not essential
    ACTION: move to /dev folder or delete
 
-* `relaxed_scan_PVE.py` - do scan with relaxing probe-particle using force-field coposed of 3 components (PVE: P=Pauli from DensityOverlap V=van der Waals from C6/R^6 as atractive part of Lennard-Jones, E=Electrostatics from convolution of Hartree potential and density)  
+* `relaxed_scan_PVE.py` - do scan with relaxing probe-particle using force-field composed of 3 components (PVE: P=Pauli from DensityOverlap V=van der Waals from C6/R^6 as atractive part of Lennard-Jones, E=Electrostatics from convolution of Hartree potential and density)  
    IMPORTAINCE: Essential
    ACTION: Keep
 
+* `relaxed_scan.py` - do scan with relaxing probe-particle using force-field composed of 2 components (Electrostatics and Lennard-Jones or Morse)  
+   IMPORTAINCE: Essential
+   ACTION: Keep
 
+* `runOpenCLbatch.py`,`runOpenCLbatchRot_class.py`,`runOpenCLbatchRot.py`,`runOpenCLbatchRot2.py`   - generate training data using OpenCL version of the code. Perhaps the latest is `runOpenCLbatchRot_class.py` and other should be deleted, but not sure
+   IMPORTAINCE: Not sure which is latest
+   ACTION: try merge with other `runOpenCLbatch_*.py`, see which is latest
 
+* `subChgCore.py`,`subChgCore_cpp.py` - Substract core density from CHGCAR to compensate positive ions and get something like density difference (SCF-Neutral atom). Not sure which is latest, perhaps _cpp. But this function is already done in HighLevel.py PPH.subtractCoreDensities() which is used in generateElFF.py
+   IMPORTAINCE: Not essential, perhaps just developement/debugging
+   ACTION: move to /dev or delete
+
+* `Viewer.py` - GUI to load .xsf files and view it (brows over slices). Not sure if it is working right now.
+   IMPORTAINCE: Not essential, but perhaps useful utility in general
+   ACTION: move to /gui or /utils
+
+* `xsf2png.py` - takes arbitrary 3D grid in .xsf format and plot it slice-by-slice into .png images
+    IMPORTAINCE: Not essential, but useful utility in general
+   ACTION: move to /utils
