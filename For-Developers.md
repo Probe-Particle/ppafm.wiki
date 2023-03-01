@@ -2,7 +2,7 @@
 
 * **Issue first**. Initiating any modification to the code should typically involve creating an issue. This encompasses bug reports, inquiries, or requests for additional features.
 * **Pull request** (PR) is the response to an issue. We often make PRs that target the `main` branch.
-* **Pre-commit hooks** are used to improve the quality of the code. Please apply them before making a PR.
+* **Pre-commit hooks** are used to improve the quality of the code. Please apply them before making a PR. See more in the [corresponding section](#enable-pre-commit-hooks)
 
 
 
