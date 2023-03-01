@@ -21,5 +21,7 @@ $ pre-commit install.
 
 Once this is done, any time you run `git commit` - the pre-commit hooks will run automatically, acting on the files with staged changes.
 
+**Pre-commit configuration** can be found in the [`.pre-commint-config.yaml`](https://github.com/Probe-Particle/ppafm/blob/main/.pre-commit-config.yaml) file in the root folder of the repository.
+
 _Not recommended_
 If for some reason, you don't want to run pre-commit, you can add the `--no-verify` option: `git commit --no-verify`. However, we intend to merge PRs that pass the pre-commit checks. This policy will get more strict with time.
