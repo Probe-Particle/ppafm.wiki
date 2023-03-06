@@ -34,7 +34,8 @@ Here are the necessary steps to make a new `ppafm` release:
 1. Switch to the `main` branch and make sure you have it up-to-date: `$ git checkout main && git pull`
 2. Make a new branch e.g. `release/0.3.1`: `$ git checkout -b release/0.3.1`
 3. Increment `__version__` in `ppafm/version.py`.
-4. Push the changes to GitHub.
+3. Commit the changes with the `Release 0.3.1` commit message: `$ git commit -m "Release 0.3.1"`.
+4. Push the changes to GitHub. `$ git push` (_this will fail, but `git` will suggest the right command_).
 5. Create a PR from the `release/0.3.1` to the `main` branch.
 6. Once the tests are passed and the PR is approved, merge it (use squash-merge).
 7. Go to the command line and pull the `main` branch (locally, on your machine): `$ git checkout main && git pull`.
