@@ -6,7 +6,7 @@
 
 
 
-# Enable pre-commit hooks.
+# Enable pre-commit hooks
 
 To enable pre-commit hooks, please do the following steps:
 1. Make sure you are in the root folder of the repository.
@@ -25,3 +25,24 @@ Once this is done, any time you run `git commit` - the pre-commit hooks will run
 
 _Not recommended_
 If for some reason, you don't want to run pre-commit, you can add the `--no-verify` option: `git commit --no-verify`. However, we intend to merge PRs that pass the pre-commit checks. This policy will get more strict with time.
+
+
+# Make a new release
+
+Here are the necessary steps to make a new `ppafm` release:
+
+1. Switch to the `main` branch and make sure you have it up-to-date: `$ git checkout main && git pull`
+2. Make a new branch e.g. `release/0.3.1`: `$ git checkout -b release/0.3.1`
+3. Increment `__version__` in `ppafm/version.py`.
+4. Push the changes to GitHub.
+5. Create a PR from the `release/0.3.1` to the `main` branch.
+6. Once the tests are passed and the PR is approved, merge it (use squash-merge).
+7. Go to the command line and pull the `main` branch (locally, on your machine): `$ git checkout main && git pull`.
+8. Delete the `release/0.3.1` branch locally: `$ git branch -d release/0.3.1`.
+9. Make a new annotated tag: `git tag -a v0.3.1`. Suggested commit message: `Release v0.3.1`.
+10. Push the new tag to GitHub: `git push --tags`.
+11. Create a [new release on GitHub](https://github.com/Probe-Particle/ppafm/releases/new).
+12. Remove an old `dist` folder and create a new one: `$ rm -rf dist && python setup.py sdist`.
+13. Upload the package to [test.pypi.org](https://test.pypi.org/project/ppafm/) to make sure everything is as expected: `$ twine upload --repository-url https://test.pypi.org/legacy/ dist/*`
+14. Upload the package to [pypi.org](https://pypi.org/project/ppafm/): `$ twine upload dist/*`
+
