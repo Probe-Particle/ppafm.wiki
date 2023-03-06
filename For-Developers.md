@@ -44,6 +44,6 @@ Here are the necessary steps to make a new `ppafm` release:
 10. Push the new tag to GitHub: `git push --tags`.
 11. Create a [new release on GitHub](https://github.com/Probe-Particle/ppafm/releases/new).
 12. Remove an old `dist` folder and create a new one: `$ rm -rf dist && python -m build`.
-13. Upload the package to [test.pypi.org](https://test.pypi.org/project/ppafm/) to make sure everything is as expected: `$ twine upload --repository-url https://test.pypi.org/legacy/ dist/*`
-14. Upload the package to [pypi.org](https://pypi.org/project/ppafm/): `$ twine upload dist/*`
+13. Upload the package to [test.pypi.org](https://test.pypi.org/project/ppafm/) to make sure everything is as expected: `$ twine upload --repository-url https://test.pypi.org/legacy/ dist/ppafm-*.tar.gz`
+14. Upload the package to [pypi.org](https://pypi.org/project/ppafm/): `$ twine upload dist/ppafm-*.tar.gz`
 
