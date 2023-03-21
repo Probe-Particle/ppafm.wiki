@@ -51,8 +51,7 @@ Here are the necessary steps to make a new `ppafm` release:
 
 # Test-Driven Development (TDD)
 
-[Here is a link](https://realpython.com/courses/test-driven-development-pytest/) to a short tutorial on TDD.
-In short, TDD typically involves the following steps:
+TDD typically involves the following steps:
 
 1. Write a test that fails since the code is not written yet.
 2. Write a minimal code that makes the test succeed.
