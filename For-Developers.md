@@ -3,6 +3,7 @@
 * **Issue first**. Initiating any modification to the code should typically involve creating an issue. This encompasses bug reports, inquiries, or requests for additional features.
 * **Pull request** (PR) is the response to an issue. We often make PRs that target the `main` branch. In the PR description, we write `fixes #NN` where #NN corresponds to the issue ID this PR aims to fix.
 * **Pre-commit hooks** are used to improve the quality of the code. Please apply them before making a PR. See more in the [corresponding section](#enable-pre-commit-hooks)
+* **Test-Driven Development (TDD)**. We first write a test that defines the desired behaviour of the code and then write code that passes that test. See more in the [corresponding section](#test-driven-development-tdd).
 
 
 
@@ -47,3 +48,5 @@ Here are the necessary steps to make a new `ppafm` release:
 13. Upload the package to [test.pypi.org](https://test.pypi.org/project/ppafm/) to make sure everything is as expected: `$ twine upload --repository-url https://test.pypi.org/legacy/ dist/ppafm-*.tar.gz`
 14. Upload the package to [pypi.org](https://pypi.org/project/ppafm/): `$ twine upload dist/ppafm-*.tar.gz`
 
+
+# Test-Driven Development (TDD)
