@@ -56,3 +56,7 @@ TDD typically involves the following steps:
 1. Write a test that fails since the code is not written yet.
 2. Write a minimal code that makes the test succeed.
 3. Improve the quality of the code with better design and maintainability.
+
+# C++ extension compilation
+
+Normally the C++ extensions are compiled once during the build of the pip package. However, during development it is often required to compile the C++ extensions continually after each modification. To help with this, ppafm offers the environment variable PPAFM_RECOMPILE, which when set to any non-empty value will make the C++ code recompile every time the extensions are imported. You could, e.g., set the variable in the beginning of a script, export PPAFM_RECOMPILE=1, or on a per run basis, PPAFM_RECOMPILE=1 ./run.sh.
