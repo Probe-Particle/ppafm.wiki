@@ -13,8 +13,10 @@ To enable pre-commit hooks, please do the following steps:
 1. Make sure you are in the root folder of the repository.
 2. Install ppafm with its development dependencies:
 ```bash
-$ pip install .[dev]
+$ pip install -e .[dev]
 ````
+Note the `-e` option that makes the installation editable: the installed `ppafm` package will read its files from the repository so that if the files are modified, the changes are reflected also in the installed package immediately.
+
 3. Install pre-commit:
 ```bash
 $ pre-commit install.
@@ -59,4 +61,4 @@ TDD typically involves the following steps:
 
 # C++ extension compilation
 
-Normally the C++ extensions are compiled once during the build of the pip package. However, during development it is often required to compile the C++ extensions continually after each modification. To help with this, ppafm offers the environment variable PPAFM_RECOMPILE, which when set to any non-empty value will make the C++ code recompile every time the extensions are imported. You could, e.g., set the variable in the beginning of a script, export PPAFM_RECOMPILE=1, or on a per run basis, PPAFM_RECOMPILE=1 ./run.sh.
+Normally the C++ extensions are compiled once during the build of the pip package. However, during development it is often required to compile the C++ extensions continually after each modification. To help with this, ppafm offers the environment variable `PPAFM_RECOMPILE`, which when set to any non-empty value will make the C++ code recompile every time the extensions are imported. You could, e.g., set the variable in the beginning of a script, export `PPAFM_RECOMPILE=1`, or on a per run basis, `PPAFM_RECOMPILE=1 ./run.sh`.
