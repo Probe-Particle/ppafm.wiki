@@ -18,15 +18,13 @@ The code has a form of python module which imports C/C++ library using `ctypes`.
  
 Simply clone the github repository using 
 
-`> git clone https://github.com/ProkopHapala/ProbeParticleModel.git` 
+`> pip install ppafm` 
 
-The code depend only on `Python 3` (_tested with versions >=3.6_) with standard `numpy` (_>=1.16_) and `matplotlib` (_>=3.0_) modules and `g++` (_>=5.4_) compiler (Especially for [MAC user](https://github.com/ProkopHapala/ProbeParticleModel/wiki/MAC-Users): if you use different C/C++ compiler then you need to edit your copy of the [makefile](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/cpp/Makefile) ). Otherwise it is completely self-contained. 
+The code depend only on `Python 3` (_>=3.7_) with standard `numpy` (_>=1.20_) and `matplotlib` (_>=3.0_) modules and `pip` Otherwise it is completely self-contained. Any compilation should not be needed now. Pip should work on all platforms, but work is still in development. If you do not have the administrator privelages, try:
 
-**MAC OS X additional comments:** [here.](https://github.com/ProkopHapala/ProbeParticleModel/wiki/MAC-Users)
+`> pip install --user ppafm` 
 
-**Windows users:** [here.](https://github.com/ProkopHapala/ProbeParticleModel/wiki/Windows-Users)
-
-The C++ part of code is automatically recompiled every time you import the library in python. This makes debugging easier since you are sure you work with up-to-date C++ code. On the other hand is may cause some problems for Windows or OS X. In case you need to switch it off please edit corresponding [cpp_utils.make() procedure](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/cpp_utils.py); more details about it can be found [here.](https://github.com/ProkopHapala/ProbeParticleModel/wiki/Windows-Users#removing-automatic-recompilations)
+If you want to contribute to development, please read [here](https://github.com/Probe-Particle/ppafm/wiki/For-Developers)
    
 ### Inputs
 
