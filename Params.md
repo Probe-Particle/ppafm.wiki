@@ -22,6 +22,7 @@ Meaning of these parameters is following:
 
 # ====== Forcefield-Model parameters
 'ffModel':     'LJ',                                            # London+Pauli potential model 'Morse' or 'LJ' (if Pauli computed by 
+'vdWDampKind' : 2,                                             # kind of damping function used when  ffModel==`vdW` (together with density-overlap) 
 'Apauli':    18.0,                                              # [1] Amplitude for density-overlap E_paul =Apauli*(rho_tip*rho_sample)^Bpauli
 'Bpauli':     1.0,                                              # [1] Exponent  for density-overlap E_paul =Apauli*(rho_tip*rho_sample)^Bpauli
 density-overlap use just 'vdW' ) 
@@ -65,5 +66,4 @@ anchor point)
 'Rtip'         :  30.0,                                        # ???? perhaps not used Rtip 
 'permit'       :  0.00552634959,                               # ???? Permitivity? This is certainly from Aurelio/KPFM ?
 'Vrange':   0.0,                                               # ???? Randge of voltage - seems to be from Aurelio/KPFM ? or STM ? 
-'vdWDampKind' : 2,                                             # kind of damping function used when  ffModel==`vdW` (together with density-overlap) 
 ```
