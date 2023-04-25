@@ -19,7 +19,7 @@ Note the `-e` option that makes the installation editable: the installed `ppafm`
 
 3. Install pre-commit:
 ```bash
-$ pre-commit install.
+$ pre-commit install
 ```
 
 Once this is done, any time you run `git commit` - the pre-commit hooks will run automatically, acting on the files with staged changes.
