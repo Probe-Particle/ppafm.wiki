@@ -32,23 +32,38 @@ If for some reason, you don't want to run pre-commit, you can add the `--no-veri
 
 # Make a new release
 
-Here are the necessary steps to make a new `ppafm` release:
+To create a new release, clone the repository, install development dependencies with `pip install -e '.[dev]'`, and then execute `bumpver update [--major|--minor|--patch] [--tag-num --tag [alpha|beta|rc]]`.
+This will:
 
-1. Switch to the `main` branch and make sure you have it up-to-date: `$ git checkout main && git pull`
-2. Make a new branch e.g. `release/0.3.1`: `$ git checkout -b release/0.3.1`
-3. Increment `__version__` in `ppafm/version.py`.
-3. Commit the changes with the `Release 0.3.1` commit message: `$ git commit -m "Release 0.3.1"`.
-4. Push the changes to GitHub. `$ git push` (_this will fail, but `git` will suggest the right command_).
-5. Create a PR from the `release/0.3.1` to the `main` branch.
-6. Once the tests are passed and the PR is approved, merge it (use squash-merge).
-7. Go to the command line and pull the `main` branch (locally, on your machine): `$ git checkout main && git pull`.
-8. Delete the `release/0.3.1` branch locally: `$ git branch -d release/0.3.1`.
-9. Make a new annotated tag: `git tag -a v0.3.1`. Suggested commit message: `Release v0.3.1`.
-10. Push the new tag to GitHub: `git push --tags`.
-11. Create a [new release on GitHub](https://github.com/Probe-Particle/ppafm/releases/new).
-12. Remove an old `dist` folder and create a new one: `$ rm -rf dist && python -m build`.
-13. Upload the package to [test.pypi.org](https://test.pypi.org/project/ppafm/) to make sure everything is as expected: `$ twine upload --repository-url https://test.pypi.org/legacy/ dist/ppafm-*.tar.gz`
-14. Upload the package to [pypi.org](https://pypi.org/project/ppafm/): `$ twine upload dist/ppafm-*.tar.gz`
+  1. Create a tagged release with bumped version and push it to the repository.
+  2. Trigger a GitHub actions workflow that creates a GitHub release and publishes it on PyPI.
+
+Additional notes:
+
+  - Use the `--dry` option to preview the release change.
+  - The release tag (e.g. a/b/rc) is determined from the last release.
+    Use the `--tag` option to switch the release tag.
+  - To update the tag number, use the `--tag-num` option.
+  - This package follows [semantic versioning](https://semver.org/).
+
+
+Examples:
+
+```bash
+bumpver update --minor  # To update minor version, e.g. 1.0.0 -> 1.0.1 or 1.0.0b0 -> 1.0.1b0
+```
+
+```bash
+bumpver update --tag-num  # To update tag number, e.g. 1.0.0b0 -> 1.0.0b1
+```
+
+```bash
+bumpver update --tag beta  # To make a beta release, e.g. 1.0.0 -> 1.0.0b0
+```
+
+```bash
+bumpver update --tag final  # To make a final release (no tag), e.g. 1.0.0b0 -> 1.0.0
+```
 
 
 # Test-Driven Development (TDD)
@@ -61,4 +76,4 @@ TDD typically involves the following steps:
 
 # C++ extension compilation
 
-Normally the C++ extensions are compiled once during the build of the pip package. However, during development it is often required to compile the C++ extensions continually after each modification. To help with this, ppafm offers the environment variable `PPAFM_RECOMPILE`, which when set to any non-empty value will make the C++ code recompile every time the extensions are imported. You could, e.g., set the variable in the beginning of a script, export `PPAFM_RECOMPILE=1`, or on a per run basis, `PPAFM_RECOMPILE=1 ./run.sh`.
+Normally the C++ extensions are compiled once during the build of the pip package. However, during development, it is often required to compile the C++ extensions continually after each modification. To help with this, ppafm offers the environment variable `PPAFM_RECOMPILE`, which when set to any non-empty value will make the C++ code recompile every time the extensions are imported. You could, e.g., set the variable at the beginning of a script, export `PPAFM_RECOMPILE=1`, or on a per run basis, `PPAFM_RECOMPILE=1 ./run.sh`.
