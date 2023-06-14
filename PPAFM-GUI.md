@@ -21,3 +21,25 @@ Hover the mouse cursor over any parameter for a tooltip explaining the meaning o
 * In case there are multiple OpenCL devices installed on the system, use the `-l` or `--list-devices` option to list available devices and choose the device using the `-d` or `--device` option with the device platform number as the argument.
 
 *Note that while input files without charges work, depending on the system, the resulting image may be significantly different from an image with electrostatics, and therefore may not be representative of reality. If no electrostatics are included, this is indicated in the title of the image.
+
+## Launching from the desktop
+Launching GUI applications from the command line is no fun, so you may want to create a desktop icon for `ppafm-gui`.
+
+### Linux
+On Linux desktops, you can create a [desktop entry](https://wiki.archlinux.org/title/Desktop_entries) by creating a .desktop file. Create a file named `ppafm-gui.desktop` inside `~/.local/share/applications/` with the following contents
+```
+[Desktop Entry]
+Type=Application
+Name=PPAFM-GUI
+Comment=Simulate high-resolution atomic force microscopy images
+Exec=ppafm-gui %f
+Terminal=false
+```
+A new application named `PPAFM-GUI` should appear in your list of applications (may require a re-login) and you should be able to open files with this application in your file manager with right-click->"Open with..." dialog. You may want to modify the `Exec` line with additional options to, for example, choose the OpenCL device with the `-d` option.
+
+### Windows
+
+Go to the desktop and create a new shortcut with right-click->New->Shortcut. In item location field, type `ppafm-gui`. Click Next, and type any name you want for the shortcut. Double-clicking the shortcut should now open the GUI. It should also be searchable in the Start menu, and you can associate file types to the shortcut with right-click->"Open With". You can modify command-line arguments to the application by right-click->Properties on the shortcut and modify the `Target` field.
+
+## MacOS support
+Apple has officially deprecated OpenCL in favor of their Metal platform since MacOS 10.14, so support is not guaranteed into the future. We haven't tested the GUI on MacOS, but you could try anyway. Running with `pocl` according to the [pyopencl documentation](https://documen.tician.de/pyopencl/misc.html#enabling-access-to-cpus-and-gpus-via-py-opencl) should work.
