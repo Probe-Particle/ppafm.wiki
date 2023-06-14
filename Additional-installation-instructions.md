@@ -25,7 +25,7 @@ You can install `ppafm` in an [Anaconda](https://www.anaconda.com/) environment.
 ```
 conda create -n ppafm python=3.11
 ```
-You can substitute `ppafm` for whatever name you want for the environment, and choose your preferred version of python. Next, activate the environment, and install ppafm:
+You can substitute `ppafm` for whatever name you want for the environment, and choose your preferred version of Python. Next, activate the environment, and install ppafm:
 ```
 conda activate ppafm
 pip install ppafm
