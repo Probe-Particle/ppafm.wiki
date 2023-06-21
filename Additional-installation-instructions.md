@@ -1,5 +1,7 @@
 The main way of installing ppafm is described in the [README](https://github.com/Probe-Particle/ppafm#installation). However, there are some alternative ways of running the code, and some additional factors you may need to consider on different platforms that are discussed here.
 
+NOTE: at the moment the PyPI packages only contain the source distribution, and not the wheels, which means that you need to have the build dependencies installed on your system when installing with pip, [see below](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions#build-from-source). This is currently being worked on: [issue #106](https://github.com/Probe-Particle/ppafm/issues/106).
+
 ## Other installation options
 
 ### Docker container
