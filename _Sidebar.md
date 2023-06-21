@@ -30,6 +30,8 @@
 
 [PPAFM-GUI](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI)
 
+[Additional installation instructions](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions)
+
 [For Developers](https://github.com/Probe-Particle/ppafm/wiki/For-Developers)
 
 [KPFM approximations](https://github.com/Probe-Particle/ppafm/wiki/KPFM-approximations)
