@@ -28,7 +28,7 @@
 
 [Complex tip alias double probe particle](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle)
 
-[GUI OpenCL] (TO DO)
+[PPAFM-GUI](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI)
 
 [For Developers](https://github.com/Probe-Particle/ppafm/wiki/For-Developers)
 
