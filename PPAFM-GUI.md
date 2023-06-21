@@ -18,6 +18,7 @@ Hover the mouse cursor over any parameter for a tooltip explaining the meaning o
 * Click on the `View Forcefield` button to view different components of the force field. Note that the forcefield box size is inferred automatically from the scan size and is bigger than the scan size. Take into account the probe particle equilibrium distance when comparing the reported z-coordinates between the forcefield and the df image.
 * Click on the `Edit Forcefield` button to edit the per-species parameters of the Lennard-Jones forcefield.
 * Save the current image or df data by clicking the `Save Image...` or `Save df...` buttons at the bottom.
+* The `Save parameters...` and `Load parameters...` buttons can be used for saving all of the parameters in the GUI into a `params.ini` file or loading all of the parameters from an existing file. The `params.ini` file is the format used by the [command-line interface to `ppafm`](https://github.com/Probe-Particle/ppafm/wiki/Params).
 * In case there are multiple OpenCL devices installed on the system, use the `-l` or `--list-devices` option to list available devices and choose the device using the `-d` or `--device` option with the device platform number as the argument.
 
 *Note that while input files without charges work, depending on the system, the resulting image may be significantly different from an image with electrostatics, and therefore may not be representative of reality. If no electrostatics are included, this is indicated in the title of the image.
