@@ -42,7 +42,7 @@ pip install ppafm[opencl]
 
 Install dependencies:
 * Linux/MacOS: Install `g++` and `make`. On Ubuntu, for example, `sudo apt install g++ make`.
-* Windows: Install Visual Studio Build Tools: https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022. Make sure to check the Desktop development with C++ option during the installation.
+* Windows: Install Visual Studio Build Tools: https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022. Make sure to check the "Desktop development with C++" option during the installation. Launch the newly-installed `x64 Native Tools Command Prompt for VS 2022` and run the following commands inside this prompt.
 
 Clone the repo and install with `pip`:
 ```
