@@ -50,7 +50,11 @@ Additional notes:
 Examples:
 
 ```bash
-bumpver update --minor  # To update minor version, e.g. 1.0.0 -> 1.0.1 or 1.0.0b0 -> 1.0.1b0
+bumpver update --minor  # To update minor version, e.g. 1.0.0 -> 1.1.0 or 1.0.0b0 -> 1.1.0b0
+```
+
+```bash
+bumpver update --patch  # To update patch version, e.g. 1.0.0 -> 1.0.1 or 1.0.0b0 -> 1.0.1b0
 ```
 
 ```bash
@@ -58,7 +62,7 @@ bumpver update --tag-num  # To update tag number, e.g. 1.0.0b0 -> 1.0.0b1
 ```
 
 ```bash
-bumpver update --tag beta  # To make a beta release, e.g. 1.0.0 -> 1.0.0b0
+bumpver update --patch --tag alpha  # To make an alpha release with next patch number, e.g. 1.0.0 -> 1.0.1a0
 ```
 
 ```bash
