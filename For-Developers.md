@@ -36,7 +36,7 @@ To create a new release, clone the repository, install development dependencies 
 This will:
 
   1. Create a tagged release with bumped version and push it to the repository.
-  2. Trigger a GitHub actions workflow that creates a GitHub release and publishes it on PyPI.
+  2. Trigger a GitHub actions workflow that creates a GitHub release and publishes it on PyPI. Note: CI - Continuos Integration (of the code).
 
 Additional notes:
 
