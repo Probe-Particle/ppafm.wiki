@@ -24,7 +24,7 @@ The code depend only on `Python 3` (_>=3.7_) with standard `numpy` (_>=1.20_) an
 
 `> pip install --user ppafm` 
 
-If you want to contribute to development, please read [here](https://github.com/Probe-Particle/ppafm/wiki/For-Developers)
+For additional info about the installation, please check [here](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions). If you want to contribute to development, please read [here](https://github.com/Probe-Particle/ppafm/wiki/For-Developers)
    
 ### Inputs
 
