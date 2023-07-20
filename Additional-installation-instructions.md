@@ -1,4 +1,4 @@
-The main way of installing ppafm is described in the [Wiki main page](https://github.com/Probe-Particle/ppafm/wiki#installation--compilation) and [README](https://github.com/Probe-Particle/ppafm#installation). However, there are some alternative ways of running the code, and some additional factors you may need to consider on different platforms that are discussed here. (For example on Windows PowerShell is often not working out of the box, therefore we suggest Docker, or Anaconda environment for easier setup.)
+The main way of installing ppafm is described in the [Wiki main page](https://github.com/Probe-Particle/ppafm/wiki#installation--compilation) and [README](https://github.com/Probe-Particle/ppafm#installation). However, there are some alternative ways of running the code, and some additional factors you may need to consider on different platforms that are discussed here. (For example oWindows PowerShell is often not working out of the box, therefore we suggest Docker, or Anaconda environment for easier setup.)
 
 ## Other installation options
 
@@ -21,7 +21,7 @@ $ docker run --rm -it -v ${PWD}:/exec ppafm:latest <ppafm command>
 Here `<ppafm command>` stands for any of the standard scripting commands in ppafm, such as `ppafm-generate-elff`.
 
 ### Anaconda
-You can install `ppafm` in an [Anaconda](https://www.anaconda.com/) environment. First create a new environment
+You can install `ppafm` in an [Anaconda](https://www.anaconda.com/) environment. (On Windows launch PowerSchell terminal from the Anaconda navigator). First (not necessary, but heavily suggested ste) create a new environment
 ```
 conda create -n ppafm python=3.11
 ```
@@ -60,4 +60,7 @@ Note for `zsh` users: attempting to install the GPU version with `pip install pp
 The basic installation should work without problems on Intel Macs, but for the more recent ARM Macs you need to have the build dependencies installed on your system (see above). Support for the GPU version [may vary](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI#macos-support).
 
 ### Windows
-Windows does not come with Python pre-installed, so first install Python if you don't have it yet: https://www.python.org/downloads/windows/. Then open Command Prompt and install with `pip install ppafm[opencl]` as instructed. Windows may not have all of the paths configured right for Python user installations, so if any of the commands don't work correctly, you may have better success if you do the pip installation with administrative access (Command Prompt->right-click->Run as administrator).
+Windows does not come with Python pre-installed, we suggest using [Anaconda](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions#anaconda) as the primary way. There is also direct way through installing Python if you don't have it yet: https://www.python.org/downloads/windows/. Then open Command Prompt and install with `pip install ppafm[opencl]` as instructed. Windows may not have all of the paths configured right for Python user installations, so if any of the commands don't work correctly, you may have better success if you do the pip installation with administrative access (Command Prompt->right-click->Run as administrator).
+
+### Issues
+If you run into problems, which cannot be solved in any way described on this page, please contact us through [Issues](https://github.com/Probe-Particle/ppafm/issues).
