@@ -4,8 +4,9 @@
 The code is divided into Python and C++, where performance intensive computations are done in C++ and python is used as convenient scripting interface for doing tasks like file I/O, plotting, memory management. For binding of Python and C++ is used python [ctypes] (https://docs.python.org/2/library/ctypes.html) library. 
 
 ### dependencies:
-* **C++** : g++ ( tested with g++ (Ubuntu 4.8.1-2ubuntu1~12.04) 4.8.1 ),  
-* **Python** : python ( 2.7.3 ), numpy (1.9.2), matplotlib ( 1.4.3 ), ctypes ( 1.1.0 )
+* **Python** : python ( >=3.7 ), numpy , matplotlib , ctypes .
+* only for development: **C++** : g++ ( tested with g++ (Ubuntu 4.8.1-2ubuntu1~12.04) 4.8.1 ) or MS Visual C++ 
+* only for GUI and/or graphic card usage: OpenCL and PyQt5.    
 
 ### C++ source:
 * `ProbeParticle.cpp` - implementation of all performance intensive ProbeParticle model as dynamic library which can be called dynamically from python.
