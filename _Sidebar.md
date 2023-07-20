@@ -22,17 +22,17 @@
 
 ## Other important Wiki pages:
 
+[Additional installation instructions](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions)
+
+[PPAFM-GUI](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI)
+
+[For Developers](https://github.com/Probe-Particle/ppafm/wiki/For-Developers)
+
 [Forces](https://github.com/Probe-Particle/ppafm/wiki/Forces)
 
 [Technical-details](https://github.com/Probe-Particle/ppafm/wiki/Technical-details)
 
 [Complex tip alias double probe particle](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle)
-
-[PPAFM-GUI](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI)
-
-[Additional installation instructions](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions)
-
-[For Developers](https://github.com/Probe-Particle/ppafm/wiki/For-Developers)
 
 [KPFM approximations](https://github.com/Probe-Particle/ppafm/wiki/KPFM-approximations)
 
