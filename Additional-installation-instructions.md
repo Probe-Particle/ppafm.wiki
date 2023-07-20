@@ -35,7 +35,7 @@ For GPU/GUI support, install with the additional dependencies:
 conda install pyqt ocl-icd-system -c conda-forge
 pip install ppafm[opencl]
 ```
-Note: For Windows with MS _OpenCL™ and OpenGL® Compatibility Pack_ from the MS Store only `pyqt was needed`:
+Note: For Windows with MS _OpenCL™ and OpenGL® Compatibility Pack_ from the MS Store only `pyqt`, so the installation for working GUI looks on Win64 looks like this:
 ```
 conda install pyqt -c conda-forge
 pip install ppafm[opencl]
