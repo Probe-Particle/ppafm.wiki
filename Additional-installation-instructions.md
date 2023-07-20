@@ -1,4 +1,4 @@
-The main way of installing ppafm is described in the [README](https://github.com/Probe-Particle/ppafm#installation). However, there are some alternative ways of running the code, and some additional factors you may need to consider on different platforms that are discussed here.
+The main way of installing ppafm is described in the [Wiki main page](https://github.com/Probe-Particle/ppafm/wiki#installation--compilation) and [README](https://github.com/Probe-Particle/ppafm#installation). However, there are some alternative ways of running the code, and some additional factors you may need to consider on different platforms that are discussed here. (For example on Windows PowerShell is often not working out of the box, therefore we suggest Docker, or Anaconda environment for easier setup.)
 
 ## Other installation options
 
