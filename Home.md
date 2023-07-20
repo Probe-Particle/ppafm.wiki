@@ -5,8 +5,7 @@ This is implementation of efficient and simple model for simulation of High-reso
 
 ![](IMG/Main_image.png)
 
-_The schematics illustrates all the forces acting on the relaxing probe particle (PP - blue ball), which represents the last atom of the flexible tip apex. Those forces are: i) spring forces - representing the forces of the tip and keeping the PP bellow the last atom of the metallic tip-base (yellow ball); ii) Pauli repulsion and van der Waals attraction between the PP and fixed atoms of the substrate approximated by Lennard-Jones potential; iii) Electrostatic forces between sample (calculated via DFT) and (monopole/dipole/quadrupole) charged PP (if PP/flexible tip apex is charged). Detailed description of the forces and difference between the [original paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.085421) and current implementation are described [here](https://github.com/ProkopHapala/ProbeParticleModel/wiki/Forces)_
-
+_The schematics illustrates all the forces acting on the relaxing probe particle (PP - blue ball), which represents the last atom of the flexible tip apex. Those forces are: i) spring forces - representing the forces of the tip and keeping the PP bellow the last atom of the metallic tip-base (yellow ball); ii) Pauli repulsion and van der Waals attraction between the PP and fixed atoms of the substrate approximated by Lennard-Jones potential; iii) Electrostatic forces between sample (calculated via DFT) and (monopole/dipole/quadrupole) charged PP (if PP/flexible tip apex is charged). Detailed description of the forces and difference between the [original paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.085421) and current implementation are described [here](https://github.com/Probe-Particle/ppafm/wiki/Forces)_
 
 The code has a form of python module which imports C/C++ library using `ctypes`. This way it should be very friendly to any further development and integration to other projects.
 
@@ -29,40 +28,40 @@ For additional info about the installation, please check [here](https://github.c
 ### Inputs
 
 For the minimal input without any electrostatics only atomic positions are needed:
-* They can be provided in a _bas_ or _xyz_ format in and `*.xyz`file. !! Don't forget to clear the 2nd line of the _xyz_ format !! . You can also add (e.g. Mulliken) charges as an 5th column to this file. See the [**forcefield section**](https://github.com/ProkopHapala/ProbeParticleModel/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample) for more details. Also don't forget to specify the cell into the `params.ini` file.
+* They can be provided in a _bas_ or _xyz_ format in and `*.xyz`file. !! Don't forget to clear the 2nd line of the _xyz_ format !! . You can also add (e.g. Mulliken) charges as an 5th column to this file. See the [**forcefield section**](https://github.com/Probe-Particle/ppafm/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample) for more details. Also don't forget to specify the cell into the `params.ini` file.
 * Another option is to use _FHI-AIMS_ geometry format `*.in`. The cell can be read directly from the geometry file, if specified there.
 
-If you have an possibility to calculate the electrostatic = Hartree potential from an DFT codes, this should give you more precise results. At the moment 4 codes are supported: [_Fireball_](https://github.com/fireball-QMD), [_VASP_](https://www.vasp.at), [_FHI-AIMS_](https://aimsclub.fhi-berlin.mpg.de) and [_CP2K_](https://www.cp2k.org). (Using other codes shouldn't be a big problem, but beware of different units. Please write us, if you are unsure, or you are running into problems.) The files can be used to provide everything - information about electrostatics, geometry and cell. Look at the [**forcefield section**](https://github.com/ProkopHapala/ProbeParticleModel/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample) how to run the calculations using these.. With these 4 codes two input file types should be used:
+If you have an possibility to calculate the electrostatic = Hartree potential from an DFT codes, this should give you more precise results. At the moment 4 codes are supported: [_Fireball_](https://github.com/fireball-QMD), [_VASP_](https://www.vasp.at), [_FHI-AIMS_](https://aimsclub.fhi-berlin.mpg.de) and [_CP2K_](https://www.cp2k.org). (Using other codes shouldn't be a big problem, but beware of different units. Please write us, if you are unsure, or you are running into problems.) The files can be used to provide everything - information about electrostatics, geometry and cell. Look at the [**forcefield section**](https://github.com/Probe-Particle/ppafm/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample) how to run the calculations using these.. With these 4 codes two input file types should be used:
 * `*.xsf` -- from _Fireball_ or _VASP_ (use [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html) to transfer `LOCPOT` into `LOCPOT.xsf`). Potential is in eV (same units as PP is using).
 * `*.cube` -- from _FHI-AIMS_ or _CP2K_. Potential in in Hartree. PP uses internal rescaling.
 * Please do not mix these workflow-paths, otherwise you can encounter problem with units.
 
 ### Examples
 
-We have prepared a few [examples](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples) which should run out-of-the-box under LINUX just by running `run.sh` bash script. This include 
- - very simple and fast calculation of [Graphene with nitrogen defects](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/Graphene) using point-charge model of electrostatics 
- - A bit more sophisticated calculation of monolayer of PTCDA molecule on Ag111 with DFT Hartree potential as input. The Hartree potential in `LOCPOT.xsf` is downloaded automatically by `wget` from our hosting. (Usually doesn't work on OSX, it is better to download the file manually and update `run.sh` accordingly). There are two examples: first of them is using [monopole](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree) or [quadrupole](https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree_dz2) charge on the probe particle. The differences between monopole and quadrupole charge is illustrated in figure from Supplementary Information of [Nat. Commun. 7, 11560 (2016)](https://www.nature.com/articles/ncomms11560):
+We have prepared a few [examples](https://github.com/Probe-Particle/ppafm/tree/master/examples) which should run out-of-the-box under LINUX just by running `run.sh` bash script. This include 
+ - very simple and fast calculation of [Graphene with nitrogen defects](https://github.com/Probe-Particle/ppafm/tree/master/examples/Graphene) using point-charge model of electrostatics 
+ - A bit more sophisticated calculation of monolayer of PTCDA molecule on Ag111 with DFT Hartree potential as input. The Hartree potential in `LOCPOT.xsf` is downloaded automatically by `wget` from our hosting. (Usually doesn't work on OSX, it is better to download the file manually and update `run.sh` accordingly). There are two examples: first of them is using [monopole](https://github.com/Probe-Particle/ppafm/tree/master/examples/PTCDA_Hartree) or [quadrupole](https://github.com/Probe-Particle/ppafm/tree/master/examples/PTCDA_Hartree_dz2) charge on the probe particle. The differences between monopole and quadrupole charge is illustrated in figure from Supplementary Information of [Nat. Commun. 7, 11560 (2016)](https://www.nature.com/articles/ncomms11560):
 ![](IMG/monopole_and_quadrupole.png)
  - IETS example recalculating the theoretical data without any electrostatics published in [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101).
 
 ### Running calculations
 
 As you can see from the content of the directories 2 input files are required:
-  1. `params.ini` which contains input parameters of simulation (dictionary of all parameters can be found in [pyProbeParticle.common.params](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/pyProbeParticle/common.py)).
-  2. `*.xyz` which contains input atomistic geometry (first column atom type, followed by 3 columns of x,y,z cartesian coordinates of the atom, followed by optional column of atomic charges ) ... [see example](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/examples/Graphene/Gr6x6N3hole.xyz)   
-     - In more sophisticated calculations you can use Hartree potential from DFT calculation instead of atomic charges, in this situation both the atomic geometry can be read from single `*.xsf` or `*.cube` file. Example of first of them can be seen while running the example in `https://github.com/ProkopHapala/ProbeParticleModel/tree/master/examples/PTCDA_Hartree`
+  1. `params.ini` which contains input parameters of simulation (dictionary of all parameters can be found in [pyProbeParticle.common.params](https://github.com/Probe-Particle/ppafm/blob/master/pyProbeParticle/common.py)).
+  2. `*.xyz` which contains input atomistic geometry (first column atom type, followed by 3 columns of x,y,z cartesian coordinates of the atom, followed by optional column of atomic charges ) ... [see example](https://github.com/Probe-Particle/ppafm/blob/master/examples/Graphene/Gr6x6N3hole.xyz)   
+     - In more sophisticated calculations you can use Hartree potential from DFT calculation instead of atomic charges, in this situation both the atomic geometry can be read from single `*.xsf` or `*.cube` file. Example of first of them can be seen while running the example in `https://github.com/Probe-Particle/ppafm/tree/master/examples/PTCDA_Hartree`
      - Atomic geometry and parameters of the cell can be also read from `geometry.in` FHI-AIMS file.
 
-As you can see in [run.sh](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/examples/Graphene/run.sh) the calculation is composed of 3 independent steps:
+As you can see in [run.sh](https://github.com/Probe-Particle/ppafm/blob/master/examples/Graphene/run.sh) the calculation is composed of 3 independent steps:
 #### 1. **Calculation of Lennard-Jones and Electrostatic forcefield over sample**.
 This is done by running script:
 ```
-python generateLJFF.py -i input.xyz -q
+ppafm-generate-ljff -i input.xyz -q
 ``` 
 if you use point-charge electrostatics model and geometry in `input.xyz` or by:
 ```
-python generateElFF.py -i LOCPOT.xsf
-python generateLJFF.py -i LOCPOT.xsf
+ppafm-generate-elff -i LOCPOT.xsf
+ppafm-generate-ljff -i LOCPOT.xsf
 ```
 if you have Hartree potential and geometry stored in LOCPOT.xsf file ( LOCPOT.xsf can be generated e.g. from [VASP](https://www.vasp.at/) using [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html) utility). Hartree potential from [Fireball](https://sites.google.com/site/fireballofficialsite/home) (`fftpot.xsf`) or generated from [FHI-aims](https://aimsclub.fhi-berlin.mpg.de/) or [CP2K](https://www.cp2k.org) codes (`*.cube` files). _The computation of electrostatic force is mainly explained in Supplementary Material of [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101)._
 
@@ -73,14 +72,14 @@ The `FFel_?.xsf` contains x,y,z component of Electrostatic filed in `[V/Angstroe
 #### 2. **Relaxed scan of tip over sample**,
 where position of probe particle is relaxed in order to minimize its total energy, i.e. to find balance of force between forces from tip and sample. The sample force is found by interpolation of total force-filed obtained `Ftot = FFLJ + Q*FFel`. Spring-potential from tip. This is done by executing script:
 ```
-python ../../relaxed_scan.py -k 0.5 --qrange -0.05 0.0 2 --pos
+ppafm-relaxed-scan -k 0.5 --qrange -0.05 0.0 2 --pos
 ```
 where `-k` denotes tip stiffness in `[N/m]`; `--qrange` range of charges on probe particle; and `--pos` indicates that beside the force also relaxed positions of probe particle should be exported. The results for different stiffness and probe charge are stored to independent directories. 
 
 #### 3. **Plotting**,
 where we just read output `OutFz.xsf` and `PPpos_?.xsf` and generate set of images from it. Here  we also convert of vertical force `Fz` to frequency shift `df` for given (peak-to-peak) oscillation amplitudes set by `-a` or `--arange` and given parameters of the cantilever `kCantilever,f0Cantilever` (default parameters are for standard Qplus sensor). This is done be executing script:
 ```
-python ../../plot_results.py -k 0.5 --qrange -0.05 0.0 2 --arange 0.5 2.0 2 --pos --df 
+ppafm-plot-results -k 0.5 --qrange -0.05 0.0 2 --arange 0.5 2.0 2 --pos --df 
 ```   
 Flag `--df` enables plotting of the `df_???.png` images with calculated df data, while `--pos` plots the positions of probe particle positions during the simulated scan into `xy__???.png`
 This is the only part of the procedure where dependence on `matplotlib` is required. Instead you can also use other visualisation tools:   
@@ -104,7 +103,7 @@ Both of these quantities can be printed into `*.xyz` files by means of `--WSxM` 
 
 You can also speed up the calculations and spare approx. 1/2 of your disc memory by using `--npy` behind all the scripts. It will save all your intermediate data into "machine readable" `*.npy` files, which on the other hand are hard to be debugged.
 
-There are also other flags, that are connected with other developments. For example see [KPFM approximations here](https://github.com/ProkopHapala/ProbeParticleModel/wiki/KPFM-approximations).
+There are also other flags, that are connected with other developments. For example see [KPFM approximations here](https://github.com/Probe-Particle/ppafm).
 
 ### Note on parameters in params.in and double electrostatics:
 
