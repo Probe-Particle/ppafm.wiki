@@ -21,13 +21,13 @@ $ docker run --rm -it -v ${PWD}:/exec ppafm:latest <ppafm command>
 Here `<ppafm command>` stands for any of the standard scripting commands in ppafm, such as `ppafm-generate-elff`.
 
 ### Anaconda
-You can install `ppafm` in an [Anaconda](https://www.anaconda.com/) environment. (On Windows launch PowerSchell terminal from the Anaconda navigator). First (not necessary, but heavily suggested ste) create a new environment
+You can install `ppafm` in an [Anaconda](https://www.anaconda.com/) environment. (On Windows launch PowerSchell terminal from the Anaconda navigator). First (not necessary, but heavily suggested step) create a new environment
 ```
 conda create -n ppafm python=3.11
 ```
 You can substitute `ppafm` for whatever name you want for the environment, and choose your preferred version of Python. Next, activate the environment, and install ppafm:
 ```
-conda activate ppafm
+conda activate ppafm # activation of the environment if created.
 pip install ppafm
 ```
 For GPU/GUI support, install with the additional dependencies:
