@@ -53,6 +53,7 @@ git clone https://github.com/Probe-Particle/ppafm.git
 cd ppafm
 pip install .
 ```
+Note: sometimes also `git` is not part of the PowerShell Windows distribution - can be obtained through `conda install git`.
 
 ## Notes on different platforms
 
