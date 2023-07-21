@@ -1,4 +1,4 @@
-The main way of installing ppafm is described in the [Wiki main page](https://github.com/Probe-Particle/ppafm/wiki#installation--compilation) and [README](https://github.com/Probe-Particle/ppafm#installation). However, there are some alternative ways of running the code, and some additional factors you may need to consider on different platforms that are discussed here. (For example oWindows PowerShell is often not working out of the box, therefore we suggest Docker, or Anaconda environment for easier setup.)
+The main way of installing ppafm is described in the [Wiki main page](https://github.com/Probe-Particle/ppafm/wiki#installation--compilation) and [README](https://github.com/Probe-Particle/ppafm#installation). However, there are some alternative ways of running the code, and some additional factors you may need to consider on different platforms that are discussed here. (For example Windows PowerShell is often not working out of the box, therefore we suggest Docker, or Anaconda environment for easier setup.)
 
 ## Other installation options
 
@@ -13,10 +13,14 @@ After installing Docker on your system, here are the steps to build and run the 
 ```bash
 docker build -t ppafm:latest .
 ```
-2. Execute the container.
-
+2. Execute the container. On Linux and in Windows PowerShell:
 ```bash
 docker run --rm -v ${PWD}:/exec ppafm:latest <ppafm command>
+```
+
+and in Windows CMD:
+```bash
+docker run --rm -v %CD%:/exec ppafm:latest <ppafm command>
 ```
 Here `<ppafm command>` stands for any of the standard scripting commands in ppafm, such as `ppafm-generate-elff`.
 
