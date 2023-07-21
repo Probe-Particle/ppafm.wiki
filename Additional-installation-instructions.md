@@ -11,12 +11,12 @@ After installing Docker on your system, here are the steps to build and run the 
 1. Build the image.
 
 ```bash
-$ docker build -t ppafm:latest .
+docker build -t ppafm:latest .
 ```
 2. Execute the container.
 
 ```bash
-$ docker run --rm -it -v ${PWD}:/exec ppafm:latest <ppafm command>
+docker run --rm -v ${PWD}:/exec ppafm:latest <ppafm command>
 ```
 Here `<ppafm command>` stands for any of the standard scripting commands in ppafm, such as `ppafm-generate-elff`.
 
