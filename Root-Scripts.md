@@ -184,7 +184,7 @@ Additional scripts can be found in [_ppafm/cli/utilities_](https://github.com/Pr
 
 * `xsf2png.py` - takes arbitrary 3D grid in `.xsf` format and plot it slice-by-slice into `.png` images 
 
-* `fitPauli.py` - Using the extracted densities to fit the size of Lennard-Jones potential for each atom. Recently used to fit the atom sizes of ionic materials (calcite) in [J. Phys. Chem. Lett.  2023, 14, 7, 1983–1989](https://pubs.acs.org/doi/full/10.1021/acs.jpclett.2c03243)..   **TO BE ADDED**
+* `fitPauli.py` - Using the extracted densities to fit the size of Lennard-Jones potential for each atom. Recently used to fit the atom sizes of ionic materials (calcite) in [J. Phys. Chem. Lett.  2023, 14, 7, 1983–1989](https://pubs.acs.org/doi/full/10.1021/acs.jpclett.2c03243). The script create a new `.xyz` file with geometry and numbered each atom separatelly and new `atomtypes.ini` file with fitted elements. After that and adjust `params.ini` with the original grid vectors, one can use the new `.xyz` file for creation of more precise Lennard-Jones force-field.
 
 # GUI
 
