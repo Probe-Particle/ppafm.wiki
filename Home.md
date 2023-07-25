@@ -50,9 +50,11 @@ As you can see from the content of the directories 2 input files are required:
      - In more sophisticated calculations you can use Hartree potential from DFT calculation instead of atomic charges, in this situation both the atomic geometry can be read from single `*.xsf` or `*.cube` file. Example of first of them can be seen while running the example in `https://github.com/Probe-Particle/ppafm/tree/master/examples/PTCDA_Hartree`
      - Atomic geometry and parameters of the cell can be also read from `geometry.in` FHI-AIMS file.
 
-As you can see in [run.sh](https://github.com/Probe-Particle/ppafm/blob/master/examples/Graphene/run.sh) the calculation is composed of 3 independent steps:
+To run the calculations directly and see the results instanteneously you can use Graphic User Interface (GUI) through `ppafm-gui`, which implictely calculates everything on GPUs. GUI is described [here](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI). 
+
+To have a larger amount of options or for better understanding of the inner process you can see in [run.sh](https://github.com/Probe-Particle/ppafm/blob/master/examples/Graphene/run.sh) the _df_ calculation is always composed of 3 independent steps:
 #### 1. **Calculation of Lennard-Jones and Electrostatic forcefield over sample**.
-This is done by running script:
+This is done by running script (all the _ppafm_ scripts are explained [here](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts)):
 ```
 ppafm-generate-ljff -i input.xyz -q
 ``` 
