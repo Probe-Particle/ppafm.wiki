@@ -1,6 +1,14 @@
-# Essential 
+# Essential and Executable
 
-* `conv_rho.py`, `conv_rho_mini.py`  - Produce Pauli-Forcefield from convolution of tip&sample electron density. It is used with DensityOverlap version of the code [Ruben Parez et.al.]. `conv_rho_mini.py` seems to be just old version and can be deleted.\
+The installed code is equipped with these scripts, that are essential for running a simulation of _fm-nc-AFM_ experiment with flexible tip apex, and that can be runned in terminal/PowerShell directly:
+
+* `ppafm-gui` - The do it all script, which can create the _df_ (frequency difference) constant high image basically instantaneously using calculations on GPU, while calculating the Force-Fields, relaxation and force -> _df_ conversion in the background. It is the most convenient way to run the simulations for CO-tip and couple of other examples with its own [wiki page here](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI), while some of the advanced simulations cannot be runned through it.
+
+* `ppafm-generate-ljff` - The first and essential script for the simulations, which translates the geometry of sample provided by means of `*.xyz`, `*.xsf`, `*.cube` and `*.in` files, into a Lennard-Jones(https://en.wikipedia.org/wiki/Lennard-Jones_potential) force-field, which capture the interaction of weakly-interacting particle above the simulated sample surface.
+
+* `ppafm-generate-elff` - Creates 
+
+* `conv_rho.py`, `conv_rho_mini.py`  - Produce Pauli-Forcefield from convolution of tip&sample electron density. It is used with DensityOverlap version of the code [Ruben Perez et.al.]. `conv_rho_mini.py` seems to be just old version and can be deleted.\
    IMPORTAINCE: Essential\
    ACTION: Keep
 
