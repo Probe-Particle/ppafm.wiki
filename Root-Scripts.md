@@ -171,66 +171,29 @@ Additional scripts can be found in [_ppafm/cli/utilities_](https://github.com/Pr
 
 * `xsf2png.py` - takes arbitrary 3D grid in `.xsf` format and plot it slice-by-slice into `.png` images 
 
+* `fitPauli.py` - Using the extracted densities to fit the size of Lennard-Jones potential for each atom. Recently used to fit the atom sizes of ionic materials (calcite) in [J. Phys. Chem. Lett.  2023, 14, 7, 1983–1989](https://pubs.acs.org/doi/full/10.1021/acs.jpclett.2c03243)..   **TO BE ADDED**
+
 # GUI
 
 Various Graphic User interfaces can be found in [_ppamf/cli/gui_](https://github.com/Probe-Particle/ppafm/tree/main/ppafm/cli/gui):
 
 * `ExpShifter.py` - GUI for shifting experimental AFM images (reference data) to compare them with machine-learned predictions. Used by Prokop Hapala & Fedor Urtiev when working on [ASD-AFM paper - Sci. Adv. 6, aay6913 (2020)](https://www.science.org/doi/full/10.1126/sciadv.aay6913)  
 
-* `ExpShifter_2tips.py` - GUI for shifting two experimental AFM images obtained with different tip-apices (like CO and Xe), so they visualize the roughly the same area.
+* `ExpShifter_2tips.py` - GUI for shifting two experimental AFM images obtained with different tip-apices (like CO and Xe), so they visualize the roughly the same area - used for work on [Electrostatic discovery atomic force microscopy paper - ACS Nano 2022, 16, 1, 89–97](https://pubs.acs.org/doi/full/10.1021/acsnano.1c06840).
 
 * `ppafm_gui.py` - the same as [`ppafm-gui`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-gui)
 
 * `Viewer.py` - GUI to load `.xsf` files and view it (brows over slices).
 
-# Dev
+# Fitting
 
-* `compress_rho.py` - experimenting with lossy compression (approximation) of electron density grids to use less space on disk  \
-   IMPORTAINCE: experimental / development \
-   ACTION: remove or move to /dev folder
+Several other scripts used for fitting to the DFT reference data can be found in [_ppafm/cli/fitting]:
 
-* `convolvePot.py` - Produce density-distribution of free moving atoms (e.g. H2,D2,Xe) on substrate to e.g. Xe Flower around CO or some experiment of Jasha Repp. We (Prokop Hapala+Odrej Krejci) did it some time ago to explain few particular experiments, there is not much general use. \
-   IMPORTAINCE: Not essential, but may be useful in special occasions \
-   ACTION:  move to /dev folder
+* `fitting.py` - Fit ProbePartilce parameters on DFT reference data. Done by Alixander Yakutovich. 
 
-* `fitMultipoles.py` -  Atempt to approximate electrostatic field in .xsf file by multipole expansion centred at apex atom. Not sure if it is working properly, maybe just work-in-progress. \
-   IMPORTAINCE: experimental / development \
-   ACTION:  move to /dev folder
+* `plot_Line.py` -plot line profile. Done by Alixander Yakutovych when he was fitting PPM parameters on DFT reference. 
 
-* `fitPauli.py` - Atempt to model Pauli repulsion between two atoms using some simple mode. Don't remember exactly what it its doing and what was the input  \
-   IMPORTAINCE: experimental / development \
-   ACTION:  move to /dev folder
-
-# Alixander
-
-* `fitting.py` - Fit ProbePartilce parameters on DFT reference data. Done by Alixander Yakutovich. \
-   IMPORTAINCE: experimental / development \
-   ACTION:  move to /dev folder
-
-* `plot_Line.py` -plot line profile. Done by Alixander Yakutovych when he was fitting PPM parameters on DFT reference. \
-   IMPORTAINCE: Not essential \
-   ACTION:  move to /dev folder or delete
-
-* `plotZ.py` - plot some 1D figures of frequencyshift fitted on reference data. Made by Alixander Yakutovich when fitting PPM params on DFT reference. \
-   IMPORTAINCE: Not essential \
-   ACTION: move to /dev folder or delete
-
-# Other, perhaps redudant
-
-* `runOpenCLbatch.py`,`runOpenCLbatchRot_class.py`,`runOpenCLbatchRot.py`,`runOpenCLbatchRot2.py`   - generate training data using OpenCL version of the code. Perhaps the latest is `runOpenCLbatchRot_class.py` and other should be deleted, but not sure \
-   IMPORTAINCE: Not sure which is latest \
-   ACTION: try merge with other `runOpenCLbatch_*.py`, see which is latest
-
-* `subChgCore.py`,`subChgCore_cpp.py` - Substract core density from CHGCAR to compensate positive ions and get something like density difference (SCF-Neutral atom). Not sure which is latest, perhaps _cpp. But this function is already done in HighLevel.py PPH.subtractCoreDensities() which is used in generateElFF.py \
-   IMPORTAINCE: Not essential, perhaps just developement/debugging \
-   ACTION: move to /dev or delete
+* `plotZ.py` - plot some 1D figures of frequencyshift fitted on reference data. Made by Alixander Yakutovich when fitting PPM params on DFT reference.
 
 
-* `photonMap.py` - Light-STM simulation (done by Prokop Hapala, Martin Svec, Sofia Canola). But it should be just in PhotonMap branch \
-   IMPORTAINCE: Essential, Development \
-   ACTION:  Move to /dev, it should be resolved when mering PhotonMap branch
-
-* `photonMapGUI.py` - Light-STM simulation GUI (done by Prokop Hapala). But it should be just in PhotonMap branch \
-   IMPORTAINCE: Essential, Development \
-   ACTION:  Move to /dev, it should be resolved when mering PhotonMap branch
 
