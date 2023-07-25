@@ -47,8 +47,8 @@ pip install ppafm[opencl]
 
 ### Build from source
 
-Install dependencies:
-* Linux/MacOS: Install `g++` and `make`. On Ubuntu, for example, `sudo apt install g++ make`.
+This installation is important only when you want to make changes of some parts, in that case please also check our [development wiki pages](https://github.com/Probe-Particle/ppafm/wiki/For-Developers). To compile the code from the source you need C++ compiler - Install dependencies:
+* Linux/MacOS: Install `g++` and `make`. On Ubuntu, for example, `sudo apt install g++ make`. See [lower](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions#notes-on-different-platforms) for additional instructions, if you have problems.
 * Windows: Install Visual Studio Build Tools: https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022. Make sure to check the "Desktop development with C++" option during the installation. Launch the newly-installed `x64 Native Tools Command Prompt for VS 2022` and run the following commands inside this prompt.
 
 Clone the repo and install with `pip`:
@@ -69,8 +69,25 @@ Note for `zsh` users: attempting to install the GPU version with `pip install pp
 ### MacOS
 The basic installation should work without problems on Intel Macs, but for the more recent ARM Macs you need to have the build dependencies installed on your system (see above). Support for the GPU version [may vary](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI#macos-support).
 
+**Building from source - additional instructions:**
+
+The original `g++` compiler on MacOS terminal is of very low versions causing issues with compilation. If you do not have _sudo_ rights to update your system, please try to get new compiler through [anaconda](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions#anaconda) or there yoused to be [homebrew](https://brew.sh/) without _sudo_ somewhere on the internet. Sometimes also [clang++](https://clang.llvm.org/) can be used instead of `g++` in the `Makefile`, but then do not push the update!
+
 ### Windows
 Windows does not come with Python pre-installed, we suggest using [Anaconda](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions#anaconda) as the primary way. There is also direct way through installing Python if you don't have it yet: https://www.python.org/downloads/windows/. Then open Command Prompt and install with `pip install ppafm[opencl]` as instructed. Windows may not have all of the paths configured right for Python user installations, so if any of the commands don't work correctly, you may have better success if you do the pip installation with administrative access (Command Prompt->right-click->Run as administrator).
 
+**Building from source - additional instructions:**
+If you do not have administrative rights, but want to edit the code on Windows, be prepared for problems. One of the approaches working on Win10, without possibility to install _MS Visual Studio_ executable is to go through Anaconda and get `g++` for Windows through e.g.:
+```
+conda install -c rnicolas mingw-w64-posix-msvcrt
+``` 
+and navigate to the [cpp folder](https://github.com/Probe-Particle/ppafm/tree/main/ppafm/cpp) where one can have run following commands:
+```
+g++ -fPIC -U__STRICT_ANSI__ -std=c++11 -O2 -mtune=native -c ProbeParticle.cpp -o ProbeParticle.o
+g++ -shared c-U__STRICT_ANSI__ ProbeParticle.o -o ProbeParticle_lib.dll
+g++ -fPIC -U__STRICT_ANSI__ -std=c++11 -O2 -mtune=native -c GridUtils.cpp -o GridUtils.o
+g++ -shared -U__STRICT_ANSI__ GridUtils.o -o GridUtils_lib.dll
+```
+instead of make, which is not working right. Remember to recompile your C++ code, if you are making changes in that part. 
 ### Issues
 If you run into problems, which cannot be solved in any way described on this page, please contact us through [Issues](https://github.com/Probe-Particle/ppafm/issues).
