@@ -22,7 +22,7 @@ and in Windows CMD:
 ```bash
 docker run --rm -v %CD%:/exec ppafm:latest <ppafm command>
 ```
-Here `<ppafm command>` stands for any of the standard scripting commands in ppafm, such as `ppafm-generate-elff`.
+Here `<ppafm command>` stands for any of the standard scripting commands in ppafm, such as `ppafm-generate-elff`, and you would replace the standard commands in the `run.sh` scripts for any of the examples with the docker command while running in the example folder.
 
 ### Anaconda
 You can install `ppafm` in an [Anaconda](https://www.anaconda.com/) environment. (On Windows launch PowerSchell terminal from the Anaconda navigator). First (not necessary, but heavily suggested step) create a new environment
