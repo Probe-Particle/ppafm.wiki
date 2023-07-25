@@ -66,7 +66,8 @@ Creates an electrostatic field around the sample, if the (approximate projection
                         Specify the output format of the vector and scalar
                         field. Supported formats are: xsf,npy
 ```
-### `ppafm-relaxed-scan` - The essential script for the simulations, which loads the calculated force fields - if you consider zero charge, then only the Lennard-Jones force-field is loaded and considered - and relax the _Probe Particle_ according to the force-fields of the sample and force-field of the tip. (Additional information about the forces is provided [here](https://github.com/Probe-Particle/ppafm/wiki/Forces)). The output are forces acting on the tip in the _z_ direction. This is the second step of the simulation, after creating the force field. The possible options for this script are:
+### `ppafm-relaxed-scan`
+The essential script for the simulations, which loads the calculated force fields - if you consider zero charge, then only the Lennard-Jones force-field is loaded and considered - and relax the _Probe Particle_ according to the force-fields of the sample and force-field of the tip. (Additional information about the forces is provided [here](https://github.com/Probe-Particle/ppafm/wiki/Forces)). The output are forces acting on the tip in the _z_ direction. This is the second step of the simulation, after creating the force field. The possible options for this script are:
 ```
   -h, --help            show this help message and exit
   -k KLAT, --klat=KLAT  tip stiffenss [N/m]
@@ -91,6 +92,39 @@ Creates an electrostatic field around the sample, if the (approximate projection
   --Vrange=VRANGE       Bias range [V]
   --pol_t=POL_T         scaling factor for tip polarization
   --pol_s=POL_S         scaling factor for sample polarization
+```
+### `ppafm-plot-results`
+The essential script and last part for the simulations and  which loads the calculated forces acting on the tip in the _z_ direction and if `--df` flag is used, it calculates the _df_ from it and plot it into images of different heights. On top of it, it can also print it in various formats, or plot/print other things, that are connected with _fm-nc-AFM_ measurements. The possible options for this script are:
+```
+  -h, --help            show this help message and exit
+  -k KLAT, --klat=KLAT  tip stiffness [N/m]
+  --krange=KRANGE       tip stiffenss range (min,max,n) [N/m]
+  -q Q                  tip charge [e]
+  --qrange=QRANGE       tip charge range (min,max,n) [e]
+  -a A                  oscilation amplitude [A]
+  --arange=ARANGE       oscilation amplitude range (min,max,n) [A]
+  --iets=IETS           mass [a.u.]; bias offset [eV]; peak width [eV]
+  -V VBIAS, --Vbias=VBIAS
+                        Aplied field [eV/Ang]
+  --Vrange=VRANGE       set of bias to perform the scan under
+  --LCPD_maps           print LCPD maps
+  --z0=Z0               heigth of the topmost layer of metallic substrate for
+                        E to V conversion (Ang)
+  --V0=V0               Empirical LCPD maxima shift due to mesoscopic
+                        workfunction diference
+  --df                  plot images for dfz
+  --save_df             save frequency shift as df.xsf
+  --Laplace             plot Laplace-filtered images and save them
+  --pos                 save probe particle positions
+  --atoms               plot atoms to images
+  --bonds               plot bonds to images
+  --cbar                plot bonds to images
+  --WSxM                save frequency shift into WsXM *.dat files
+  --bI                  plot images for Boltzmann current
+  -f DATA_FORMAT, --data_format=DATA_FORMAT
+                        Specify the input/output format of the vector and
+                        scalar field. Supported formats are: xsf,npy
+  --noPBC               pbc False
 ```
 * `conv_rho.py`, `conv_rho_mini.py`  - Produce Pauli-Forcefield from convolution of tip&sample electron density. It is used with DensityOverlap version of the code [Ruben Perez et.al.]. `conv_rho_mini.py` seems to be just old version and can be deleted.\
    IMPORTAINCE: Essential\
