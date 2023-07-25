@@ -70,7 +70,6 @@ Note for `zsh` users: attempting to install the GPU version with `pip install pp
 The basic installation should work without problems on Intel Macs, but for the more recent ARM Macs you need to have the build dependencies installed on your system (see above). Support for the GPU version [may vary](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI#macos-support).
 
 **Building from source - additional instructions:**
-
 The original `g++` compiler on MacOS terminal is of very low versions causing issues with compilation. If you do not have _sudo_ rights to update your system, please try to get new compiler through [anaconda](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions#anaconda) or there yoused to be [homebrew](https://brew.sh/) without _sudo_ somewhere on the internet. Sometimes also [clang++](https://clang.llvm.org/) can be used instead of `g++` in the `Makefile`, but then do not push the update!
 
 ### Windows
