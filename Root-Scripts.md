@@ -53,7 +53,7 @@ Creates an electrostatic field around the sample, if the Hartree potential is pr
   --z0=Z0               heigth of the topmost layer of metallic substrate for
                         E to V conversion (Ang)
 ```
-###` ppafm-generate-elff-point-charges` 
+### `ppafm-generate-elff-point-charges` 
 Creates an electrostatic field around the sample, if the (approximate projection of) atomic charges are provided in the `*.xyz` file as _the last column_ . This is important, when you consider that most of the flexible tip apices are charged, or they are different multipoles, which can change the shape of the visualized sample surface. The calculated force-field is always periodic. The script always has to be provided with the Hartree potential via: `-i YOUR_XYZ_FILE_WITH_CHARGES`. The possible options for this script are:
 ```
   -h, --help            show this help message and exit
@@ -66,7 +66,7 @@ Creates an electrostatic field around the sample, if the (approximate projection
                         Specify the output format of the vector and scalar
                         field. Supported formats are: xsf,npy
 ```
-* `ppafm-relaxed-scan` - The essential script for the simulations, which loads the calculated force fields - if you consider zero charge, then only the Lennard-Jones force-field is loaded and considered - and relax the _Probe Particle_ according to the force-fields of the sample and force-field of the tip. (Additional information about the forces is provided [here](https://github.com/Probe-Particle/ppafm/wiki/Forces)). The output are forces acting on the tip in the _z_ direction. This is the second step of the simulation, after creating the force field. The possible options for this script are:
+### `ppafm-relaxed-scan` - The essential script for the simulations, which loads the calculated force fields - if you consider zero charge, then only the Lennard-Jones force-field is loaded and considered - and relax the _Probe Particle_ according to the force-fields of the sample and force-field of the tip. (Additional information about the forces is provided [here](https://github.com/Probe-Particle/ppafm/wiki/Forces)). The output are forces acting on the tip in the _z_ direction. This is the second step of the simulation, after creating the force field. The possible options for this script are:
 ```
   -h, --help            show this help message and exit
   -k KLAT, --klat=KLAT  tip stiffenss [N/m]
@@ -94,23 +94,6 @@ Creates an electrostatic field around the sample, if the (approximate projection
 ```
 * `conv_rho.py`, `conv_rho_mini.py`  - Produce Pauli-Forcefield from convolution of tip&sample electron density. It is used with DensityOverlap version of the code [Ruben Perez et.al.]. `conv_rho_mini.py` seems to be just old version and can be deleted.\
    IMPORTAINCE: Essential\
-   ACTION: Keep
-
-* `generateElFF_point_charges.py` - generate Electrostatic forcefield using point charges \
-   IMPORTAINCE: Essential \
-   ACTION:  Keep
-
-* `generateElFF.py` - generate Electrostatic force-field using hartree potential and multiplole by convolution (FFT accelrated) \
-   IMPORTAINCE: Essential \
-   ACTION:  Keep  (maybe rename generateElFF_Hartree.py or generateElFF_Conv.py ??? )
-
-* `generateLJFF.py` - generate Lennard-Jones force-field \
-   IMPORTAINCE: Essential \
-   ACTION:  Keep
-
-
-* `relaxed_scan.py` - do scan with relaxing probe-particle using force-field composed of 2 components (Electrostatics and Lennard-Jones or Morse)  \
-   IMPORTAINCE: Essential \
    ACTION: Keep
 
 * `relaxed_scan_PVE.py` - do scan with relaxing probe-particle using force-field composed of 3 components (PVE: P=Pauli from DensityOverlap V=van der Waals from C6/R^6 as atractive part of Lennard-Jones, E=Electrostatics from convolution of Hartree potential and density)  \
