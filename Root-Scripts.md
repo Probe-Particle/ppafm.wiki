@@ -187,13 +187,14 @@ Various Graphic User interfaces can be found in [_ppamf/cli/gui_](https://github
 
 # Fitting
 
-Several other scripts used for fitting to the DFT reference data can be found in [_ppafm/cli/fitting]:
+Several other scripts used for fitting to the DFT reference data can be found in [_ppafm/cli/fitting_](https://github.com/Probe-Particle/ppafm/tree/main/ppafm/cli/fitting). These scripts were probably used to fit the parameters for the [double probe particle model described here](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle) which is slightly described in Supplementary information of [this paper - J. Am. Chem. Soc. 2018, 140, 10, 3532–3536](https://pubs.acs.org/doi/10.1021/jacs.8b00587):
 
 * `fitting.py` - Fit ProbePartilce parameters on DFT reference data. Done by Alixander Yakutovich. 
 
 * `plot_Line.py` -plot line profile. Done by Alixander Yakutovych when he was fitting PPM parameters on DFT reference. 
 
 * `plotZ.py` - plot some 1D figures of frequencyshift fitted on reference data. Made by Alixander Yakutovich when fitting PPM params on DFT reference.
+
 
 
 
