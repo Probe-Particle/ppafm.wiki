@@ -129,7 +129,7 @@ The essential script and last part for the simulations and  which loads the calc
 
 # CLI
 
-If you [compile a version with provided source](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions#build-from-source) in [_ppafm/ppafm/cli_] you can find these following scripts, which can be used for some advanced usage:
+If you [compile a version with provided source](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions#build-from-source) in [_ppafm/cli_](https://github.com/Probe-Particle/ppafm/tree/main/ppafm/cli) you can find these following scripts, which can be used for some advanced usage:
 
 * `conv_rho.py` - Produce Pauli-Forcefield from convolution of tip & sample electron density. It is used with Density Overlap version of the code [Ruben Perez et.al.]. 
 
@@ -153,15 +153,13 @@ To get additional information about provided script options use: `-h` flag.
 
 # Utilities
 
-* `cube2xsf.py` - Converts .cube file to .xsf file (nothing more, nothing less) \
-   IMPORTAINCE: Utility. Not essential for PPAFM but sometimes useful in general \
-   ACTION:  Keep
+Additional scripts can be found in [_ppafm/cli/utilities_](https://github.com/Probe-Particle/ppafm/tree/main/ppafm/cli/utilities)
 
-* `evalFFline.py` - Evaluate Lenard-Jones force-field along some 1D line over some sample. I (Prokop Hapala) used it to prepare illustrative figures how the model works when you vary charge (for supplementary of paper about electrostatic distortions).  \ 
-   IMPORTAINCE: Not essential, but nice example if you want to dig deeper into probe-particle model properties \
-   ACTION:  move to /utils folder ?
+* `cube2xsf.py` - Converts `.cube` file to `.xsf` file (nothing more, nothing less)
 
-* `extract_densities.py` - Utility to extract 1D electron density cuts rho(z) from CHGCAR.xsf above each atom of sample. This is useful to guess parameters of Density-Overlpap model for Pauli, LJ-paremeters, or generally rationalize why some atoms are more or less visible at certain height. \
+* `evalFFline.py` - Evaluate Lenard-Jones force-field along some 1D line over some sample. Prokop Hapala used it to prepare illustrative figures how the model works when you vary charge ([for supplementary of paper about electrostatic distortions - Nat. Commun. 7, 11560 (2016)](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms11560/MediaObjects/41467_2016_BFncomms11560_MOESM970_ESM.pdf)). 
+
+* `extract_densities.py` - Utility to extract 1D electron density cuts rho(z) from CHGCAR.xsf above each atom of sample. This is useful to guess parameters of Density-Overlap model for Pauli, LJ-paremeters, or generally rationalize why some atoms are more or less visible at certain height. Recently used to fit the atom sizes of ionic materials (calcite) in [J. Phys. Chem. Lett.  2023, 14, 7, 1983–1989](https://pubs.acs.org/doi/full/10.1021/acs.jpclett.2c03243) \
    IMPORTAINCE: Utility. Not essential for PPAFM but sometimes useful in general \
    ACTION:  move to /utils folder ?
 
