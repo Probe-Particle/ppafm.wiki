@@ -126,21 +126,30 @@ The essential script and last part for the simulations and  which loads the calc
                         scalar field. Supported formats are: xsf,npy
   --noPBC               pbc False
 ```
-* `conv_rho.py`, `conv_rho_mini.py`  - Produce Pauli-Forcefield from convolution of tip&sample electron density. It is used with DensityOverlap version of the code [Ruben Perez et.al.]. `conv_rho_mini.py` seems to be just old version and can be deleted.\
-   IMPORTAINCE: Essential\
-   ACTION: Keep
 
-* `relaxed_scan_PVE.py` - do scan with relaxing probe-particle using force-field composed of 3 components (PVE: P=Pauli from DensityOverlap V=van der Waals from C6/R^6 as atractive part of Lennard-Jones, E=Electrostatics from convolution of Hartree potential and density)  \
-   IMPORTAINCE: Essential \
-   ACTION: Keep
+# CLI
 
-* `generateTraining_PVE.py` - generate training data for machine-learning using Density-Overlap model \
-   IMPORTAINCE: Essential \
-   ACTION:  Keep
+If you [compile a version with provided source](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions#build-from-source) in [_ppafm/ppafm/cli_] you can find these following scripts, which can be used for some advanced usage:
 
-* `plot_results.py` - load from OutFz.xsf 3D grid (force on relaxed probe-paeticle) and convert them into set of images of df (frequency shift), does also othe post-processing of results. \
-   IMPORTAINCE: Essential \
-   ACTION:  Keep
+* `conv_rho.py` - Produce Pauli-Forcefield from convolution of tip & sample electron density. It is used with Density Overlap version of the code [Ruben Perez et.al.]. 
+
+* `generateDFTD3` - Generate Grimme DFT-D3 vdW force field using the Becke-Johnson damping function. The generated force field is saved to FFvdW_{x,y,z}.
+
+* `generateElFF.py` - the same as [`ppafm-generate-elff`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-generate-elff)
+
+* `generateElFF_point_charges.py` - the same as [`ppafm-generate-elff-point-charges`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-generate-elff-point-charges)
+
+* `generateLJFF.py` - the same as [`ppafm-generate-ljff`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-generate-ljff)
+
+* `generateTraining_PVE.py` - generate training data for machine-learning using Density-Overlap model
+
+* `plot_results.py` - the same as [`ppafm-plot-results`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-plot-results)
+
+* `relaxed_scan.py` - the same as [`ppafm-relaxed-scan`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-relaxed-scan)
+
+* `relaxed_scan_PVE.py` - do scan with relaxing probe-particle using force-field composed of 3 components (PVE: P=Pauli from DensityOverlap V=van der Waals from C6/R^6 as atractive part of Lennard-Jones, E=Electrostatics from convolution of Hartree potential and density)
+
+To get additional information about provided script options use: `-h` flag.
 
 # Utilities
 
