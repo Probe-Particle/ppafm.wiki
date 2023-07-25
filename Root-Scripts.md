@@ -159,43 +159,29 @@ Additional scripts can be found in [_ppafm/cli/utilities_](https://github.com/Pr
 
 * `evalFFline.py` - Evaluate Lenard-Jones force-field along some 1D line over some sample. Prokop Hapala used it to prepare illustrative figures how the model works when you vary charge ([for supplementary of paper about electrostatic distortions - Nat. Commun. 7, 11560 (2016)](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms11560/MediaObjects/41467_2016_BFncomms11560_MOESM970_ESM.pdf)). 
 
-* `extract_densities.py` - Utility to extract 1D electron density cuts rho(z) from CHGCAR.xsf above each atom of sample. This is useful to guess parameters of Density-Overlap model for Pauli, LJ-paremeters, or generally rationalize why some atoms are more or less visible at certain height. Recently used to fit the atom sizes of ionic materials (calcite) in [J. Phys. Chem. Lett.  2023, 14, 7, 1983–1989](https://pubs.acs.org/doi/full/10.1021/acs.jpclett.2c03243) \
-   IMPORTAINCE: Utility. Not essential for PPAFM but sometimes useful in general \
-   ACTION:  move to /utils folder ?
+* `extract_densities.py` - Utility to extract 1D electron density cuts rho(z) from CHGCAR.xsf above each atom of sample. This is useful to guess parameters of Density-Overlap model for Pauli, LJ-paremeters, or generally rationalize why some atoms are more or less visible at certain height. Recently used to fit the atom sizes of ionic materials (calcite) in [J. Phys. Chem. Lett.  2023, 14, 7, 1983–1989](https://pubs.acs.org/doi/full/10.1021/acs.jpclett.2c03243).
 
-* `fitFz.py` -  Extract 1D cuts F(z) form sumulated force-field and conduct polynominal fit. We (Prokop Hapala) used it in paper with Nadine van der Heiden & Ingmaer Swart. \
-   IMPORTAINCE: Utility. Not essential for PPAFM but sometimes useful in general \
-   ACTION:  move to /utils folder ?
+* `fitFz.py` -  Extract 1D cuts F(z) form sumulated force-field and conduct polynominal fit. Prokop Hapala used it in [paper with Nadine van der Heiden & Ingmaer Swart - ACS Nano 2016, 10, 9, 8517–8525](https://pubs.acs.org/doi/full/10.1021/acsnano.6b03644).
 
-* `plot_Quad.py` - load cut of some .xsf or .cube file and make 2D cut along some Quad with 4 abitrary corners \
-   IMPORTAINCE: Not essential, but may be useful utility in general \
-   ACTION:  move to /utils folder or delete
+* `plot_Quad.py` - load some `.xsf` or `.cube file` and make 2D cut along some Quad with 4 abitrary corners. Useful for ploting, while also doable in VESTA.
 
-* `plotZcurves.py` - plot some 1D cuts (e.g. F(z) curves) form abitrary 3D grid (.xsf, .cube) at points in specified'curve_points.ini' \
-   IMPORTAINCE: Not essential \
-   ACTION: move to /dev folder or delete
+* `plotZcurves.py` - plot some 1D cuts (e.g. F(z) curves) form abitrary 3D grid (.xsf, .cube) at points in specified'curve_points.ini'.
 
-* `xsf2png.py` - takes arbitrary 3D grid in .xsf format and plot it slice-by-slice into .png images \
-    IMPORTAINCE: Not essential, but useful utility in general \
-   ACTION: move to /utils
+* `plot_slices_dat.py` - load data from `.dat` and put them into `.npy` and plot them using imshow.
+
+* `xsf2png.py` - takes arbitrary 3D grid in `.xsf` format and plot it slice-by-slice into `.png` images 
 
 # GUI
 
-* `ExpShifter.py` - GUI for shifting experimental AFM images (reference data) to compare them with machine-learned predictions. Used by Prokop Hapala & Fedor Urtiev when working on ASD-AFM paper.   \
-   IMPORTAINCE: Utility. Not essential for PPAFM but sometimes useful in general \
-   ACTION:  move to /utils or /GUI folder ?
+Various Graphic User interfaces can be found in [_ppamf/cli/gui_](https://github.com/Probe-Particle/ppafm/tree/main/ppafm/cli/gui):
 
-* `GUILJ.py` - interactive GUI with OpenCL and Lennard-Jones potential, reworked by Niko Oinnonen \
-   IMPORTAINCE: Essential \
-   ACTION:  Keep, or move to /utils or /GUI folder ?
+* `ExpShifter.py` - GUI for shifting experimental AFM images (reference data) to compare them with machine-learned predictions. Used by Prokop Hapala & Fedor Urtiev when working on [ASD-AFM paper - Sci. Adv. 6, aay6913 (2020)](https://www.science.org/doi/full/10.1126/sciadv.aay6913)  
 
-* `GUIMorse.py` - interactive GUI with OpenCL and Morse potnetial potential, not sure  \
-   IMPORTAINCE: Not sure about relation with GUILJ.py \
-   ACTION:  Merge with GUILJ.py into single program with switch?
+* `ExpShifter_2tips.py` - GUI for shifting two experimental AFM images obtained with different tip-apices (like CO and Xe), so they visualize the roughly the same area.
 
-* `Viewer.py` - GUI to load .xsf files and view it (brows over slices). Not sure if it is working right now. \
-   IMPORTAINCE: Not essential, but perhaps useful utility in general \
-   ACTION: move to /gui or /utils
+* `ppafm_gui.py` - the same as [`ppafm-gui`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-gui)
+
+* `Viewer.py` - GUI to load `.xsf` files and view it (brows over slices).
 
 # Dev
 
@@ -239,9 +225,6 @@ Additional scripts can be found in [_ppafm/cli/utilities_](https://github.com/Pr
    IMPORTAINCE: Not essential, perhaps just developement/debugging \
    ACTION: move to /dev or delete
 
-* `plot_slices_dat.py` - load data from `.dat` and put them into `.npy` and plot them using imshow. \
-   IMPORTAINCE: Not essential \
-   ACTION:  move to /utils or delete
 
 * `photonMap.py` - Light-STM simulation (done by Prokop Hapala, Martin Svec, Sofia Canola). But it should be just in PhotonMap branch \
    IMPORTAINCE: Essential, Development \
