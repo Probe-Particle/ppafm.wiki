@@ -30,6 +30,13 @@
 
 [For Developers](https://github.com/Probe-Particle/ppafm/wiki/For-Developers)
 
+[Root Scripts](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts)
+* [Essential and Executable](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#essential-and-executable)
+* [CLI](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#cli)
+* [Utilities](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#utilities)
+* [GUI](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#gui)
+* [fitting](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#fitting)
+
 [Technical-details](https://github.com/Probe-Particle/ppafm/wiki/Technical-details)
 
 [Complex tip alias double probe particle](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle)
