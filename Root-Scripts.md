@@ -2,7 +2,8 @@
 
 The installed code is equipped with these scripts, that are essential for running a simulation of _fm-nc-AFM_ experiment with flexible tip apex, and that can be runned in terminal/PowerShell directly:
 
-* `ppafm-gui` - The do it all script, which can create the _df_ (frequency difference) constant high image basically instantaneously using calculations on GPU, while calculating the Force-Fields, relaxation and force -> _df_ conversion in the background. It is the most convenient way to run the simulations for CO-tip and couple of other examples with its own [wiki page here](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI), while some of the advanced simulations cannot be runned through it. The possible options for this script are:
+### `ppafm-gui` 
+The do it all script, which can create the _df_ (frequency difference) constant high image basically instantaneously using calculations on GPU, while calculating the Force-Fields, relaxation and force -> _df_ conversion in the background. It is the most convenient way to run the simulations for CO-tip and couple of other examples with its own [wiki page here](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI), while some of the advanced simulations cannot be runned through it. The possible options for this script are:
 ```
   -h, --help            show this help message and exit
   -d DEVICE, --device DEVICE
@@ -11,7 +12,8 @@ The installed code is equipped with these scripts, that are essential for runnin
   -v VERBOSITY, --verbosity VERBOSITY
                         Set verbosity level (0-2)
 ```
-* `ppafm-generate-ljff` - The first and essential script for the simulations, which translates the geometry of sample provided by means of `*.xyz`, `*.xsf`, `*.cube` and `*.in` files, into a Lennard-Jones(https://en.wikipedia.org/wiki/Lennard-Jones_potential) force-field, which capture the interaction of weakly-interacting particle above the simulated sample surface. The script always has to be provided with geometry via: `-i YOUR_GEOMETRY_FILE`. **Important** if you calculated electrostatics through Hartree potential, always provide the same `*.cube` or `*.xsf` file as you use for generation of the electrostatic field, otherwise the calculation can be wrong. The possible options for this script are:
+### `ppafm-generate-ljff` 
+The first and essential script for the simulations, which translates the geometry of sample provided by means of `*.xyz`, `*.xsf`, `*.cube` and `*.in` files, into a Lennard-Jones(https://en.wikipedia.org/wiki/Lennard-Jones_potential) force-field, which capture the interaction of weakly-interacting particle above the simulated sample surface. The script always has to be provided with geometry via: `-i YOUR_GEOMETRY_FILE`. **Important** if you calculated electrostatics through Hartree potential, always provide the same `*.cube` or `*.xsf` file as you use for generation of the electrostatic field, otherwise the calculation can be wrong. The possible options for this script are:
 ```
  -h, --help            show this help message and exit
  -i INPUT, --input=INPUT
@@ -23,7 +25,8 @@ The installed code is equipped with these scripts, that are essential for runnin
  -E, --energy          Compute potential energy (not just Force)
  --ffModel=FFMODEL     kind of potential 'LJ','Morse','vdW'
 ```
-* `ppafm-generate-elff` - Creates an electrostatic field around the sample, if the Hartree potential is provided through `*.xsf` or `*.cube` format. This is important, when you consider that most of the flexible tip apices are charged, or they are different multipoles, which can change the shape of the visualized sample surface. The calculated force-field is always periodic. The script always has to be provided with the Hartree potential via: `-i YOUR_HARTREE_POTENTIAL_FILE`. The possible options for this script are:
+### `ppafm-generate-elff`
+Creates an electrostatic field around the sample, if the Hartree potential is provided through `*.xsf` or `*.cube` format. This is important, when you consider that most of the flexible tip apices are charged, or they are different multipoles, which can change the shape of the visualized sample surface. The calculated force-field is always periodic. The script always has to be provided with the Hartree potential via: `-i YOUR_HARTREE_POTENTIAL_FILE`. The possible options for this script are:
 ```
   -h, --help            show this help message and exit
   -i INPUT, --input=INPUT
@@ -50,7 +53,8 @@ The installed code is equipped with these scripts, that are essential for runnin
   --z0=Z0               heigth of the topmost layer of metallic substrate for
                         E to V conversion (Ang)
 ```
-* ` ppafm-generate-elff-point-charges` - Creates an electrostatic field around the sample, if the (approximate projection of) atomic charges are provided in the `*.xyz` file as _the last column_ . This is important, when you consider that most of the flexible tip apices are charged, or they are different multipoles, which can change the shape of the visualized sample surface. The calculated force-field is always periodic. The script always has to be provided with the Hartree potential via: `-i YOUR_XYZ_FILE_WITH_CHARGES`. The possible options for this script are:
+###` ppafm-generate-elff-point-charges` 
+Creates an electrostatic field around the sample, if the (approximate projection of) atomic charges are provided in the `*.xyz` file as _the last column_ . This is important, when you consider that most of the flexible tip apices are charged, or they are different multipoles, which can change the shape of the visualized sample surface. The calculated force-field is always periodic. The script always has to be provided with the Hartree potential via: `-i YOUR_XYZ_FILE_WITH_CHARGES`. The possible options for this script are:
 ```
   -h, --help            show this help message and exit
   -i INPUT, --input=INPUT
@@ -61,6 +65,32 @@ The installed code is equipped with these scripts, that are essential for runnin
   -f DATA_FORMAT, --data_format=DATA_FORMAT
                         Specify the output format of the vector and scalar
                         field. Supported formats are: xsf,npy
+```
+* `ppafm-relaxed-scan` - The essential script for the simulations, which loads the calculated force fields - if you consider zero charge, then only the Lennard-Jones force-field is loaded and considered - and relax the _Probe Particle_ according to the force-fields of the sample and force-field of the tip. (Additional information about the forces is provided [here](https://github.com/Probe-Particle/ppafm/wiki/Forces)). The output are forces acting on the tip in the _z_ direction. This is the second step of the simulation, after creating the force field. The possible options for this script are:
+```
+  -h, --help            show this help message and exit
+  -k KLAT, --klat=KLAT  tip stiffenss [N/m]
+  --krange=KRANGE       tip stiffenss range (min,max,n) [N/m]
+  -q CHARGE, --charge=CHARGE
+                        tip charge [e]
+  --qrange=QRANGE       tip charge range (min,max,n) [e]
+  -b, --boltzmann       calculate forces with boltzmann particle
+  --bI                  calculate current between boltzmann particle and tip
+  --pos                 save probe particle positions
+  --disp                save probe particle displacements
+  --vib=VIB             map PP vibration eigenmodes; 0-just eigenvals; 1-3
+                        eigenvecs
+  --tipspline=TIPSPLINE
+                        file where spline is stored
+  --rotate=ROTATE       rotates sampling in xy-plane
+  -f DATA_FORMAT, --data_format=DATA_FORMAT
+                        Specify the input/output format of the vector and
+                        scalar field. Supported formats are: xsf,npy
+  -V VBIAS, --Vbias=VBIAS
+                        Aplied bias [V]
+  --Vrange=VRANGE       Bias range [V]
+  --pol_t=POL_T         scaling factor for tip polarization
+  --pol_s=POL_S         scaling factor for sample polarization
 ```
 * `conv_rho.py`, `conv_rho_mini.py`  - Produce Pauli-Forcefield from convolution of tip&sample electron density. It is used with DensityOverlap version of the code [Ruben Perez et.al.]. `conv_rho_mini.py` seems to be just old version and can be deleted.\
    IMPORTAINCE: Essential\
