@@ -1,3 +1,16 @@
+**content:**
+* [Essential and Executable](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#essential-and-executable)
+  * [ppafm-gui](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-gui)
+  * [ppafm-generate-ljff](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-generate-ljff)
+  * [ppafm-generate-elff](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-generate-elff)
+  * [ppafm-generate-elff-point-charges](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-generate-elff-point-charges)
+  * [ppafm-relaxed-scan](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-relaxed-scan)
+  * [ppafm-plot-results](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-plot-results)
+* [CLI](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#cli)
+* [Utilities](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#utilities)
+* [GUI](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#gui)
+* [fitting](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#fitting)
+
 # Essential and Executable
 
 The installed code is equipped with these scripts, that are essential for running a simulation of _fm-nc-AFM_ experiment with flexible tip apex, and that can be runned in terminal/PowerShell directly:
@@ -194,7 +207,3 @@ Several other scripts used for fitting to the DFT reference data can be found in
 * `plot_Line.py` -plot line profile. Done by Alixander Yakutovych when he was fitting PPM parameters on DFT reference. 
 
 * `plotZ.py` - plot some 1D figures of frequencyshift fitted on reference data. Made by Alixander Yakutovich when fitting PPM params on DFT reference.
-
-
-
-
