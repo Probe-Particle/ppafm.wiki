@@ -8,11 +8,15 @@ The main way of installing ppafm is described in the [Wiki main page](https://gi
 
 After installing Docker on your system, here are the steps to build and run the ppafm Docker container:
 
-1. Build the image.
+1. Clone the repository, navigate to the root of the repository that has the `Dockerfile`, and build the image. This can be done on the terminal/PowerShell by running
 
 ```bash
+git clone https://github.com/Probe-Particle/ppafm.git
+cd ppafm
 docker build -t ppafm:latest .
 ```
+After the build, the original repository is no longer required, so you may delete it if you want.
+
 2. Execute the container. On Linux and in Windows PowerShell:
 ```bash
 docker run --rm -v ${PWD}:/exec ppafm:latest <ppafm command>
