@@ -2,8 +2,15 @@
 
 The installed code is equipped with these scripts, that are essential for running a simulation of _fm-nc-AFM_ experiment with flexible tip apex, and that can be runned in terminal/PowerShell directly:
 
-* `ppafm-gui` - The do it all script, which can create the _df_ (frequency difference) constant high image basically instantaneously using calculations on GPU, while calculating the Force-Fields, relaxation and force -> _df_ conversion in the background. It is the most convenient way to run the simulations for CO-tip and couple of other examples with its own [wiki page here](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI), while some of the advanced simulations cannot be runned through it.
-
+* `ppafm-gui` - The do it all script, which can create the _df_ (frequency difference) constant high image basically instantaneously using calculations on GPU, while calculating the Force-Fields, relaxation and force -> _df_ conversion in the background. It is the most convenient way to run the simulations for CO-tip and couple of other examples with its own [wiki page here](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI), while some of the advanced simulations cannot be runned through it. The possible options for this script are:
+```
+  -h, --help            show this help message and exit
+  -d DEVICE, --device DEVICE
+                        Choose OpenCL device.
+  -l, --list-devices    List available devices and exit.
+  -v VERBOSITY, --verbosity VERBOSITY
+                        Set verbosity level (0-2)
+```
 * `ppafm-generate-ljff` - The first and essential script for the simulations, which translates the geometry of sample provided by means of `*.xyz`, `*.xsf`, `*.cube` and `*.in` files, into a Lennard-Jones(https://en.wikipedia.org/wiki/Lennard-Jones_potential) force-field, which capture the interaction of weakly-interacting particle above the simulated sample surface. The script always has to be provided with geometry via: `-i YOUR_GEOMETRY_FILE`. **Important** if you calculated electrostatics through Hartree potential, always provide the same `*.cube` or `*.xsf` file as you use for generation of the electrostatic field, otherwise the calculation can be wrong. The possible options for this script are:
 ```
  -h, --help            show this help message and exit
