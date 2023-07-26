@@ -3,7 +3,7 @@
 [Probe Particle Model](https://github.com/Probe-Particle/ppafm/wiki#probe-particle-model)
 
  - [Quick Start](https://github.com/Probe-Particle/ppafm/wiki#quick-start)
-   - [Installation and Compilation](https://github.com/Probe-Particle/ppafm/wiki#installation--compilation)
+   - [Installation](https://github.com/Probe-Particle/ppafm/wiki#install-ppafm)
    - [Inputs](https://github.com/Probe-Particle/ppafm/wiki#inputs)
    - [Examples](https://github.com/Probe-Particle/ppafm/wiki#examples)
    - [Running Calculations](https://github.com/Probe-Particle/ppafm/wiki#running-calculations)
