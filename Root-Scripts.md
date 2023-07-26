@@ -16,7 +16,7 @@
 The installed code is equipped with these scripts, that are essential for running a simulation of _fm-nc-AFM_ experiment with flexible tip apex, and that can be runned in terminal/PowerShell directly:
 
 ### `ppafm-gui` 
-The do it all script, which can create the _df_ (frequency difference) constant high image basically instantaneously using calculations on GPU, while calculating the Force-Fields, relaxation and force -> _df_ conversion in the background. It is the most convenient way to run the simulations for CO-tip and couple of other examples with its own [wiki page here](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI), while some of the advanced simulations cannot be runned through it. The possible options for this script are:
+The do-it-all script, which can create the _df_ (frequency difference) constant height image nearly instantaneously using calculations on GPU, while calculating the force fields, relaxation, and force -> _df_ conversion in the background. It is the most convenient way to run the simulations for CO-tip and couple of other examples with its own [wiki page here](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI), while some of the advanced simulations cannot be run through it. The possible options for this script are:
 ```
   -h, --help            show this help message and exit
   -d DEVICE, --device DEVICE
@@ -26,7 +26,7 @@ The do it all script, which can create the _df_ (frequency difference) constant 
                         Set verbosity level (0-2)
 ```
 ### `ppafm-generate-ljff` 
-The first and essential script for the simulations, which translates the geometry of sample provided by means of `*.xyz`, `*.xsf`, `*.cube` and `*.in` files, into a Lennard-Jones(https://en.wikipedia.org/wiki/Lennard-Jones_potential) force-field, which capture the interaction of weakly-interacting particle above the simulated sample surface. The script always has to be provided with geometry via: `-i YOUR_GEOMETRY_FILE`. **Important** if you calculated electrostatics through Hartree potential, always provide the same `*.cube` or `*.xsf` file as you use for generation of the electrostatic field, otherwise the calculation can be wrong. The possible options for this script are:
+The first and essential script for the simulations, which translates the geometry of sample provided by means of `*.xyz`, `*.xsf`, `*.cube` and `*.in` files, into a Lennard-Jones(https://en.wikipedia.org/wiki/Lennard-Jones_potential) force field, which captures the interaction of a weakly-interacting particle above the simulated sample surface. The script always has to be provided with geometry via: `-i YOUR_GEOMETRY_FILE`. **Important** if you calculated electrostatics through Hartree potential, always provide the same `*.cube` or `*.xsf` file as you use for generation of the electrostatic field, otherwise the calculation can be wrong. The possible options for this script are:
 ```
  -h, --help            show this help message and exit
  -i INPUT, --input=INPUT
@@ -39,7 +39,7 @@ The first and essential script for the simulations, which translates the geometr
  --ffModel=FFMODEL     kind of potential 'LJ','Morse','vdW'
 ```
 ### `ppafm-generate-elff`
-Creates an electrostatic field around the sample, if the Hartree potential is provided through `*.xsf` or `*.cube` format. This is important, when you consider that most of the flexible tip apices are charged, or they are different multipoles, which can change the shape of the visualized sample surface. The calculated force-field is always periodic. The script always has to be provided with the Hartree potential via: `-i YOUR_HARTREE_POTENTIAL_FILE`. The possible options for this script are:
+Creates an electrostatic field around the sample, if the Hartree potential is provided in `*.xsf` or `*.cube` format. This is important, when you consider that most of the flexible tip apices are charged, or they are different multipoles, which can change the shape of the visualized sample surface. The calculated force field is always periodic. The script always has to be provided with a Hartree potential via: `-i YOUR_HARTREE_POTENTIAL_FILE`. The possible options for this script are:
 ```
   -h, --help            show this help message and exit
   -i INPUT, --input=INPUT
@@ -67,7 +67,7 @@ Creates an electrostatic field around the sample, if the Hartree potential is pr
                         E to V conversion (Ang)
 ```
 ### `ppafm-generate-elff-point-charges` 
-Creates an electrostatic field around the sample, if the (approximate projection of) atomic charges are provided in the `*.xyz` file as _the last column_ . This is important, when you consider that most of the flexible tip apices are charged, or they are different multipoles, which can change the shape of the visualized sample surface. The calculated force-field is always periodic. The script always has to be provided with the Hartree potential via: `-i YOUR_XYZ_FILE_WITH_CHARGES`. The possible options for this script are:
+Creates an electrostatic field around the sample, if the (approximate projection of) atomic charges are provided in the `*.xyz` file as _the last column_ . This is important, when you consider that most of the flexible tip apices are charged, or they are different multipoles, which can change the shape of the visualized sample surface. The calculated force-field is periodic unless specified otherwise with the `--noPBC` option. The script always has to be provided with the geometry and charges via: `-i YOUR_XYZ_FILE_WITH_CHARGES`. The possible options for this script are:
 ```
   -h, --help            show this help message and exit
   -i INPUT, --input=INPUT
@@ -80,7 +80,7 @@ Creates an electrostatic field around the sample, if the (approximate projection
                         field. Supported formats are: xsf,npy
 ```
 ### `ppafm-relaxed-scan`
-The essential script for the simulations, which loads the calculated force fields - if you consider zero charge, then only the Lennard-Jones force-field is loaded and considered - and relax the _Probe Particle_ according to the force-fields of the sample and force-field of the tip. (Additional information about the forces is provided [here](https://github.com/Probe-Particle/ppafm/wiki/Forces)). The output are forces acting on the tip in the _z_ direction. This is the second step of the simulation, after creating the force field. The possible options for this script are:
+The essential script for the simulations, which loads the calculated force fields - if you consider zero charge, then only the Lennard-Jones force-field is loaded and considered - and relax the _Probe Particle_ according to the force fields of the sample and the tip. (Additional information about the forces is provided [here](https://github.com/Probe-Particle/ppafm/wiki/Forces)). The output are forces acting on the tip in the _z_ direction. This is the second step of the simulation, after creating the force field. The possible options for this script are:
 ```
   -h, --help            show this help message and exit
   -k KLAT, --klat=KLAT  tip stiffenss [N/m]
@@ -107,7 +107,7 @@ The essential script for the simulations, which loads the calculated force field
   --pol_s=POL_S         scaling factor for sample polarization
 ```
 ### `ppafm-plot-results`
-The essential script and last part for the simulations and  which loads the calculated forces acting on the tip in the _z_ direction and if `--df` flag is used, it calculates the _df_ from it and plot it into images of different heights. On top of it, it can also print it in various formats, or plot/print other things, that are connected with _fm-nc-AFM_ measurements. The possible options for this script are:
+The essential script and last part for the simulation which loads the calculated forces acting on the tip in the _z_ direction and if `--df` flag is used, it calculates the _df_ from it and plot it into images of different heights. On top of it, it can also print it in various formats, or plot/print other things, that are connected with _fm-nc-AFM_ measurements. The possible options for this script are:
 ```
   -h, --help            show this help message and exit
   -k KLAT, --klat=KLAT  tip stiffness [N/m]
@@ -160,7 +160,7 @@ If you [compile a version with provided source](https://github.com/Probe-Particl
 
 * `relaxed_scan.py` - the same as [`ppafm-relaxed-scan`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-relaxed-scan)
 
-* `relaxed_scan_PVE.py` - do scan with relaxing probe-particle using force-field composed of 3 components (PVE: P=Pauli from DensityOverlap V=van der Waals from C6/R^6 as atractive part of Lennard-Jones, E=Electrostatics from convolution of Hartree potential and density)
+* `relaxed_scan_PVE.py` - do scan with relaxing the Probe Particle using force-field composed of 3 components (PVE: P=Pauli from DensityOverlap V=van der Waals from C6/R^6 as atractive part of Lennard-Jones, E=Electrostatics from convolution of Hartree potential and density)
 
 To get additional information about provided script options use: `-h` flag.
 
@@ -170,21 +170,21 @@ Additional scripts can be found in [_ppafm/cli/utilities_](https://github.com/Pr
 
 * `cube2xsf.py` - Converts `.cube` file to `.xsf` file (nothing more, nothing less)
 
-* `evalFFline.py` - Evaluate Lenard-Jones force-field along some 1D line over some sample. Prokop Hapala used it to prepare illustrative figures how the model works when you vary charge ([for supplementary of paper about electrostatic distortions - Nat. Commun. 7, 11560 (2016)](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms11560/MediaObjects/41467_2016_BFncomms11560_MOESM970_ESM.pdf)). 
+* `evalFFline.py` - Evaluate Lennard-Jones force field along some 1D line over some sample. Prokop Hapala used it to prepare illustrative figures how the model works when you vary charge ([for supplementary of paper about electrostatic distortions - Nat. Commun. 7, 11560 (2016)](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms11560/MediaObjects/41467_2016_BFncomms11560_MOESM970_ESM.pdf)). 
 
-* `extract_densities.py` - Utility to extract 1D electron density cuts rho(z) from CHGCAR.xsf above each atom of sample. This is useful to guess parameters of Density-Overlap model for Pauli, LJ-paremeters, or generally rationalize why some atoms are more or less visible at certain height. Recently used to fit the atom sizes of ionic materials (calcite) in [J. Phys. Chem. Lett.  2023, 14, 7, 1983–1989](https://pubs.acs.org/doi/full/10.1021/acs.jpclett.2c03243).
+* `extract_densities.py` - Utility to extract 1D electron density cuts rho(z) from CHGCAR.xsf above each atom of sample. This is useful to guess parameters of Density-Overlap model for Pauli, LJ-parameters, or generally rationalize why some atoms are more or less visible at certain height. Recently used to fit the atom sizes of ionic materials (calcite) in [J. Phys. Chem. Lett.  2023, 14, 7, 1983–1989](https://pubs.acs.org/doi/full/10.1021/acs.jpclett.2c03243).
 
-* `fitFz.py` -  Extract 1D cuts F(z) form sumulated force-field and conduct polynominal fit. Prokop Hapala used it in [paper with Nadine van der Heiden & Ingmaer Swart - ACS Nano 2016, 10, 9, 8517–8525](https://pubs.acs.org/doi/full/10.1021/acsnano.6b03644).
+* `fitFz.py` -  Extract 1D cuts F(z) from a simulated force field and conduct a polynominal fit. Prokop Hapala used it in [paper with Nadine van der Heiden & Ingmaer Swart - ACS Nano 2016, 10, 9, 8517–8525](https://pubs.acs.org/doi/full/10.1021/acsnano.6b03644).
 
-* `plot_Quad.py` - load some `.xsf` or `.cube file` and make 2D cut along some Quad with 4 abitrary corners. Useful for ploting, while also doable in VESTA.
+* `plot_Quad.py` - load some `.xsf` or `.cube file` and make 2D cut along some Quad with 4 arbitrary corners. Useful for plotting, while also doable in VESTA.
 
-* `plotZcurves.py` - plot some 1D cuts (e.g. F(z) curves) form abitrary 3D grid (.xsf, .cube) at points in specified'curve_points.ini'.
+* `plotZcurves.py` - plot some 1D cuts (e.g. F(z) curves) form arbitrary 3D grid (.xsf, .cube) at points in specified 'curve_points.ini'.
 
 * `plot_slices_dat.py` - load data from `.dat` and put them into `.npy` and plot them using imshow.
 
 * `xsf2png.py` - takes arbitrary 3D grid in `.xsf` format and plot it slice-by-slice into `.png` images 
 
-* `fitPauli.py` - Using the extracted densities to fit the size of Lennard-Jones potential for each atom. Recently used to fit the atom sizes of ionic materials (calcite) in [J. Phys. Chem. Lett.  2023, 14, 7, 1983–1989](https://pubs.acs.org/doi/full/10.1021/acs.jpclett.2c03243). The script create a new `.xyz` file with geometry and numbered each atom separatelly and new `atomtypes.ini` file with fitted elements. After that and adjust `params.ini` with the original grid vectors, one can use the new `.xyz` file for creation of more precise Lennard-Jones force-field.
+* `fitPauli.py` - Using the extracted densities to fit the size of Lennard-Jones potential for each atom. Recently used to fit the atom sizes of ionic materials (calcite) in [J. Phys. Chem. Lett.  2023, 14, 7, 1983–1989](https://pubs.acs.org/doi/full/10.1021/acs.jpclett.2c03243). The script create a new `.xyz` file with geometry and numbered each atom separately and new `atomtypes.ini` file with fitted elements. After that and adjust `params.ini` with the original grid vectors, one can use the new `.xyz` file for creation of more precise Lennard-Jones force-field.
 
 # GUI
 
@@ -202,8 +202,8 @@ Various Graphic User interfaces can be found in [_ppamf/cli/gui_](https://github
 
 Several other scripts used for fitting to the DFT reference data can be found in [_ppafm/cli/fitting_](https://github.com/Probe-Particle/ppafm/tree/main/ppafm/cli/fitting). These scripts were probably used to fit the parameters for the [double probe particle model described here](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle) which is slightly described in Supplementary information of [this paper - J. Am. Chem. Soc. 2018, 140, 10, 3532–3536](https://pubs.acs.org/doi/10.1021/jacs.8b00587):
 
-* `fitting.py` - Fit ProbePartilce parameters on DFT reference data. Done by Alixander Yakutovich. 
+* `fitting.py` - Fit Probe Partilce parameters on DFT reference data. Done by Alixander Yakutovich. 
 
 * `plot_Line.py` -plot line profile. Done by Alixander Yakutovych when he was fitting PPM parameters on DFT reference. 
 
-* `plotZ.py` - plot some 1D figures of frequencyshift fitted on reference data. Made by Alixander Yakutovich when fitting PPM params on DFT reference.
+* `plotZ.py` - plot some 1D figures of frequency shift fitted on reference data. Made by Alixander Yakutovich when fitting PPM params on DFT reference.
