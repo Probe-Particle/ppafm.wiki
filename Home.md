@@ -1,7 +1,8 @@
 
 # Probe Particle Model
 
-This is implementation of efficient and simple model for simulation of High-resolution atomic force microscopy (AFM), scanning probe microscopy (STM) and inelastic tunnelling microscopy (IETS) images using classical forcefields. The main principle is illustrated in following image:
+This is an implementation of an efficient and simple model to simulate high-resolution atomic force microscopy (AFM), scanning probe microscopy (STM) and inelastic tunnelling microscopy (IETS) images using classical forcefields.
+The main principle is illustrated in the following image:
 
 ![](IMG/Main_image.png)
 
@@ -11,17 +12,9 @@ The code has a form of python module which imports C/C++ library using `ctypes`.
 
 ## Quick start
 
-### Installation & Compilation
+### Install `ppafm`
  
-Simply clone the github repository using your shell environment:
-
-`> pip install ppafm` 
-
-The code depend only on `Python 3` (_>=3.7_) with standard `numpy` (_>=1.20_) and `matplotlib` (_>=3.0_) modules and `pip` Otherwise it is completely self-contained. Any compilation should not be needed now. Pip should work on all platforms, but work is still in development. If you do not have the administrator privelages, try:
-
-`> pip install --user ppafm` 
-
-For additional info about the installation or if you run into problems, please check [here](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions); If you want to contribute to development, please read [here](https://github.com/Probe-Particle/ppafm/wiki/For-Developers)
+Check [here](https://github.com/Probe-Particle/ppafm/wiki/Install-ppafm) for the installation instructions.
    
 ### Inputs
 
