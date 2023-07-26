@@ -22,7 +22,7 @@
 
 ## Other important Wiki pages:
 
-[Additional installation instructions](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions)
+[Install ppafm](https://github.com/Probe-Particle/ppafm/wiki/Install-ppafm)
 
 [PPAFM-GUI](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI)
 
