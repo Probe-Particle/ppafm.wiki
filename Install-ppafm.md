@@ -55,7 +55,7 @@ pip install ppafm[opencl]
 
 # Using Docker
 
-[Docker](https://docs.docker.com/get-docker/) is a platform-independent way of running the code.
+[Docker](https://docs.docker.com/get-docker/) allows packaging an application and its dependencies in a virtual container that can run on different operating systems.
 
 After installing Docker on your system, here are the steps to build and run the ppafm Docker container:
 
