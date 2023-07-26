@@ -1,10 +1,59 @@
-The main way of installing ppafm is described in the [Wiki main page](https://github.com/Probe-Particle/ppafm/wiki#installation--compilation) and [README](https://github.com/Probe-Particle/ppafm#installation).
-However, there are some alternative ways of running the code, and some additional factors you may need to consider on different platforms that are discussed here.
-For example, Windows PowerShell is often not working out of the box, therefore we suggest Docker, or Anaconda environment for easier setup.
+# Using pip
+The standard way of installing ppafm is to use `pip`:
 
-# Other installation options
+```bash
+pip install ppafm
+```
+This should install the package and all its dependencies.
+The approach should work in most cases on all platforms.
 
-## Docker container
+## Enable GPU/GUI support
+The `ppafm-gui` application requires additional Python dependencies.
+These dependencies should be installed automatically when you install the `ppafm` package with the `opencl` option:
+
+```bash
+$ pip install ppafm[opencl]
+```
+
+On Linux systems (tested on Ubuntu), you also need to install PyQt5.
+
+```bash
+$ sudo apt install python3-pyqt5
+```
+
+Additionally, an OpenCL Installable Client Driver (ICD) for your compute device is required.
+On Ubuntu:
+* Nvidia GPU: comes with the standard Nvidia driver (nvidia-driver-xxx)
+* AMD GPU: `sudo apt install mesa-opencl-icd` (May not work on all AMD devices, see the [Pro drivers](https://www.amd.com/en/support/kb/faq/amdgpu-installation))
+* Intel HD Graphics: `sudo apt install intel-opencl-icd`
+* CPU: `sudo apt install pocl-opencl-icd`
+
+
+# Using Anaconda
+You can install `ppafm` with [Anaconda](https://www.anaconda.com/).
+For that, we highly recommend creating a dedicated environment:
+```
+conda create -n ppafm python=3.11
+```
+You can optionally modify the environment name (`ppafm`) and Python version (`3.11`).
+
+Next, activate the environment, and install ppafm:
+```
+conda activate ppafm # activation of the environment if created.
+pip install ppafm
+```
+For GPU/GUI support, install with the additional dependencies:
+```
+conda install pyqt ocl-icd-system -c conda-forge
+pip install ppafm[opencl]
+```
+**Note for Windows:** With Microsoft _OpenCL™ and OpenGL® Compatibility Pack_ from the _Microsoft Store_ only `pyqt` is needed, so the installation looks like this:
+```
+conda install pyqt -c conda-forge
+pip install ppafm[opencl]
+```
+
+# Using Docker
 
 [Docker](https://docs.docker.com/get-docker/) is a platform-independent way of running the code.
 
@@ -17,44 +66,28 @@ git clone https://github.com/Probe-Particle/ppafm.git
 cd ppafm
 docker build -t ppafm:latest .
 ```
-After the build, the original repository is no longer required, so you may delete it if you want.
+After the build, the original repository is no longer required, so you may delete it if desired.
 
-2. Execute the container. On Linux and in Windows PowerShell:
+2. Execute the container.
+On Linux and in Windows PowerShell:
 ```bash
 docker run --rm -v ${PWD}:/exec ppafm:latest <ppafm command>
 ```
 
-and in Windows CMD:
+On Windows CMD:
 ```bash
 docker run --rm -v %CD%:/exec ppafm:latest <ppafm command>
 ```
 Here `<ppafm command>` stands for any of the standard scripting commands in ppafm, such as `ppafm-generate-elff`, and you would replace the standard commands in the `run.sh` scripts for any of the examples with the docker command while running in the example folder.
 
-### Anaconda
-You can install `ppafm` in an [Anaconda](https://www.anaconda.com/) environment. (On Windows launch the PowerShell terminal from the Anaconda navigator). First (not necessary, but heavily suggested step) create a new environment
-```
-conda create -n ppafm python=3.11
-```
-You can substitute `ppafm` for whatever name you want for the environment, and choose your preferred version of Python. Next, activate the environment, and install ppafm:
-```
-conda activate ppafm # activation of the environment if created.
-pip install ppafm
-```
-For GPU/GUI support, install with the additional dependencies:
-```
-conda install pyqt ocl-icd-system -c conda-forge
-pip install ppafm[opencl]
-```
-**Note for Windows:** With MS _OpenCL™ and OpenGL® Compatibility Pack_ from the _MS Store_ only `pyqt` is needed, so the installation for working GUI looks on Win64 looks like this:
-```
-conda install pyqt -c conda-forge
-pip install ppafm[opencl]
-```
 
-## Build from source
 
-This installation is important only when you want to make changes to some parts, in that case, please also check our [development wiki pages](https://github.com/Probe-Particle/ppafm/wiki/For-Developers). To compile the code from the source you need a C++ compiler - Install dependencies:
+# Building `ppafm` from the source
+
+This type of installation is handy for development, in that case, please also check our [development wiki pages](https://github.com/Probe-Particle/ppafm/wiki/For-Developers).
+To compile the code from the source you need a C++ compiler - Install dependencies:
 * Linux/MacOS: Install `g++` and `make`. On Ubuntu, for example, `sudo apt install g++ make`. See [lower](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions#notes-on-different-platforms) for additional instructions, if you have problems.
+
 * Windows: Install Visual Studio Build Tools: https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022. Make sure to check the "Desktop development with C++" option during the installation. Launch the newly-installed `x64 Native Tools Command Prompt for VS 2022` and run the following commands inside this prompt.
 
 Clone the repo and install with `pip`:
