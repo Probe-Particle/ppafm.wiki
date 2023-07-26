@@ -26,7 +26,7 @@ The do-it-all script, which can create the _df_ (frequency difference) constant 
                         Set verbosity level (0-2)
 ```
 ### `ppafm-generate-ljff` 
-The first and essential script for the simulations, which translates the geometry of sample provided by means of `*.xyz`, `*.xsf`, `*.cube` and `*.in` files, into a Lennard-Jones(https://en.wikipedia.org/wiki/Lennard-Jones_potential) force field, which captures the interaction of a weakly-interacting particle above the simulated sample surface. The script always has to be provided with geometry via: `-i YOUR_GEOMETRY_FILE`. **Important** if you calculated electrostatics through Hartree potential, always provide the same `*.cube` or `*.xsf` file as you use for generation of the electrostatic field, otherwise the calculation can be wrong. The possible options for this script are:
+The first and essential script for the simulations, which translates the geometry of sample provided by means of `*.xyz`, `*.xsf`, `*.cube` and `*.in` files, into a [Lennard-Jones](https://en.wikipedia.org/wiki/Lennard-Jones_potential) force field, which captures the interaction of a weakly-interacting particle above the simulated sample surface. The script always has to be provided with geometry via: `-i YOUR_GEOMETRY_FILE`. **Important** if you calculated electrostatics through Hartree potential, always provide the same `*.cube` or `*.xsf` file as you use for generation of the electrostatic field, otherwise the calculation can be wrong. The possible options for this script are:
 ```
  -h, --help            show this help message and exit
  -i INPUT, --input=INPUT
