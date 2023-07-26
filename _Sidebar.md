@@ -30,7 +30,7 @@
 
 [For Developers](https://github.com/Probe-Particle/ppafm/wiki/For-Developers)
 
-[Root Scripts](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts)
+[Command line interface](hhttps://github.com/Probe-Particle/ppafm/wiki/Command-line-interface)
 
 [Technical-details](https://github.com/Probe-Particle/ppafm/wiki/Technical-details)
 
