@@ -19,7 +19,7 @@ Check [here](https://github.com/Probe-Particle/ppafm/wiki/Install-ppafm) for the
 ### Inputs
 
 For the minimal input without any electrostatics only atomic positions are needed:
-* They can be provided in a _bas_ or _xyz_ format in and `*.xyz`file. !! Don't forget to clear the 2nd line of the _xyz_ format !! . You can also add (e.g. Mulliken) charges as a 5th column to this file. See the [**forcefield section**](https://github.com/Probe-Particle/ppafm/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample) for more details. Also don't forget to specify the cell into the `params.ini` file.
+* They can be provided in a _bas_ or _xyz_ format in and `*.xyz`file. !! Don't forget to clear the 2nd line of the _xyz_ format !! . You can also add (e.g. Mulliken) charges as a 5th column to this file. See the [**forcefield section**](https://github.com/Probe-Particle/ppafm/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample) for more details. Also don't forget to specify the cell into the `params.ini` file, or changing the cell parts of your `params.ini` file.
 * Another option is to use _FHI-AIMS_ geometry format `*.in`. The cell can be read directly from the geometry file if specified there.
 
 If you have the possibility to calculate the electrostatic = Hartree potential from a DFT code, this should give you more precise results. At the moment 4 codes are supported: [_Fireball_](https://github.com/fireball-QMD), [_VASP_](https://www.vasp.at), [_FHI-AIMS_](https://aimsclub.fhi-berlin.mpg.de) and [_CP2K_](https://www.cp2k.org). (Using other codes shouldn't be a big problem, but beware of different units. Please write us, if you are unsure, or you are running into problems.) The files can be used to provide everything - information about electrostatics, geometry and cell. Look at the [**forcefield section**](https://github.com/Probe-Particle/ppafm/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample) how to run the calculations using these. With these 4 codes, two input file types should be used:
@@ -47,7 +47,7 @@ To run the calculations directly and see the results instantaneously you can use
 
 To have a larger amount of options or for a better understanding of the inner process you can see in [run.sh](https://github.com/Probe-Particle/ppafm/blob/master/examples/Graphene/run.sh) the _df_ calculation is always composed of 3 independent steps:
 #### 1. **Calculation of Lennard-Jones and Electrostatic forcefield over sample**.
-This is done by running script (all the _ppafm_ scripts are explained [here](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts)):
+This is done by running script (all the _ppafm_ scripts are explained [here](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface)):
 ```
 ppafm-generate-ljff -i input.xyz -q
 ``` 
