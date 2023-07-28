@@ -29,6 +29,20 @@ Once this is done, any time you run `git commit` - the pre-commit hooks will run
 _Not recommended_
 If for some reason, you don't want to run pre-commit, you can add the `--no-verify` option: `git commit --no-verify`. However, we intend to merge PRs that pass the pre-commit checks. This policy will get more strict with time.
 
+# Continuous Integration
+
+The ppafm repository uses a [Continuous Integration](https://en.wikipedia.org/wiki/Continuous_integration) (CI) workflow via [Github Actions](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions). This means that when certain actions such as pushes and PRs are made, automated workflows are triggered in the Github repository. These actions are defined in the `.yml` files inside the `.github` folder at the root of the repository. You can see the state of the tests for each commit in the commit history, where there is either a green check mark for success, a red X for failure in at least one of the tests, or a yellow circle for tests still running. You can click on the icon to see more details. You can also see the full history of run actions by clicking on the [Actions](https://github.com/Probe-Particle/ppafm/actions) tab at the top of the page for the repository. The goal is that all tests are always successful on the `main` branch, but during development on other branches it is fine if the tests don't always pass. Just make sure that they pass before making a PR.
+
+We currently have the following actions:
+- Automated tests on any push and PR. Runs `pytest` on the `tests` folder in the root of the repo for all Python versions 3.7 upwards. See [below](https://github.com/Probe-Particle/ppafm/wiki/For-Developers#writing-tests) for more details on writing tests.
+- Test Docker image on any push or PR. Automatically tests building the current docker image and runs a simple test to make sure the code runs with Docker.
+- Make a new release of ppafm on PyPI on ever push with a certain tag. See [below](https://github.com/Probe-Particle/ppafm/wiki/For-Developers#make-a-new-release) for more details.
+
+# Writing tests
+
+The goal of the automated tests is to ensure that the code behaves in consistent ways, ideally according to the documentation. This does not mean that we cannot ever change the behaviour of the code, but rather if we do, the tests help to make sure that it is intentional rather than by accident. Good tests are usually black-box tests that only test behaviour without caring about the implementation details, so that we can refactor the code internally without having to rewrite the tests.
+
+During the CI workflow, [`pytest`](https://docs.pytest.org/en/7.4.x/) automatically executes all functions starting with `test_` inside all .py files starting with `test_` inside the `tests` folder. The code coverage for the current tests is not very good, so if you are ever modifying some part of the code that is not yet tested, consider writing a test for it. You can look at any of the existing files in the current `tests` folder for examples on how to write the tests. Basically, make sure the function name starts with `test_` and include at least one `assert` statement that should fail if the code is not working correctly. The tests themselves are not tested, but during the writing of the tests it is often good to do a sanity check by intentionally breaking the code and seeing that the test fails.
 
 # Make a new release
 
@@ -36,7 +50,7 @@ To create a new release, clone the repository, install development dependencies 
 This will:
 
   1. Create a tagged release with bumped version and push it to the repository.
-  2. Trigger a GitHub actions workflow that creates a GitHub release and publishes it on PyPI. Note: CI - Continuos Integration (of the code).
+  2. Trigger a GitHub actions workflow that creates a GitHub release and publishes it on PyPI. The new release should appear on the [Releases](https://github.com/Probe-Particle/ppafm/releases) page within a few minutes.
 
 Additional notes:
 
