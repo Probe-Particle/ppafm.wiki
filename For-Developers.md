@@ -31,12 +31,19 @@ If for some reason, you don't want to run pre-commit, you can add the `--no-veri
 
 # Continuous Integration
 
-The ppafm repository uses a [Continuous Integration](https://en.wikipedia.org/wiki/Continuous_integration) (CI) workflow via [Github Actions](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions). This means that when certain actions such as pushes and PRs are made, automated workflows are triggered in the Github repository. These actions are defined in the `.yml` files inside the `.github` folder at the root of the repository. You can see the state of the tests for each commit in the commit history, where there is either a green check mark for success, a red X for failure in at least one of the tests, or a yellow circle for tests still running. You can click on the icon to see more details. You can also see the full history of run actions by clicking on the [Actions](https://github.com/Probe-Particle/ppafm/actions) tab at the top of the page for the repository. The goal is that all tests are always successful on the `main` branch, but during development on other branches it is fine if the tests don't always pass. Just make sure that they pass before making a PR.
+The ppafm repository uses a [Continuous Integration](https://en.wikipedia.org/wiki/Continuous_integration) (CI) workflow via [Github Actions](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions).
+This means that when certain actions such as pushes and PRs are made, automated workflows are triggered in the Github repository.
+These actions are defined in the `.yml` files inside the `.github/workflows` folder at the root of the repository.
+You can see the state of the tests for each commit in the commit history, where there is either a green check mark ✅  for success, a red cross ❌  for failure in at least one of the tests, or a yellow circle 🟡 for tests still running.
+You can click on the icon to see more details.
+You can also see the full history of run actions by clicking on the [Actions](https://github.com/Probe-Particle/ppafm/actions) tab at the top of the page for the repository.
+The goal is that all tests are always successful on the `main` branch, but during development on other branches, it is fine if the tests don't always pass.
+Just make sure that they pass before merging a PR.
 
 We currently have the following actions:
 - Automated tests on any push and PR. Runs `pytest` on the `tests` folder in the root of the repo for all Python versions 3.7 upwards. See [below](https://github.com/Probe-Particle/ppafm/wiki/For-Developers#writing-tests) for more details on writing tests.
-- Test Docker image on any push or PR. Automatically tests building the current docker image and runs a simple test to make sure the code runs with Docker.
-- Make a new release of ppafm on PyPI on ever push with a certain tag. See [below](https://github.com/Probe-Particle/ppafm/wiki/For-Developers#make-a-new-release) for more details.
+- Test the Docker image on any push or PR. Automatically tests building the current docker image and runs a simple test to make sure the code runs with Docker.
+- Make a new release of ppafm on PyPI on every push with a certain tag. See [below](https://github.com/Probe-Particle/ppafm/wiki/For-Developers#make-a-new-release) for more details.
 
 # Writing tests
 
