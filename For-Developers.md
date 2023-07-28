@@ -34,7 +34,7 @@ If for some reason, you don't want to run pre-commit, you can add the `--no-veri
 The ppafm repository uses a [Continuous Integration](https://en.wikipedia.org/wiki/Continuous_integration) (CI) workflow via [Github Actions](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions).
 This means that when certain actions such as pushes and PRs are made, automated workflows are triggered in the Github repository.
 These actions are defined in the `.yml` files inside the `.github/workflows` folder at the root of the repository.
-You can see the state of the tests for each commit in the commit history, where there is either a green check mark ✅  for success, a red cross ❌  for failure in at least one of the tests, or a yellow circle 🟡 for tests still running.
+You can see the state of the tests for each commit in the commit history, where there is either a green check mark ✅ for success, a red cross ❌ for failure in at least one of the tests, or a yellow circle 🟡 for tests still running.
 You can click on the icon to see more details.
 You can also see the full history of run actions by clicking on the [Actions](https://github.com/Probe-Particle/ppafm/actions) tab at the top of the page for the repository.
 The goal is that all tests are always successful on the `main` branch, but during development on other branches, it is fine if the tests don't always pass.
