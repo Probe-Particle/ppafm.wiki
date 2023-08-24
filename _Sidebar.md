@@ -32,6 +32,8 @@
 
 [Command line interface](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface)
 
+[Simulation parameters](https://github.com/Probe-Particle/ppafm/wiki/Params)
+
 [Technical-details](https://github.com/Probe-Particle/ppafm/wiki/Technical-details)
 
 [Complex tip alias double probe particle](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle)
