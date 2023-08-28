@@ -2,7 +2,7 @@
 
 **Branch with code specialized mainly on simulations of images obtained with CO-tip:**
 ![](IMG/Double_PP.png)
-_Two probe particles (PP) can move. Both of them interact with substrate via L-J potential and on both of them could be charged ("s" or other multipoles, but the same for both)._
+_Two probe particles (PP) can move. Both of them interact with substrate via L-J potential and on both of them could be charged ("s" or other multipoles, but the same for both. **Mistake here, there is angle spring!**)._
 
 #### Spring Constants:
 The spring constants in [params.ini](https://github.com/ProkopHapala/ProbeParticleModel/blob/complex_tip/pyProbeParticle/defaults/params.ini) `Cklat` and `Oklat` are in fact angle spring constants.
