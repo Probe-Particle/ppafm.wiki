@@ -13,13 +13,13 @@ Take a look below to find out the meaning of these parameters.
 | PBC          | `True`        | `bool`    | - | To use or not the periodic boundary conditions for calculating the grid forcefield.|
 | nPBC         | `[1, 1, 1]`   | `np.array(int)` | - | The number of cell replicas along each lattice vector if `PBC` is `True`. |
 | gridN        | `[-1, -1, -1]` | `np.array(int)` | - | The number of sampling points along each lattice vector for grid forcefield. |
-| gridA        | `[12.798,  -7.3889,  0.00000 ]` | np.array(float) |  Angstrom | The lattice vector `a` of the  grid forcefield. | 
-| gridB        | `[12.798,   7.3889,  0.00000 ]` | np.array(float) | Angstrom | The lattice vector `b` of the grid forcefield.|
+| gridA        | `[12.798,  -7.3889,  0.00000 ]` | `np.array(float)` |  Angstrom | The lattice vector `a` of the  grid forcefield. | 
+| gridB        | `[12.798,   7.3889,  0.00000 ]` | `np.array(float)` | Angstrom | The lattice vector `b` of the grid forcefield.|
 | gridC        | `[0, 0, 5.0 ]` | `np.array(float)` | Angstrom | The lattice vector `c` of the grid forcefield. |
-| FFgrid0      | `[ -1.0, -1.0, -1.0 ]z | `np.array(float)` |    Angstrom | ?????? does not seem to be used anywhere |
+| FFgrid0      | `[ -1.0, -1.0, -1.0 ]` | `np.array(float)` |    Angstrom | ?????? does not seem to be used anywhere |
 | FFgridA      | `[ -1.0, -1.0, -1.0 ]` | `np.array(float)` |    Angstrom |?????? does not seem to be used anywhere  | 
 | FFgridB      | `[ -1.0, -1.0, -1.0 ]`   | `np.array(float)` |    Angstrom |  ?????? does not seem to be used anywhere |
-| FFgridC      |  `[ -1.0, -1.0, -1.0 ]`  | `np.array(float)` |    Angstrom | ?????? does not seem to be used anywhere |
+| FFgridC      | `[ -1.0, -1.0, -1.0 ]`   | `np.array(float)` |    Angstrom | ?????? does not seem to be used anywhere |
 | moleculeShift| `[0.0, 0.0,0.0 ]` | `np.array(float)` |    Angstrom | ?????? does not seem to be used anywhere |
 
 ## Forcefield-Model parameters
@@ -63,7 +63,7 @@ The Giessible's Formula is used to perform the conversion.
 | Parameter    | Default value | Type      | Units      |  Description |
 |--------------|---------------|-----------|------------|--------------|
 | kCantilever  | `1800.0`      | `float`   | N/m        | Cantilever stiffness  | 
-| f0Cantilever | `30300.0`     | `float    | Hz         | Cantilever base frequency |
+| f0Cantilever | `30300.0`     | `float`   | Hz         | Cantilever base frequency |
 | Amplitude    | `1.0`         | `float`   | Angstrom   | **Peakt-to-peak** amplitude |
 
 
@@ -77,15 +77,15 @@ The Giessible's Formula is used to perform the conversion.
 | plotSliceBy    |  `1`        | `int`   |    - |  Plotting density, e.g. if 1 plot every slice, if 2 plot every 2nd slice etc. |
 | imageInterpolation | `bicubic`| `string`| - |  Interpolation used in matplotlib.imshow() for plotting df-images. |
 | colorscale     | `gray`      | `string` | - | The color scale used in matplotlib.imshow() for ploting df-images. |
-| colorscale_kpfm| `seismic`   |                               # colorscale used in matplotlib.imshow() for ploting kpfm-images
-| ddisp          |  `0.05.     |                                       # [A] displacement used for computing probe-parcile vibration modes for IETS
-| aMorse'        |  `-1.6`      |                                # [1/A] Exponent for morse potnetial E_Morse=E0*(1-exp(aMorse*|r-r|))^2
+| colorscale_kpfm| `seismic`   | `string` | - | The colorscale used in matplotlib.imshow() for plotting kpfm-images. |
+| ddisp          |  `0.05`     | `float`  | Angstrom | The displacement used for computing probe-particle vibration modes for IETS. | 
+| aMorse'        |  `-1.6`     | `float`  | 1/A | Exponent for morse potential `E_Morse=E0*(1-exp(aMorse*|r-r|))^2`. | 
 
 ## Parameters for KPFM.
 
 | Parameter    | Default value | Type      | Units      |  Description |
 |--------------|---------------|-----------|------------|--------------|
-'tip_base':  np.array( ['None', 0.00 ]),                       # ???? perhaps not used, probably some additional poential form tip on which  probe-particle is anchored              
-'Rtip'         :  30.0,                                        # ???? perhaps not used Rtip 
-'permit'       :  0.00552634959,                               # ???? Permitivity? This is certainly from Aurelio/KPFM ?
-'Vrange':   0.0,                                               # ???? Randge of voltage - seems to be from Aurelio/KPFM ? or STM ? 
+| tip_base     |`['None', 0.00 ]`| `np.array(float)` | ???? | Perhaps not used, probably some additional potential form tip on which  probe-particle is anchored.|
+| Rtip         | `30.0`          | `float`  | ??? |  Perhaps not used. | 
+| permit       | `0.00552634959` | `float`  | ??? |  Permitivity? This is certainly from Aurelio/KPFM ? |
+| Vrange       |   `0.0`         | `float`  | ??? |  The range of voltages - seems to be from Aurelio/KPFM ? or STM ? |
