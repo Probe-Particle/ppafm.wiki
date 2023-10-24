@@ -85,7 +85,7 @@ The Giessible's Formula is used to perform the conversion.
 
 | Parameter    | Default value | Type      | Units      |  Description |
 |--------------|---------------|-----------|------------|--------------|
-| tip_base     |`['None', 0.00 ]`| `np.array(float)` | ???? | Perhaps not used, probably some additional potential form tip on which  probe-particle is anchored.|
-| Rtip         | `30.0`          | `float`  | ??? |  Perhaps not used. | 
-| permit       | `0.00552634959` | `float`  | ??? |  Permitivity? This is certainly from Aurelio/KPFM ? |
-| Vrange       |   `0.0`         | `float`  | ??? |  The range of voltages - seems to be from Aurelio/KPFM ? or STM ? |
+| tip_base     |`['None', 0.00 ]`| `np.array(float)` | ???? | Perhaps not used, probably some additional potential form tip on which  probe-particle is anchored. Not for KPFM...|
+| Rtip         | `30.0`          | `float`  | Angstrom |  Radius of the metallic apex of the tip used to calculate the mesoscopic cuadratic term of the CPD in the KPFM mode. This term is calculated acording to: https://doi.org/10.1007/s100510050219 | 
+| permit       | `0.00552634959` | `float`  | (e^2)/(eV·Angstrom) |  Vacuum permittivity. |
+| Vrange       |   `0.0`         | `float`  | Volts |  Range of voltages within which the LCPD parabolas are calculated in KPFM. |
