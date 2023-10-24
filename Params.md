@@ -36,31 +36,51 @@ Take a look below to find out the meaning of these parameters.
 | Parameter    | Default value | Type      | Units      |  Description |
 |--------------|---------------|-----------|------------|--------------|
 | probeType    |  `O`  | `string` | - | Type of probe atom (oxygen by default). |
-| charge       | `0.00`  | `float`  | `e` | Charge of probe atom (if tip density not provided). |
-| r0Probe      | `[0.00, 0.00, 4.00]` | `np.array(float)` | `Angstrom` | The equilibrium position of the probe particle under the tip relative to the anchor point. |
+| charge       | `0.00`  | `float`  | e | Charge of probe atom (if tip density not provided). |
+| r0Probe      | `[0.00, 0.00, 4.00]` | `np.array(float)` | Angstrom | The equilibrium position of the probe particle under the tip relative to the anchor point. |
 | tip        | `s` | `string` | - | tip electrostatics model if no tip-charge density is provided, typical choice s,pz,dz2, for other see  [here](https://github.com/Probe-Particle/ppafm/blob/4ddfa0485e49a73c4611a159402860498f5e6300/ppafm/HighLevel.py#L223). |
-| sigma     | `0.7` | `float` | `Angstrom` | The radius of gaussian tip charge density when no tip-charge density is provided. |
-| stiffness | `[-1.0, -1.0, -1.0]` | `np.array(float)` | `N/m` | The stiffness of probe particle x,y, and radial, if negative klat,krad is used. |
-| klat | `0.5` | `float` | `N/m` | The lateral stiffness (tilt; used if stiffness vector is <0). |
-| krad | `20.00` |  `float` |`N/m` | The radial stiffness (bond length; used if stiffness vector is <0) ?|
+| sigma     | `0.7` | `float` | Angstrom | The radius of Gaussian tip charge density when no tip-charge density is provided. |
+| stiffness | `[-1.0, -1.0, -1.0]` | `np.array(float)` | N/m | The stiffness of probe particle x,y, and radial, if negative klat,krad is used. |
+| klat | `0.5` | `float` | N/m | The lateral stiffness (tilt; used if stiffness vector is <0). |
+| krad | `20.00` |  `float` | N/m | The radial stiffness (bond length; used if stiffness vector is <0) ?|
+
+## Scan Parameters
+
+| Parameter    | Default value | Type      | Units      |  Description |
+|--------------|---------------|-----------|------------|--------------|
+| scanStep     | `[0.10, 0.10, 0.10]` | `np.array(float)` | Angstrom | Sampling step of 3D volume of resulting AFM Force data grid. |
+| scanMin      | `[0.0, 0.0, 5.0]` | `np.array(float)`    | Angstrom | The start of scanning volume grid relative to sample coordinates.| 
+| scanMax      | `[20.0, 20.0, 8.0 ]` | `np.array(float)` | Angstrom | The end of scanning volume grid relative to sample coordinates. |
+| scanTilt     | `[0.0, 0.0, -0.1]` | `np.array(float)`   | Angstrom | Tip oscillation direction when `tiltedScan==True`. |
+| tiltedScan   | `False` | `bool` | - |Optionally, the tip can oscillate in a tilted direction (e.g. in Lateral-mode AFM). |
+
+
+
+## Conversion parameters Fz->df
+
+The Giessible's Formula is used to perform the conversion.
+
+| Parameter    | Default value | Type      | Units      |  Description |
+|--------------|---------------|-----------|------------|--------------|
+| kCantilever  | 1800.0        | `float`   | N/m        | Cantilever stiffness  | 
+| f0Cantilever | 30300.0       | `float    | Hz         | Cantilever base frequency |
+| Amplitude    | 1.0           | `float`   | Angstrom   | **Peakt-to-peak** amplitude |
+
+
+
+
+
+## Ploting / Conversions parameters
+
+
+
+
+
+| Parameter    | Default value | Type      | Units      |  Description |
+|--------------|---------------|-----------|------------|--------------|
 
 ```
 
-
-
-# ====== Scan Parameters
-'scanStep': np.array( [ 0.10, 0.10, 0.10 ] ),                   #  [A] sampling step of 3D voume of resulting AFM Force (resp. df) data grid    
-'scanMin': np.array( [   0.0,     0.0,    5.0 ] ),              #  [A] start of scanning volume grid (with respect to sample coordinates)
-'scanMax': np.array( [  20.0,    20.0,    8.0 ] ),              #  [A] end   of scanning volume grid (with respect to sample coordinates)
-'scanTilt': np.array( [  0.0,    0.0,   -0.1 ] ),               #  [A] tip oscillation direction when tiltedScan==True
-'tiltedScan': False,                                            #  optionaly the tip can oscillate in tilted direction (e.g. in Lateral-mode AFM) [Experimental]  
-
-# ====== Conversion parameters  Fz->df  (for Giessible's Formula)
-'kCantilever'  :  1800.0,                                       #  [N/m] Cantilever stiffness 
-'f0Cantilever' :  30300.0,                                      #  [Hz]  Cantilever base frequency
-'Amplitude'    :  1.0,
-
-# ====== Ploting / Convertions parameters
 'plotSliceFrom':  16,                                          # [1] first z-slice for plottig from computed df-grid
 'plotSliceTo'  :  22,                                          # [1] last  z-slice for plottig from computed df-grid
 'plotSliceBy'  :  1,                                           # [1] ploting z-density, e.g. if 1 plot every slice, if 2 plot every 2nd slice etc... 
