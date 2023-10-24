@@ -6,9 +6,14 @@ Simulation parameters to ppafm can be set by multiple ways:
 
 Meaning of these parameters is following:
 
+
+| Parameter    | Default value | Type      | description |
+|--------------|---------------|-----------|------------|
+| 'PBC'       | True      | Bool       |use periodic boundary conditions for calculating grid forcefield? |
+
 ```
 # ====== Grid-Forcefield Parameters
-'PBC': True,                                                    # use periodic boundary conditions for calculating grid forcefield?
+'PBC': True,                                                    # 
 'nPBC' :       np.array( [      1,        1,        1 ] ),      # [1] number of cell replicas along each lattice vector when PBC is ON
 'gridN':       np.array( [ -1,     -1,   -1   ] ).astype(int),  # [1] number of sampling points along each lattice vector for grid forcefield
 'gridA':       np.array( [ 12.798,  -7.3889,  0.00000 ] ),      # [A] lattice vector a of the  grid forcefield
