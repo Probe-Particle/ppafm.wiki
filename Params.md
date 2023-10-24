@@ -1,37 +1,37 @@
-Simulation parameters to ppafm can be set by multiple ways:
+Simulation parameters to ppafm can be set in multiple ways:
 
-* using command line arguments of the scripts
-* using `params.ini` file put in simulation folder (if no such file is provided defaults are read from folder [defaults/params.ini](https://github.com/Probe-Particle/ppafm/blob/main/ppafm/defaults/params.ini])
+* Using command line arguments of the scripts
+* using `params.ini` file put in the simulation folder (if no such file is provided defaults are read from folder [defaults/params.ini](https://github.com/Probe-Particle/ppafm/blob/main/ppafm/defaults/params.ini]).
 * All valid parameters are listed in `ppafm.params` dictionary which is defined (here)[https://github.com/Probe-Particle/ppafm/blob/931e3485351509b46597054822cd5e335bf5f1fd/ppafm/common.py#L17]
 
-Meaning of these parameters is following:
+Take a look below to find out the meaning of these parameters.
 
+## Grid-Forcefield parameters
 
-| Parameter    | Default value | Type      | description |
-|--------------|---------------|-----------|------------|
-| 'PBC'       | True      | Bool       |use periodic boundary conditions for calculating grid forcefield? |
+| Parameter    | Default value | Type      | Units      |  Description |
+|--------------|---------------|-----------|------------|--------------|
+| PBC          | `True`        | `bool`    | - | To use or not the periodic boundary conditions for calculating the grid forcefield.|
+| nPBC         | `[1, 1, 1]`   | `np.array(int)` | - | The number of cell replicas along each lattice vector if `PBC` is `True`. |
+| gridN        | `[-1, -1, -1]` | `np.array(int)` | - | The number of sampling points along each lattice vector for grid forcefield. |
+| gridA        | `[12.798,  -7.3889,  0.00000 ]` | np.array(float) |  Angstrom | The lattice vector `a` of the  grid forcefield. | 
+| gridB        | `[12.798,   7.3889,  0.00000 ]` | np.array(float) | Angstrom | The lattice vector `b` of the grid forcefield.|
+| gridC        | `[0, 0, 5.0 ]` | `np.array(float)` | Angstrom | The lattice vector `c` of the grid forcefield. |
+| FFgrid0      | `[ -1.0, -1.0, -1.0 ]z | `np.array(float)` |    Angstrom | ?????? does not seem to be used anywhere |
+| FFgridA      | `[ -1.0, -1.0, -1.0 ]` | `np.array(float)` |    Angstrom |?????? does not seem to be used anywhere  | 
+| FFgridB      | `[ -1.0, -1.0, -1.0 ]`   | `np.array(float)` |    Angstrom |  ?????? does not seem to be used anywhere |
+| FFgridC      |  `[ -1.0, -1.0, -1.0 ]`  | `np.array(float)` |    Angstrom | ?????? does not seem to be used anywhere |
+| moleculeShift| `[0.0, 0.0,0.0 ]` | `np.array(float)` |    Angstrom | ?????? does not seem to be used anywhere |
+
+## Forcefield-Model parameters
+| Parameter    | Default value | Type      | Units      |  Description |
+|--------------|---------------|-----------|------------|--------------|
+| ffModel | `LJ` | `string` | - | London+Pauli potential model 'Morse' or 'LJ' |
+| vdWDampKind | `2` | `int` | - | Kind of damping function used when  ffModel==`vdW` (together with density-overlap) |
+| Apauli | `18.0` | `float` | Angstrom | Amplitude for density-overlap `E_paul =Apauli*(rho_tip * rho_sample ) ^ Bpauli` |
+| Bpauli | `1.0` | `float` | ? | Exponent for density-overlap E_paul = Apauli (rho_tip*rho_sample) ^ Bpauli density-overlap use just 'vdW'| 
+| Rcore  | `0.7` | `float` |  Angstrom | Radius of core-density subtracted from input density of grid to ensure the neutrality of atoms (simulate charge of nuclei or neutral atom)| 
 
 ```
-# ====== Grid-Forcefield Parameters
-'PBC': True,                                                    # 
-'nPBC' :       np.array( [      1,        1,        1 ] ),      # [1] number of cell replicas along each lattice vector when PBC is ON
-'gridN':       np.array( [ -1,     -1,   -1   ] ).astype(int),  # [1] number of sampling points along each lattice vector for grid forcefield
-'gridA':       np.array( [ 12.798,  -7.3889,  0.00000 ] ),      # [A] lattice vector a of the  grid forcefield
-'gridB':       np.array( [ 12.798,   7.3889,  0.00000 ] ),      # [A] lattice vector b of the  grid forcefield
-'gridC':       np.array( [      0,        0,      5.0 ] ),      # [A] lattice vector c of the  grid forcefield
-'FFgrid0':     np.array( [ -1.0, -1.0, -1.0 ] ),                # [A] ?????? does not seem to be used anywhere
-'FFgridA':     np.array( [ -1.0, -1.0, -1.0 ] ),                # [A] ?????? does not seem to be used anywhere  
-'FFgridB':     np.array( [ -1.0, -1.0, -1.0 ] ),                # [A] ?????? does not seem to be used anywhere
-'FFgridC':     np.array( [ -1.0, -1.0, -1.0 ] ),                # [A] ?????? does not seem to be used anywhere 
-'moleculeShift':  np.array( [  0.0,      0.0,    0.0 ] ),       # [A] ?????? does not seem to be used anywhere 
-
-# ====== Forcefield-Model parameters
-'ffModel':     'LJ',                                            # London+Pauli potential model 'Morse' or 'LJ' (if Pauli computed by 
-'vdWDampKind' : 2,                                             # kind of damping function used when  ffModel==`vdW` (together with density-overlap) 
-'Apauli':    18.0,                                              # [1] Amplitude for density-overlap E_paul =Apauli*(rho_tip*rho_sample)^Bpauli
-'Bpauli':     1.0,                                              # [1] Exponent  for density-overlap E_paul =Apauli*(rho_tip*rho_sample)^Bpauli
-density-overlap use just 'vdW' ) 
-'Rcore':    0.7,                                                # Radius of core-density subtracted from input density of grid to ensure neutrality of atoms (simulate charge of nuclei or of neutral atom)
 
 # ====== Tip Parameters
 'probeType':   'O',                                             # type of probe atom (oxygen by default)
