@@ -31,18 +31,22 @@ Take a look below to find out the meaning of these parameters.
 | Bpauli | `1.0` | `float` | ? | Exponent for density-overlap E_paul = Apauli (rho_tip*rho_sample) ^ Bpauli density-overlap use just 'vdW'| 
 | Rcore  | `0.7` | `float` |  Angstrom | Radius of core-density subtracted from input density of grid to ensure the neutrality of atoms (simulate charge of nuclei or neutral atom)| 
 
+## Tip Parameters
+
+| Parameter    | Default value | Type      | Units      |  Description |
+|--------------|---------------|-----------|------------|--------------|
+| probeType    |  `O`  | `string` | - | Type of probe atom (oxygen by default). |
+| charge       | `0.00`  | `float`  | `e` | Charge of probe atom (if tip density not provided). |
+| r0Probe      | `[0.00, 0.00, 4.00]` | `np.array(float)` | `Angstrom` | The equilibrium position of the probe particle under the tip relative to the anchor point. |
+| tip        | `s` | `string` | - | tip electrostatics model if no tip-charge density is provided, typical choice s,pz,dz2, for other see  [here](https://github.com/Probe-Particle/ppafm/blob/4ddfa0485e49a73c4611a159402860498f5e6300/ppafm/HighLevel.py#L223). |
+| sigma     | `0.7` | `float` | `Angstrom` | The radius of gaussian tip charge density when no tip-charge density is provided. |
+| stiffness | `[-1.0, -1.0, -1.0]` | `np.array(float)` | `N/m` | The stiffness of probe particle x,y, and radial, if negative klat,krad is used. |
+| klat | `0.5` | `float` | `N/m` | The lateral stiffness (tilt; used if stiffness vector is <0). |
+| krad | `20.00` |  `float` |`N/m` | The radial stiffness (bond length; used if stiffness vector is <0) ?|
+
 ```
 
-# ====== Tip Parameters
-'probeType':   'O',                                             # type of probe atom (oxygen by default)
-'charge':      0.00,                                            # [e] Charge of probe atom (if tip density not provided)
-'r0Probe'  :  np.array( [ 0.00, 0.00, 4.00] ),                  # [A] equilibirum position of probe particle under the tip (with respect to 
-anchor point)
-'tip':  's',                                                    # tip electrostatics model if no tip-charge density is provided, typical choice s,pz,dz2, for other see  here:https://github.com/Probe-Particle/ppafm/blob/4ddfa0485e49a73c4611a159402860498f5e6300/ppafm/HighLevel.py#L223
-'sigma': 0.7,                                                   # [A] radius of gaussian tip charge density when no tip-charge density is provided
-'stiffness':  np.array( [ -1.0, -1.0, -1.0] ),                  # [N/m] stiffness of probe particle x,y, and radial, if negative klat,krad is used
-'klat': 0.5,                                                    # [N/m] lateral stiffness (tilt; used if stiffness vector is <0)
-'krad': 20.00,                                                  # [N/m] radial stiffness (bond length; used if stiffness vector is <0) 
+
 
 # ====== Scan Parameters
 'scanStep': np.array( [ 0.10, 0.10, 0.10 ] ),                   #  [A] sampling step of 3D voume of resulting AFM Force (resp. df) data grid    
