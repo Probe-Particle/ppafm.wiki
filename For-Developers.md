@@ -1,13 +1,19 @@
 # How we develop.
 
 * **Issue first**. Initiating any modification to the code should typically involve creating an issue. This encompasses bug reports, inquiries, or requests for additional features.
-* **Pull request** (PR) is the response to an issue. We often make PRs that target the `main` branch. In the PR description, we write `fixes #NN` where #NN corresponds to the issue ID this PR aims to fix.
+* **Pull request** (PR) is the response to an issue.
+We often make PRs that target the `main` branch. In the PR description, we write `fixes #NN` where #NN corresponds to the issue ID this PR aims to fix.
 * **Pre-commit hooks** are used to improve the quality of the code. Please apply them before making a PR. See more in the [corresponding section](#enable-pre-commit-hooks)
 * **Test-Driven Development (TDD)**. We first write a test that defines the desired behaviour of the code and then write code that passes that test. See more in the [corresponding section](#test-driven-development-tdd).
 
 
+# Code formatting
 
-# Enable pre-commit hooks
+The code is automatically formatted using the [pre-commit tool](https://pre-commit.com/).
+Some changes are done automatically, some would require manual edits.
+Before you open a pull request, please make sure to enable pre-commit in your local copy of the repository
+
+## Enable pre-commit hooks
 
 To enable pre-commit hooks, please do the following steps:
 1. Make sure you are in the root folder of the repository.
@@ -29,6 +35,22 @@ Once this is done, any time you run `git commit` - the pre-commit hooks will run
 _Not recommended_
 If for some reason, you don't want to run pre-commit, you can add the `--no-verify` option: `git commit --no-verify`. However, we intend to merge PRs that pass the pre-commit checks. This policy will get more strict with time.
 
+## Disable auto-formatting.
+
+[Black](https://github.com/psf/black/#the-uncompromising-code-formatter) is notorious for its aggressive formatting.
+If you think that some parts of the code should not be formatted, you can disable black for a portion of the code using `# fmt: off` and `# fmt: on`:
+```python
+# fmt: off
+custom_formatting = [
+    0,  1,  2,
+    3,  4,  5,
+    6,  7,  8,
+]
+# fmt: on
+```
+
+See an example [black's playground](https://black.vercel.app/?version=stable&state=_Td6WFoAAATm1rRGAgAhARYAAAB0L-Wj4ARsAnNdAD2IimZxl1N_WlkPinBFoXIfdFTaTVkGVeHShArYj9yPlDvwBA7LhGo8BvRQqDilPtgsfdKl-ha7EFp0Ma6lY_06IceKiVsJ3BpoICJM9wU1VJLD7l3qd5xTmo78LqThf9uibGWcWCD16LBOn0JK8rhhx_Gf2ClySDJtvm7zQJ1Z-Ipmv9D7I_zhjztfi2UTVsJp7917XToHBm2EoNZqyE8homtGskFIiif5EZthHQvvOj8S2gJx8_t_UpWp1ScpIsD_Xq83LX-B956I_EBIeNoGwZZPFC5zAIoMeiaC1jU-sdOHVucLJM_x-jkzMvK8Utdfvp9MMvKyTfb_BZoe0-FAc2ZVlXEpwYgJVAGdCXv3lQT4bpTXyBwDrDVrUeJDivSSwOvT8tlnuMrXoD1Sk2NZB5SHyNmZsfyAEqLALbUnhkX8hbt5U2yNQRDf1LQhuUIOii6k6H9wnDNRnBiQHUfzKfW1CLiThnuVFjlCxQhJ60u67n3EK38XxHkQdOocJXpBNO51E4-f9z2hj0EDTu_ScuqOiC9cI8qJ4grSZIOnnQLv9WPvmCzx5zib3JacesIxMVvZNQiljq_gL7udm1yeXQjENOrBWbfBEkv1P4izWeAysoJgZUhtZFwKFdoCGt2TXe3xQ-wVZFS5KoMPhGFDZGPKzpK15caQOnWobOHLKaL8eFA-qI44qZrMQ7sSLn04bYeenNR2Vxz7hvK0lJhkgKrpVfUnZrtF-e-ubeeUCThWus4jZbKlFBe2Kroz90Elij_UZBMFCcFo0CfIx5mGlrINrTJLhERszRMMDd39XsBDzpZIYV4TcG7HoMS_IF8aMAAAxI-5uTWXbUQAAY8F7QgAAP01Vc6xxGf7AgAAAAAEWVo=).
+
 # Continuous Integration
 
 The ppafm repository uses a [Continuous Integration](https://en.wikipedia.org/wiki/Continuous_integration) (CI) workflow via [Github Actions](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions).
@@ -45,11 +67,19 @@ We currently have the following actions:
 - Test the Docker image on any push or PR. Automatically tests building the current docker image and runs a simple test to make sure the code runs with Docker.
 - Make a new release of ppafm on PyPI on every push with a certain tag. See [below](https://github.com/Probe-Particle/ppafm/wiki/For-Developers#make-a-new-release) for more details.
 
-# Writing tests
+# Tests
 
 The goal of the automated tests is to ensure that the code behaves in consistent ways, ideally according to the documentation. This does not mean that we cannot ever change the behaviour of the code, but rather if we do, the tests help to make sure that it is intentional rather than by accident. Good tests are usually black-box tests that only test behaviour without caring about the implementation details, so that we can refactor the code internally without having to rewrite the tests.
 
 During the CI workflow, [`pytest`](https://docs.pytest.org/en/7.4.x/) automatically executes all functions starting with `test_` inside all .py files starting with `test_` inside the `tests` folder. The code coverage for the current tests is not very good, so if you are ever modifying some part of the code that is not yet tested, consider writing a test for it. You can look at any of the existing files in the current `tests` folder for examples on how to write the tests. Basically, make sure the function name starts with `test_` and include at least one `assert` statement that should fail if the code is not working correctly. The tests themselves are not tested, but during the writing of the tests it is often good to do a sanity check by intentionally breaking the code and seeing that the test fails.
+
+# Test-Driven Development (TDD)
+
+TDD typically involves the following steps:
+
+1. Write a test that fails since the code is not written yet.
+2. Write a minimal code that makes the test succeed.
+3. Improve the quality of the code with better design and maintainability.
 
 # Make a new release
 
@@ -90,14 +120,6 @@ bumpver update --patch --tag alpha  # To make an alpha release with next patch n
 bumpver update --tag final  # To make a final release (no tag), e.g. 1.0.0b0 -> 1.0.0
 ```
 
-
-# Test-Driven Development (TDD)
-
-TDD typically involves the following steps:
-
-1. Write a test that fails since the code is not written yet.
-2. Write a minimal code that makes the test succeed.
-3. Improve the quality of the code with better design and maintainability.
 
 # C++ extension compilation
 
