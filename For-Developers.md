@@ -1,10 +1,20 @@
 # How we develop.
 
-* **Issue first**. Initiating any modification to the code should typically involve creating an issue. This encompasses bug reports, inquiries, or requests for additional features.
+* **Issue first**.
+Initiating any modification to the code should typically involve creating an issue.
+This encompasses bug reports, inquiries, or requests for additional features.
+
 * **Pull request** (PR) is the response to an issue.
-We often make PRs that target the `main` branch. In the PR description, we write `fixes #NN` where #NN corresponds to the issue ID this PR aims to fix.
-* **Pre-commit hooks** are used to improve the quality of the code. Please apply them before making a PR. See more in the [corresponding section](#enable-pre-commit-hooks)
-* **Test-Driven Development (TDD)**. We first write a test that defines the desired behaviour of the code and then write code that passes that test. See more in the [corresponding section](#test-driven-development-tdd).
+We often make PRs that target the `main` branch.
+In the PR description, we write `fixes #NN` where #NN corresponds to the issue ID this PR aims to fix.
+
+* **Pre-commit hooks** are used to improve the quality of the code.
+Please apply them before making a PR.
+See more in the [corresponding section](#enable-pre-commit-hooks).
+
+* **Test-Driven Development (TDD)**.
+We first write a test that defines the desired behaviour of the code and then write code that passes that test.
+See more in the [corresponding section](#test-driven-development-tdd).
 
 
 # Code formatting
@@ -33,7 +43,8 @@ Once this is done, any time you run `git commit` - the pre-commit hooks will run
 **Pre-commit configuration** can be found in the [`.pre-commint-config.yaml`](https://github.com/Probe-Particle/ppafm/blob/main/.pre-commit-config.yaml) file in the root folder of the repository.
 
 _Not recommended_
-If for some reason, you don't want to run pre-commit, you can add the `--no-verify` option: `git commit --no-verify`. However, we intend to merge PRs that pass the pre-commit checks. This policy will get more strict with time.
+If for some reason, you don't want to run pre-commit, you can add the `--no-verify` option: `git commit --no-verify`.
+However, we intend to merge PRs that pass the pre-commit checks. This policy will get more strict with time.
 
 ## Disable auto-formatting.
 
@@ -63,15 +74,26 @@ The goal is that all tests are always successful on the `main` branch, but durin
 Just make sure that they pass before merging a PR.
 
 We currently have the following actions:
-- Automated tests on any push and PR. Runs `pytest` on the `tests` folder in the root of the repo for all Python versions 3.7 upwards. See [below](https://github.com/Probe-Particle/ppafm/wiki/For-Developers#writing-tests) for more details on writing tests.
-- Test the Docker image on any push or PR. Automatically tests building the current docker image and runs a simple test to make sure the code runs with Docker.
-- Make a new release of ppafm on PyPI on every push with a certain tag. See [below](https://github.com/Probe-Particle/ppafm/wiki/For-Developers#make-a-new-release) for more details.
+* Automated tests on any push and PR.
+Runs `pytest` on the `tests` folder in the root of the repo for all Python versions 3.7 upwards.
+See [below](https://github.com/Probe-Particle/ppafm/wiki/For-Developers#writing-tests) for more details on writing tests.
+* Test the Docker image on any push or PR.
+Automatically tests building the current docker image and runs a simple test to make sure the code runs with Docker.
+
+* Make a new release of ppafm on PyPI on every push with a certain tag.
+See [below](https://github.com/Probe-Particle/ppafm/wiki/For-Developers#make-a-new-release) for more details.
 
 # Tests
 
-The goal of the automated tests is to ensure that the code behaves in consistent ways, ideally according to the documentation. This does not mean that we cannot ever change the behaviour of the code, but rather if we do, the tests help to make sure that it is intentional rather than by accident. Good tests are usually black-box tests that only test behaviour without caring about the implementation details, so that we can refactor the code internally without having to rewrite the tests.
+The goal of the automated tests is to ensure that the code behaves in consistent ways, ideally according to the documentation.
+This does not mean that we cannot ever change the behaviour of the code, but rather if we do, the tests help to make sure that it is intentional rather than by accident.
+Good tests are usually black-box tests that only test behaviour without caring about the implementation details so that we can refactor the code internally without having to rewrite the tests.
 
-During the CI workflow, [`pytest`](https://docs.pytest.org/en/7.4.x/) automatically executes all functions starting with `test_` inside all .py files starting with `test_` inside the `tests` folder. The code coverage for the current tests is not very good, so if you are ever modifying some part of the code that is not yet tested, consider writing a test for it. You can look at any of the existing files in the current `tests` folder for examples on how to write the tests. Basically, make sure the function name starts with `test_` and include at least one `assert` statement that should fail if the code is not working correctly. The tests themselves are not tested, but during the writing of the tests it is often good to do a sanity check by intentionally breaking the code and seeing that the test fails.
+During the CI workflow, [`pytest`](https://docs.pytest.org/en/7.4.x/) automatically executes all functions starting with `test_` inside all .py files starting with `test_` inside the `tests` folder.
+The code coverage for the current tests is not very good, so if you are ever modifying some part of the code that is not yet tested, consider writing a test for it.
+You can look at any of the existing files in the current `tests` folder for examples of how to write the tests.
+Make sure the function name starts with `test_` and includes at least one `assert` statement that should fail if the code is not working correctly.
+The tests themselves are not tested, but during the writing of the tests, it is often good to do a sanity check by intentionally breaking the code and seeing that the test fails.
 
 # Test-Driven Development (TDD)
 
@@ -86,7 +108,7 @@ TDD typically involves the following steps:
 To create a new release, clone the repository, install development dependencies with `pip install -e '.[dev]'`, and then execute `bumpver update [--major|--minor|--patch] [--tag-num --tag [alpha|beta|rc]]`.
 This will:
 
-  1. Create a tagged release with bumped version and push it to the repository.
+  1. Create a tagged release with a bumped version and push it to the repository.
   2. Trigger a GitHub actions workflow that creates a GitHub release and publishes it on PyPI. The new release should appear on the [Releases](https://github.com/Probe-Particle/ppafm/releases) page within a few minutes.
 
 Additional notes:
@@ -113,7 +135,7 @@ bumpver update --tag-num  # To update tag number, e.g. 1.0.0b0 -> 1.0.0b1
 ```
 
 ```bash
-bumpver update --patch --tag alpha  # To make an alpha release with next patch number, e.g. 1.0.0 -> 1.0.1a0
+bumpver update --patch --tag alpha  # To make an alpha release with the next patch number, e.g. 1.0.0 -> 1.0.1a0
 ```
 
 ```bash
