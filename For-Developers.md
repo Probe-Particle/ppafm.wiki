@@ -46,7 +46,7 @@ _Not recommended_
 If for some reason, you don't want to run pre-commit, you can add the `--no-verify` option: `git commit --no-verify`.
 However, we intend to merge PRs that pass the pre-commit checks. This policy will get more strict with time.
 
-## Disable auto-formatting.
+## Disable auto-formatting
 
 [Black](https://github.com/psf/black/#the-uncompromising-code-formatter) is notorious for its aggressive formatting.
 If you think that some parts of the code should not be formatted, you can disable black for a portion of the code using `# fmt: off` and `# fmt: on`:
