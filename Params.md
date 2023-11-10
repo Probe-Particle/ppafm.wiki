@@ -36,12 +36,12 @@ Take a look below to find out the meaning of these parameters.
 | Parameter    | Default value | Type      | Units      |  Description |
 |--------------|---------------|-----------|------------|--------------|
 | probeType    |  `O`  | `string` | - | Type of probe atom (oxygen by default). |
-| charge       | `0.00`  | `float`  | e | Charge of probe atom (if tip density not provided). |
-| r0Probe      | `[0.00, 0.00, 4.00]` | `np.array(float)` | Angstrom | The equilibrium position of the probe particle under the tip relative to the anchor point. |
-| tip        | `s` | `string` | - | tip electrostatics model if no tip-charge density is provided, typical choice s,pz,dz2, for other see  [here](https://github.com/Probe-Particle/ppafm/blob/4ddfa0485e49a73c4611a159402860498f5e6300/ppafm/HighLevel.py#L223). |
+| charge       | `0.00`  | `float`  | e | Charge of probe atom (if tip density not provided). For CO tip we normally use `<-0.1,-0.05>` |
+| r0Probe      | `[0.00, 0.00, 4.00]` | `np.array(float)` | Angstrom | The equilibrium position of the probe particle under the tip relative to the anchor point. In Cu-CO tip the oxygen is normally 3 Angstrom bellow the last Cu atom. |
+| tip        | `s` | `string` | - | tip electrostatics model if no tip-charge density is provided, typical choice s,pz,dz2, for other see  [here](https://github.com/Probe-Particle/ppafm/blob/4ddfa0485e49a73c4611a159402860498f5e6300/ppafm/HighLevel.py#L223). dz2 is the most common choice for the CO tip, with the quadrupole moment being then Q*sigma**2 . |
 | sigma     | `0.7` | `float` | Angstrom | The radius of Gaussian tip charge density when no tip-charge density is provided. |
 | stiffness | `[-1.0, -1.0, -1.0]` | `np.array(float)` | N/m | The stiffness of probe particle x,y, and radial, if negative klat,krad is used. |
-| klat | `0.5` | `float` | N/m | The lateral stiffness (tilt; used if stiffness vector is <0). |
+| klat | `0.5` | `float` | N/m | The lateral stiffness (tilt; used if stiffness vector is <0). Normally `<0.2,0.25>` for the CO tip. |
 | krad | `20.00` |  `float` | N/m | The radial stiffness (bond length; used if stiffness vector is <0) ?|
 
 ## Scan Parameters
