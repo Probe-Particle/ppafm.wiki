@@ -49,7 +49,7 @@ Take a look below to find out the meaning of these parameters.
 | Parameter    | Default value | Type      | Units      |  Description |
 |--------------|---------------|-----------|------------|--------------|
 | scanStep     | `[0.10, 0.10, 0.10]` | `np.array(float)` | Angstrom | Sampling step of 3D volume of resulting AFM Force data grid. |
-| scanMin      | `[0.0, 0.0, 5.0]` | `np.array(float)`    | Angstrom | The start of scanning volume grid relative to sample coordinates.| 
+| scanMin      | `[0.0, 0.0, 5.0]` | `np.array(float)`    | Angstrom | The start of scanning volume grid relative to sample coordinates. Normally you start max(sample_atom)_z+rProbe_z + 2.8 or even higher. | 
 | scanMax      | `[20.0, 20.0, 8.0 ]` | `np.array(float)` | Angstrom | The end of scanning volume grid relative to sample coordinates. |
 | scanTilt     | `[0.0, 0.0, -0.1]` | `np.array(float)`   | Angstrom | Tip oscillation direction when `tiltedScan==True`. |
 | tiltedScan   | `False` | `bool` | - |Optionally, the tip can oscillate in a tilted direction (e.g. in Lateral-mode AFM). |
@@ -79,7 +79,7 @@ The Giessible's Formula is used to perform the conversion.
 | colorscale     | `gray`      | `string` | - | The color scale used in matplotlib.imshow() for ploting df-images. |
 | colorscale_kpfm| `seismic`   | `string` | - | The colorscale used in matplotlib.imshow() for plotting kpfm-images. |
 | ddisp          |  `0.05`     | `float`  | Angstrom | The displacement used for computing probe-particle vibration modes for IETS. | 
-| aMorse'        |  `-1.6`     | `float`  | 1/A | Exponent for morse potential `E_Morse=E0*(1-exp(aMorse*|r-r|))^2`. | 
+| aMorse         |  `-1.6`     | `float`  | 1/A | Exponent for morse potential ```E_Morse=E0*(1-exp(aMorse*norm(r-r_0)))^2```. | 
 
 ## Parameters for KPFM.
 
