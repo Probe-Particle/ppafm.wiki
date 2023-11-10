@@ -10,12 +10,12 @@ Take a look below to find out the meaning of these parameters.
 
 | Parameter    | Default value | Type      | Units      |  Description |
 |--------------|---------------|-----------|------------|--------------|
-| PBC          | `True`        | `bool`    | - | To use or not the periodic boundary conditions for calculating the grid forcefield.|
+| PBC          | `True`        | `bool`    | - | To use or not the periodic boundary conditions for calculating the grid forcefield. (note: electrostatic potential from DFT is always considered as PBC)|
 | nPBC         | `[1, 1, 1]`   | `np.array(int)` | - | The number of cell replicas along each lattice vector if `PBC` is `True`. |
-| gridN        | `[-1, -1, -1]` | `np.array(int)` | - | The number of sampling points along each lattice vector for grid forcefield. |
-| gridA        | `[12.798,  -7.3889,  0.00000 ]` | `np.array(float)` |  Angstrom | The lattice vector `a` of the  grid forcefield. | 
-| gridB        | `[12.798,   7.3889,  0.00000 ]` | `np.array(float)` | Angstrom | The lattice vector `b` of the grid forcefield.|
-| gridC        | `[0, 0, 5.0 ]` | `np.array(float)` | Angstrom | The lattice vector `c` of the grid forcefield. |
+| gridN        | `[-1, -1, -1]` | `np.array(int)` | - | The number of sampling points along each lattice vector for grid forcefield, if not taken from `XSF` or `cube` input file. When <0 approximate spacing of 0.1 Angstrom is using for calculating gridN automatically |
+| gridA        | `[12.798,  -7.3889,  0.00000 ]` | `np.array(float)` |  Angstrom | The lattice vector `a` of the  grid forcefield. Should be in format `[ax,ay,0.0]`. | 
+| gridB        | `[12.798,   7.3889,  0.00000 ]` | `np.array(float)` | Angstrom | The lattice vector `b` of the grid forcefield. Should be in format `[bx,by,0.0]`.|
+| gridC        | `[0, 0, 5.0 ]` | `np.array(float)` | Angstrom | The lattice vector `c` of the grid forcefield.  Should be in format `[0.0,0.0,cz]`. |
 | FFgrid0      | `[ -1.0, -1.0, -1.0 ]` | `np.array(float)` |    Angstrom | ?????? does not seem to be used anywhere |
 | FFgridA      | `[ -1.0, -1.0, -1.0 ]` | `np.array(float)` |    Angstrom |?????? does not seem to be used anywhere  | 
 | FFgridB      | `[ -1.0, -1.0, -1.0 ]`   | `np.array(float)` |    Angstrom |  ?????? does not seem to be used anywhere |
@@ -25,7 +25,7 @@ Take a look below to find out the meaning of these parameters.
 ## Forcefield-Model parameters
 | Parameter    | Default value | Type      | Units      |  Description |
 |--------------|---------------|-----------|------------|--------------|
-| ffModel | `LJ` | `string` | - | London+Pauli potential model 'Morse' or 'LJ' |
+| ffModel | `LJ` | `string` | - | London+Pauli potential model 'Morse' or 'LJ' or `vdW` for the Full density based model.|
 | vdWDampKind | `2` | `int` | - | Kind of damping function used when  ffModel==`vdW` (together with density-overlap) |
 | Apauli | `18.0` | `float` | Angstrom | Amplitude for density-overlap `E_paul =Apauli*(rho_tip * rho_sample ) ^ Bpauli` |
 | Bpauli | `1.0` | `float` | ? | Exponent for density-overlap E_paul = Apauli (rho_tip*rho_sample) ^ Bpauli density-overlap use just 'vdW'| 
@@ -85,7 +85,12 @@ The Giessible's Formula is used to perform the conversion.
 
 | Parameter    | Default value | Type      | Units      |  Description |
 |--------------|---------------|-----------|------------|--------------|
-| tip_base     |`['None', 0.00 ]`| `np.array(float)` | ???? | Perhaps not used, probably some additional potential form tip on which  probe-particle is anchored. Not for KPFM...|
 | Rtip         | `30.0`          | `float`  | Angstrom |  Radius of the metallic apex of the tip used to calculate the mesoscopic cuadratic term of the CPD in the KPFM mode. This term is calculated acording to: https://doi.org/10.1007/s100510050219 | 
 | permit       | `0.00552634959` | `float`  | (e^2)/(eV·Angstrom) |  Vacuum permittivity. |
 | Vrange       |   `0.0`         | `float`  | Volts |  Range of voltages within which the LCPD parabolas are calculated in KPFM. The default 0.0 means implies that no KPFM will be performed. |
+
+## Temporary or past parameters.
+
+| Parameter    | Default value | Type      | Units      |  Description |
+|--------------|---------------|-----------|------------|--------------|
+| tip_base     |`['None', 0.00 ]`| `np.array(string)` | e |  At the momnent not used - was used for double electrostatics. Will be probably changed in the near future. |
