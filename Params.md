@@ -20,7 +20,6 @@ Take a look below to find out the meaning of these parameters.
 | FFgridA      | `[ -1.0, -1.0, -1.0 ]` | `np.array(float)` |    Angstrom |?????? does not seem to be used anywhere  | 
 | FFgridB      | `[ -1.0, -1.0, -1.0 ]`   | `np.array(float)` |    Angstrom |  ?????? does not seem to be used anywhere |
 | FFgridC      | `[ -1.0, -1.0, -1.0 ]`   | `np.array(float)` |    Angstrom | ?????? does not seem to be used anywhere |
-| moleculeShift| `[0.0, 0.0,0.0 ]` | `np.array(float)` |    Angstrom | ?????? does not seem to be used anywhere |
 
 ## Forcefield-Model parameters
 | Parameter    | Default value | Type      | Units      |  Description |
@@ -94,3 +93,4 @@ The Giessible's Formula is used to perform the conversion.
 | Parameter    | Default value | Type      | Units      |  Description |
 |--------------|---------------|-----------|------------|--------------|
 | tip_base     |`['None', 0.00 ]`| `np.array(string)` | e |  At the momnent not used - was used for double electrostatics. Will be probably changed in the near future. |
+| moleculeShift| `[0.0, 0.0,0.0 ]` | `np.array(float)` |    Angstrom | ?????? does not seem to be used anywhere - originally grid parameter, probably left from past development of the online version |
