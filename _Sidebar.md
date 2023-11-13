@@ -32,7 +32,7 @@
 
 [Command line interface](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface)
 
-[Simulation parameters](https://github.com/Probe-Particle/ppafm/wiki/Params)
+[Setting simulation parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters)
 
 [Technical-details](https://github.com/Probe-Particle/ppafm/wiki/Technical-details)
 
