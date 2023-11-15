@@ -139,7 +139,7 @@ instead of make, which is not working right. Remember to recompile your C++ code
 
 ## OpenMP
 
-The CPU version of the code currently use [OpenMP](https://en.wikipedia.org/wiki/OpenMP) parallelization by default as we assume it is widely supported by all platforms, but the code can still work easily without OpenMP. Unfornatunely there is now robust mechanism how to detect failure of OpenMP on your system and disable it automatically. If you encounter OpenMP related problem please do following steps:
+The CPU version of the code currently use [OpenMP](https://en.wikipedia.org/wiki/OpenMP) parallelization by default as we assume it is widely supported by all platforms, but the code can still work easily without OpenMP. Unfornatunely there is no robust mechanism how to detect failure of OpenMP on your system and disable it automatically. If you encounter OpenMP related problem please do following steps:
 
 1. Remove `-fopenmp` from `CPPFLAGS` in `/ppafm/cpp/Makefile` (this line: `CPPFLAGS= -fPIC -std=c++11 -O2 -mtune=native -fopenmp`)
 2. Modify [this line](https://github.com/Probe-Particle/ppafm/blob/c262867f7d829528f476457478a24dcc3dea97e6/ppafm/HighLevel.py#L152) in function `perform_relaxation()` in `/ppafm/HighLevel.py` so that it use `relaxedScan3D()` rather than `relaxedScan3D_omp()` 
