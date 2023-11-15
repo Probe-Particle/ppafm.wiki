@@ -130,7 +130,14 @@ conda install -c rnicolas mingw-w64-posix-msvcrt
 ``` 
 and navigate to the [cpp folder](https://github.com/Probe-Particle/ppafm/tree/main/ppafm/cpp) where one can have run following commands:
 ```
-g++ -fPIC -std=c++11 -O2 -mtune=native -fopenmp -c ProbeParticle.cpp -o ProbeParticle.o                                                                                                                                                                                                                                        g++ -shared -fopenmp ProbeParticle.o -o ProbeParticle_lib.dll                                                                                                                                 g++ -fPIC -std=c++11 -O2 -mtune=native -fopenmp -c GridUtils.cpp -o GridUtils.o                                                                                                                                                                                                                                                         g++ -shared -fopenmp GridUtils.o -o GridUtils_lib.dll                                                                                                                                         g++ -fPIC -std=c++11 -O2 -mtune=native -fopenmp -c fitting.cpp -o fitting.o                                                                                                                                                                                                                                                                g++ -shared -fopenmp fitting.o -o fitting_lib.dll                                                                                                                                             g++ -fPIC -std=c++11 -O2 -mtune=native -fopenmp -c fitSpline.cpp -o fitSpline.o                                                                                                                                                                                                                                                       g++ -shared -fopenmp fitSpline.o -o fitSpline_lib.dll   
+g++ -fPIC -std=c++11 -O2 -mtune=native -fopenmp -c ProbeParticle.cpp -o ProbeParticle.o
+g++ -shared -fopenmp ProbeParticle.o -o ProbeParticle_lib.dll
+g++ -fPIC -std=c++11 -O2 -mtune=native -fopenmp -c GridUtils.cpp -o GridUtils.o
+g++ -shared -fopenmp GridUtils.o -o GridUtils_lib.dll
+g++ -fPIC -std=c++11 -O2 -mtune=native -fopenmp -c fitting.cpp -o fitting.o
+g++ -shared -fopenmp fitting.o -o fitting_lib.dll
+g++ -fPIC -std=c++11 -O2 -mtune=native -fopenmp -c fitSpline.cpp -o fitSpline.o
+g++ -shared -fopenmp fitSpline.o -o fitSpline_lib.dll   
 ```
 instead of make, which is not working right. Remember to recompile your C++ code, if you are making changes in that part. 
 
