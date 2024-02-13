@@ -40,6 +40,8 @@
 
 [KPFM approximations](https://github.com/Probe-Particle/ppafm/wiki/KPFM-approximations)
 
+[double-electrostatics](https://github.com/Probe-Particle/ppafm/wiki/Double-electrostatics)
+
 ## Related codes:
 
 [PPSTM](https://github.com/Probe-Particle/PPSTM/)
