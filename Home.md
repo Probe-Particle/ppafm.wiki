@@ -99,7 +99,7 @@ You can also speed up the calculations and spare approx. 1/2 of your disc memory
 
 There are also other flags, that are connected with other developments. For example, see [KPFM approximations here](https://github.com/Probe-Particle/ppafm).
 
-### Note on parameters in `params.in` and double electrostatics:
+### Note on parameters in `params.in`:
 
 We strongly recommend keeping all the parameters for the calculations (mainly multipole = `tip`, `sigma`, `PBC` and the second multipole = `tip_base`) in the `params.ini` instead of using flags.
 
@@ -137,17 +137,7 @@ The code expects, that your system is in the cell starting in 0,0,0, given by th
 **If not -- you have to specify:** `gridA`, `gridB` and `gridC` by hand (default values do not make any sense):
 - if you have a system that is periodic in _x_ and _y_ (surface) then adjust `gridA` and `gridB` with the exact lattice vector; `gridC` needs to have enough space about the atoms (as mentioned above).
 
-**Double Electrostatics**
-
-Second electrostatics ([ACS Nano 12, 5274−5283 (2018)](https://pubs.acs.org/doi/10.1021/acsnano.7b08997)) can be applied by keyword `tip_base`, which has two parameters: multipole and charge. (The original electrostatics is still handled by keywords `tip` and `charge`) I.e. the metal tip-base dipole, due to Smoluchowski effect, of 1.5 Debye ([Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251)) can be applied by using `tip_base 'pz' 0.44`. This line has to be in the `params.ini` during calculations of `generateElFF.py`, `relaxed_scan.py` and `plot_results.py`.
-
-The actual metal tip-base charge is applied only in the last script (Fz -> df conversion only!) and does not have any effect on the relaxation or IETS!
-
-![](IMG/double_electrostatics.png)
-
-_Image illustrating electrostatic field around CO-tip - from left to right (1-3 and 5 are analytical models)  1) Electrostatic potential around quadrupole on oxygen. 2) Potential around dipole of the metallic tip-base. 3) Electrostatic potential of the whole system. 4) DFT calculated potential around CO-tip on metallic cluster, taken from Supplementary Information of [Nat. Commun. 9, 122 (2018)](https://www.nature.com/articles/s41467-017-02635-5). 5) z-component of the electric field around the whole (CO-tip + metallic tip-base) system. Green point (at the corner of triangle) depicts the last atom of the metallic tip-base, while gray and orange points illustrates positions of carbon and oxygen, respectively. The orange circle represents van der Waals radius of the oxygen atom_
-
-*Note:* According to experience, the double electrostatics is important mainly for materials with strong polarization, while for (most of) molecules on metal substrates it has minor effect as you can see on [PTCDA/Ag(111) simulations without/with (left/right) metal tip-base dipole and quadrupole: Q: -0.3/0.0/0.3 (top/middle/bottom), sigma 0.71.](IMG/10_differences_no_tip_left_tip_dip_3D_right.png) 
+**Double Electrostatics moved [here](https://github.com/Probe-Particle/ppafm/wiki/Double-electrostatics)**
 
 ## Results Example
 ![](IMG/PTCDA_Xe.png)
