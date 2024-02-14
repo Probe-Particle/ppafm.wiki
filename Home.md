@@ -170,6 +170,8 @@ _Example of Simulated (right) and experimental (left) High-resolution AFM image 
 
 ### Full Density Based Model (to be updated):
 
+* [Michael Ellner, Pablo Pou, and Rubén Pérez, Molecular Identification, Bond Order Discrimination, and Apparent Intermolecular Features in Atomic Force Microscopy Studied with a Charge Density Based Method, ACS Nano 2019 13 (1), 786-795](https://pubs.acs.org/doi/10.1021/acsnano.8b08209)
+
 * [Niko Oinonen, Aliaksandr V. Yakutovich, Aurelio Gallardo, Martin Ondracek, Prokop Hapala, Ondrej Krejci, Advancing Scanning Probe Microscopy Simulations: A Decade of Development in Probe-Particle Models, arXiv:2401.14564, 25 Jan 2024](https://arxiv.org/abs/2401.14564)
 
 ### KPFM (to be updated):
