@@ -1,7 +1,7 @@
 Simulation parameters to ppafm can be set in multiple ways:
 
 * Using command line arguments of the scripts
-* using `params.ini` file put in the simulation folder (if no such file is provided defaults are read from folder [defaults/params.ini](https://github.com/Probe-Particle/ppafm/blob/main/ppafm/defaults/params.ini]).
+* using `params.ini` file put in the simulation folder (if no such file is provided defaults are read from folder [defaults/params.ini](https://github.com/Probe-Particle/ppafm/blob/main/ppafm/defaults/params.ini).
 * All valid parameters are listed in `ppafm.params` dictionary which is defined in [common.py](https://github.com/Probe-Particle/ppafm/blob/931e3485351509b46597054822cd5e335bf5f1fd/ppafm/common.py#L17)
 
 Take a look below to find out the meaning of these parameters.
