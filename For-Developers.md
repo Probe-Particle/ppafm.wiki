@@ -149,3 +149,65 @@ Normally the C++ extensions are compiled once during the build of the pip packag
 However, during development, it is often required to compile the C++ extensions continually after each modification.
 To help with this, ppafm offers the environment variable `PPAFM_RECOMPILE`, which when set to any non-empty value will make the C++ code recompile every time the extensions are imported.
 You could, e.g., set the variable at the beginning of a script, export `PPAFM_RECOMPILE=1`, or on a per run basis, `PPAFM_RECOMPILE=1 ./run.sh`.
+
+# Sphinx documentation
+
+Our Python API documentation pages are built using sphinx and hosted on ReadTheDocs at https://ppafm.readthedocs.io/en/latest/.
+
+## Basics
+The documentation is built using [sphinx](https://www.sphinx-doc.org/en/master/), which is a system for building html pages for Python APIs with little effort. The source code for the documentation is located in the repo at [`doc/sphinx/source`](https://github.com/Probe-Particle/ppafm/tree/main/doc/sphinx). There you find a file called `conf.py`, which has some configuration options for how the documentation is built and how it looks, as well as bunch of files with the `.rst` extension, which determine what content the built html pages have.
+
+## Writing docstrings
+Sphinx uses the [reStructuredText](https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html) (reST) format for it's content. It's a markup language like Markdown that is used here in Github, but with different syntax. However, reST is sometimes a bit complicated, so we use the [napoleon](https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html) extension in sphinx that allows writing the docstrings in Google-style, which is often more readable. A docstring in this style looks like the following:
+```python
+def example_function(arg1, arg2):
+'''
+A plain language description of what the function does. This is followed by a list of arguments
+and (possibly) return values.
+
+Arguments:
+    arg1: Description of argument 1.
+    arg2: Description of argument 2. If the description for the argument is very long,
+        it can be split into multiple lines.
+
+Returns:
+    ret1: Description of return value 1.
+    ret2: Description of return value 2.
+'''
+```
+Notice the empty lines between the description and the arguments and the return values. Also notice that all of the arguments and return values are indented at the same level. These are necessary for the content to be correctly parsed. 
+
+You can also use any directives supported by reST such as making links to other functions, classes, or methods:
+```rst
+A link to a class in the same module: :class:`myClass`
+A link to a method in the same module: :meth:`myMethod`
+A link to a function outside the current module: :func:`.MyFunc`. Notice the dot before the function name that allows for search outside the current module.
+```
+See also https://stackoverflow.com/questions/71798784/sphinx-autodoc-how-to-cross-link-to-a-function-documented-on-another-page/71836616#71836616.
+
+For an example of a working docstring, see the [`AFMulator`](https://github.com/Probe-Particle/ProbeParticleModel/blob/432989deb76284ef4bc29f847e6fb2bab8348731/pyProbeParticle/ocl/AFMulator.py#L18-L55) class, and how it looks [compiled](https://ppafm.readthedocs.io/en/latest/reference/ppafm.ocl.html#module-ppafm.ocl.AFMulator).
+
+## What goes into the source files
+The structure of the doc pages is determined by the instructions in the `.rst` files in the source folder. The `index.rst` file is for the landing page and the other files are for the modules in the package. Inside the files you find directives such as
+```rst
+.. automodule:: ppafm.ml.Generator
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+This tells that in this place in the document, there should be an automatically generated documentation for all the members in the module `ppafm.ml.Generator` along with some options of what should be included. The directives are determined in the [autodoc](https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html) extension for sphinx. For the most part you don't need to modify these, unless you add a completely new module, or remove or rename an existing module, or want to have more control over what appears in the doc pages.  By default, all members (classes, functions, methods) except those that start with an underscore `_` are included.
+
+## Building the docs
+Since we setup a workflow with ReadTheDocs, the doc pages will get automatically built and hosted at https://ppafm.readthedocs.io/en/latest/ every time there is a commit to the `main` branch. However, you might also want to manually build the html pages on your local machine to test how your new code and docstring looks like in the built docs before a commit. For this you need to have the packages `sphinx` and `furo` installed in your active environment. These are installed automatically if you install `ppafm` with the `[dev]` option [as shown above](https://github.com/Probe-Particle/ppafm/wiki/For-Developers#enable-pre-commit-hooks).
+
+Navigate in the repo to `doc/sphinx` and issue the command
+```bash
+make html
+```
+and after the build is done you will find the result in a new folder `build/html` under the current directory. Open the generated `index.html` in your browser to view the built doc pages.
+
+Sometimes when making changes, the changes may not seem to appear in the built document even after a rebuild. In these cases it may help to do a hard refresh in the browser (e.g. Ctrl+F5 in Firefox) so that the browser cache is dropped. Otherwise, deleting the entire `build` directory may help.
+
+Note: DO NOT push the `build` directory to the repository. It is already included in the `.gitignore` so this should not be easy to do on accident.
+
+
