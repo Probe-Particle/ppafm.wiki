@@ -7,8 +7,7 @@ The Probe Particle (AFM) Model calculates all the forces that affect the Probe P
    * The lateral forces - _x_ and _y_ are holding the tip in its equilibrium position from its lateral sides. These forces are **harmonic** (spring) forces. For CO they are around 0.24 N/m. Note: For the [Double Probe Particle](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle) model different forces are used, see its [wiki](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle).
    * The radial force - _R_ is holding the Probe Particle in the appropriate distance bellow the last metallic-tip atom. !!! Unlike in the original Fortran code and the [paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.085421) this force is also **harmonic** (spring) !!! - This allows for better computational stability, than the original Lennard-Jones (L-J) model. L-J could in extreme cases lead to the loss of Probe Particle, which is physically right, but  the exact constant is unknown and is extremely tip-dependent. Anyway, if the Probe Particle/tip-apex is lost in theory or experiment it causes loss of high resolution and the results are generally not usable. From our experience the usage of less precise potential is not causing any additional problems with the usage of spring constant around 20.0 or 30.0 N/m.
 2. Forces caused by the interaction with the sample
-   * Pauli repulsion and attractive London dispersion, which are approximated by the [Lennard-Jones (L-J) model](https://en.wikipedia.org/wiki/Lennard-Jones_potential). The total force is pre-calculated and stored in `FFLJ_?.xsf or FFLJ_?.npy` files. The force is calculated as a sum of forces originating from all the sample atoms. The parameters for elements are stored in [_atomtypes.ini_](https://github.com/Probe-Particle/ppafm/blob/main/ppafm/defaults/atomtypes.ini) file. You can copy and adjust this file in the local directory of calculations. The model will read it automatically. (In the more recent development OpenCl branches other models are available as well). 
-   * Electrostatics forces, which can be calculated multiple ways: a) From local charges or from Hartree potential calculated from DFT (or generally electronic-structure) calculations. Usage of multipoles is available for both of methods, too. The multipole moment is calculated by  `Q*sigma` for dipole or `Q*sigma*sigma` for quadrupole. These forces are also precalculated. Since the charge of the tip is experiment dependent and sometimes needs to be tested. The forces are rescaled anytime the relaxation is performed.
+   * The interaction with the sample is explained in details in the [Force-field models](https://github.com/Probe-Particle/ppafm/wiki/Forces#force-field-models)
 
 During the relaxation, all the forces are taking into account and once a new equilibrium is found the code calculates the forces acting on the metallic forces. These tip forces can be either plotted or used for computation of the frequency shift.
 
@@ -18,7 +17,7 @@ The force field governing the interaction between the probe particle and the sam
 ```math
 E(\vec{r}) = E_\mathrm{Pauli}(\vec{r}) + E_\mathrm{vdW}(\vec{r}) + E_\mathrm{ES}(\vec{r}).
 ```
-The three components are the Pauli repulsion $E_\mathrm{Pauli}$, the van der Waals (vdW) attraction $E_\mathrm{vdW}$, and the electrostatic interaction $E_\mathrm{ES}$. For each of these, ppafm provides more than one model to choose from:
+The three components are the **Pauli repulsion** $E_\mathrm{Pauli}$, **the van der Waals (vdW) attraction** $E_\mathrm{vdW}$, and the **electrostatic interaction (ES)** $E_\mathrm{ES}$. For each of these, ppafm provides more than one model to choose from:
 - Pauli:
 	- Lennard-Jones
 	- Full-density based model
@@ -50,6 +49,9 @@ where $`\vec{r}_{ab}`$ is a vector between a pair of atoms $a$ and $b$, and $\si
 \varepsilon_{ab} = \sqrt{\varepsilon_a \varepsilon_b}
 ```
 In ppafm the parameters values from the [OPLS force field](https://doi.org/10.1021/ja00214a001) are used.
+You can copy and adjust this file in the local directory of calculations. The model will read it automatically.
+
+The force is pre-calculated as a sum of forces originating from all the sample atoms, and stored in `FFLJ_?.xsf or FFLJ.npz` files.
 
 In the ppafm CLI, the Lennard-Jones force field can be computed using the [`ppafm-generate_ljff`](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#ppafm-generate-ljff) command. Give the input geometry using the `--input`/`-i` option. For example, in the [Graphene example](https://github.com/Probe-Particle/ppafm/tree/main/examples/Graphene) we run
 ```sh
@@ -80,7 +82,10 @@ ppafm-generate-elff -i LOCPOT.xsf --tip dz2 -f npy
 ```
 using the Hartree potential in `LOCPOT.xsf` generated with VASP.
 
-It is important to also consider the charge of the probe particle. The character of the charge distribution depends on what the functionalization of the tip is. Typically for a CO molecule we use the quadrupole charge distribution of the dz2 orbital, but for example for a Xe-tip the simpler monopole s-orbital is a better model. In the point-charge approximation the quadrupole is created by placing three point charges in a $-q$, $2q$, $-q$ pattern equidistantly on the z-axis. The width of the charge distribution or the distance of the point charges can be controlled using the `sigma` parameter.
+Usage of multipoles is available for both of methods, too.
+Generally speaking it is important to consider the charge and the multipole character of the probe particle, standing for the flexible tip-apex.
+The character of the charge distribution depends on what the functionalization of the tip is. Typically for a CO molecule we use the quadrupole charge distribution of the dz2 orbital, but for example for a Xe-tip the simpler monopole s-orbital is a better model. In the point-charge approximation the quadrupole is created by placing three point charges in a $-q$, $2q$, $-q$ pattern equidistantly on the z-axis. The width of the charge distribution or the distance of the point charges can be controlled using the `sigma` parameter. 
+The multipole moment is calculated by  `Q*sigma` for dipole or `Q*sigma*sigma` for quadrupole.
 ### Full-density based model
 
 The Pauli repulsion modelled by the $r^{-12}$-term in the LJ-potential is not physically well justified. In order the arrive at a better approximation of the Pauli repulsion [Ellner et al.](https://doi.org/10.1021/acsnano.8b08209) introduced the full-density based model (FDBM). It models the repulsion as an overlap integral between the sample ($\rho_\mathrm{S}$) and probe particle ($\rho_\mathrm{PP}$) electron densities
