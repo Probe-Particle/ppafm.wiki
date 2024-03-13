@@ -7,7 +7,7 @@ The Probe Particle (AFM) Model calculates all the forces that affect the Probe P
    * The lateral forces - _x_ and _y_ are holding the tip in its equilibrium position from its lateral sides. These forces are **harmonic** (spring) forces. For CO they are around 0.24 N/m. Note: For the [Double Probe Particle](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle) model different forces are used, see its [wiki](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle).
    * The radial force - _R_ is holding the Probe Particle in the appropriate distance bellow the last metallic-tip atom. !!! Unlike in the original Fortran code and the [paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.085421) this force is also **harmonic** (spring) !!! - This allows for better computational stability, than the original Lennard-Jones (L-J) model. L-J could in extreme cases lead to the loss of Probe Particle, which is physically right, but  the exact constant is unknown and is extremely tip-dependent. Anyway, if the Probe Particle/tip-apex is lost in theory or experiment it causes loss of high resolution and the results are generally not usable. From our experience the usage of less precise potential is not causing any additional problems with the usage of spring constant around 20.0 or 30.0 N/m.
 2. Forces caused by the interaction with the sample
-   * The interaction with the sample is explained in details in the [Force-field models](https://github.com/Probe-Particle/ppafm/wiki/Forces#force-field-models)
+   * The interaction with the sample is explained in detail below in the section [Force-field models](https://github.com/Probe-Particle/ppafm/wiki/Forces#force-field-models)
 
 During the relaxation, all the forces are taking into account and once a new equilibrium is found the code calculates the forces acting on the metallic forces. These tip forces can be either plotted or used for computation of the frequency shift.
 
@@ -34,7 +34,7 @@ While in principle it is possible to combine these freely, there are a few combi
 - Lennard-Jones + Hartree electrostatics 
 - Full-density based model + DFT-D3 vdW + Hartree electrostatics 
 
-The different force-field models are explained in more detail in the following, with examples of how to use them in the ppafm CLI.
+The different force-field models are explained in more detail in the following, with examples of how to use them in the ppafm CLI. For GPU-accelerated calculations, see the [tutorial in the Python API documentation](https://ppafm.readthedocs.io/en/latest/tutorials/afmulator-tutorial.html).
 ### Lennard-Jones
 
 The Lennard-Jones (LJ) force field is a commonly used pair-wise force field that models the Pauli repulsion and van der Waals attraction interactions between atoms. It has the form
@@ -82,13 +82,13 @@ ppafm-generate-elff -i LOCPOT.xsf --tip dz2 -f npy
 ```
 using the Hartree potential in `LOCPOT.xsf` generated with VASP.
 
-Usage of multipoles is available for both of methods, too.
-Generally speaking it is important to consider the charge and the multipole character of the probe particle, standing for the flexible tip-apex.
+Usage of multipoles is available for both of methods as well.
+Generally speaking it is important to consider the charge and the multipole character of the probe particle.
 The character of the charge distribution depends on what the functionalization of the tip is. Typically for a CO molecule we use the quadrupole charge distribution of the dz2 orbital, but for example for a Xe-tip the simpler monopole s-orbital is a better model. In the point-charge approximation the quadrupole is created by placing three point charges in a $-q$, $2q$, $-q$ pattern equidistantly on the z-axis. The width of the charge distribution or the distance of the point charges can be controlled using the `sigma` parameter. 
 The multipole moment is calculated by  `Q*sigma` for dipole or `Q*sigma*sigma` for quadrupole.
 ### Full-density based model
 
-The Pauli repulsion modelled by the $r^{-12}$-term in the LJ-potential is not physically well justified. In order the arrive at a better approximation of the Pauli repulsion [Ellner et al.](https://doi.org/10.1021/acsnano.8b08209) introduced the full-density based model (FDBM). It models the repulsion as an overlap integral between the sample ($\rho_\mathrm{S}$) and probe particle ($\rho_\mathrm{PP}$) electron densities
+The Pauli repulsion modelled by the $r^{-12}$-term in the LJ-potential is not physically well justified. In order the arrive at a better approximation of the Pauli repulsion, [Ellner et al.](https://doi.org/10.1021/acsnano.8b08209) introduced the full-density based model (FDBM). It models the repulsion as an overlap integral between the sample ($\rho_\mathrm{S}$) and probe particle ($\rho_\mathrm{PP}$) electron densities
 ```math
 E_\mathrm{Pauli}(\vec{r}) = A \int_{\vec{r}' \in \mathbb{R}^3} \left[ \rho_\mathrm{PP}(\vec{r}' + \vec{r}) \rho_\mathrm{S}(\vec{r}') \right]^{\beta} d\vec{r}',
 ```
@@ -121,4 +121,4 @@ The DFT-D3 vdW force field can be calculated in the ppafm CLI using the `ppafm-g
 ```sh
 ppafm-generate-dftd3 -i sample/LOCPOT.xsf --df_name PBE
 ```
-Here we choose to use the  $s_6$, $s_8$, $a_1$, and $a_2$ parameters corresponding to the PBE DFT-functional, since that is the functional used for generating the densities and potentials for the FDBM calculation. The parameters can also be specified manually using the `--df_params` option. The output force field is saved in the three files `FFvdW_{x,y,z}.xsf` for each of the spatial directions. Also note that we have to subsequently call the `ppafm-relaxed-scan` with the `--noLJ` option to use the vdW from the separate files.
+Here we choose to use the $s_6$, $s_8$, $a_1$, and $a_2$ parameters corresponding to the PBE DFT-functional, since that is the functional used for generating the densities and potentials for the FDBM calculation. The parameters can also be specified manually using the `--df_params` option. The output force field is saved in the three files `FFvdW_{x,y,z}.xsf` for each of the spatial directions. Also note that we have to subsequently call the `ppafm-relaxed-scan` with the `--noLJ` option to use the vdW from the separate files.
