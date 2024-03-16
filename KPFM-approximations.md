@@ -1,8 +1,8 @@
 # Overview
 
-The KPFM (Kelvin Probe Force Microscopy) _flags_ and _key-words_ in the [**PPM/Master**](https://github.com/ProkopHapala/ProbeParticleModel) part are only models, that were developed through [QMKPFM project](https://github.com/SINGROUP/KPFM_sim/wiki/QMKPFM). They are based on the equation (1) of [L. Gross et al. AFM and KPFM contrast PRB paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.155455). It is also explained in [this video poster](https://youtu.be/hbAlABSMaRg) starting from 0:40.
+The KPFM (Kelvin Probe Force Microscopy) _flags_ and _key-words_ in the [**ppafm/Master**](https://github.com/ProkopHapala/ProbeParticleModel) part are only models, that were developed through [QMKPFM project](https://github.com/SINGROUP/KPFM_sim/wiki/QMKPFM). They are based on the equation (1) of [L. Gross et al. AFM and KPFM contrast PRB paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.155455). It is also explained in [this video poster](https://youtu.be/hbAlABSMaRg) starting from 0:40.
 
-This work **IS NOT** connected with PPM related KPFM technique published in [SCIENCE  374, pp. 863-867 (2021)](https://www.science.org/doi/abs/10.1126/science.abk1479).
+This work **IS NOT** connected with Probe-Particle Model related KPFM technique published in [SCIENCE  374, pp. 863-867 (2021)](https://www.science.org/doi/abs/10.1126/science.abk1479).
 
 # Key Words
 
@@ -16,7 +16,7 @@ There are 3 connected _key-words_ in `params.ini` file, connected with this poss
     > `0.0` - the _z_ shift with regards, to the final metal atom of the tip-base
 
     > `1.0` - just a rescale constant (no one knows... ).
- - `KPFM_O` - `Yes/No` - calculate the _z_-component of electrostatic field in the position of Probe Particle (PP).
+ - `KPFM_O` - `Yes/No` - calculate the _z_-component of electrostatic field in the position of probe particle (PP).
  - `KPFM_C` - whether to calculate the _z_-component of electrostatic field of imaginary second PP (C in case of CO), it has 2 parameters:
     > `Yes/No`
 
@@ -33,7 +33,7 @@ Anyway, do not forget to create your LJ potential for the later 2 runs...
 
 # Flags
 
-For plotting the results, do not forget to use: `--KPFM` to plot the results connected with the _z_-component of electrostatic field. Optionally, you can also plot `--totalKPFM` flag, for summing the contributions from all important sights - PP, last metallic-tip-atom and imaginary secondPP (if specified).
+For plotting the results, do not forget to use: `--KPFM` to plot the results connected with the _z_-component of electrostatic field. Optionally, you can also plot `--totalKPFM` flag, for summing the contributions from all important sights - PP, last metallic-tip-atom and imaginary second PP (if specified).
 
 During the run of `relaxed_scan.py`  you can also add flag `--tipKPFM Mz`, where `Mz` is the _z_ of the sample highest metallic layer (just for rescale). For plotting these results use: `plot_results.py --tipKPFM` . This possible contributions is based on differences of _z_ position of PP - as explained in [this video poster](https://youtu.be/hbAlABSMaRg) (starting at 1:40).
 
