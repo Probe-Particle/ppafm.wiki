@@ -1,7 +1,7 @@
 
 ## Code structure 
 
-The code is divided into Python and C++, where performance intensive computations are done in C++ and python is used as convenient scripting interface for doing tasks like file I/O, plotting, memory management. For binding of Python and C++ is used python [ctypes] (https://docs.python.org/2/library/ctypes.html) library. 
+The ppafm code is divided into Python and C++, where performance intensive computations are done in C++ and python is used as convenient scripting interface for doing tasks like file I/O, plotting, memory management. For binding of Python and C++ is used python [ctypes] (https://docs.python.org/2/library/ctypes.html) library. 
 
 ### dependencies:
 * **Python** : python ( >=3.7 ), numpy , matplotlib , ctypes .
@@ -9,7 +9,7 @@ The code is divided into Python and C++, where performance intensive computation
 * only for GUI and/or graphic card usage: OpenCL and PyQt5.    
 
 ### C++ source:
-* `ProbeParticle.cpp` - implementation of all performance intensive ProbeParticle model as dynamic library which can be called dynamically from python.
+* `ProbeParticle.cpp` - implementation of all performance intensive Probe-Particle Model as dynamic library which can be called dynamically from python.
 * `Vec3.cpp`,`Mat3.cpp`  math subroutines for operations with 3D vectors and metrices
 
 ### Python source:
@@ -30,8 +30,8 @@ The code is divided into Python and C++, where performance intensive computation
 There are several non-intuitive hits about definition of coordinete system in the code:
 
 * The code works in coordinate system where the origin of sampling grid is always in point (x,y,z)=(0,0,0). The geometry of sample should be alignet (i.e.) shifted to fit into this grid.
-* In reality probe particle cannot approach to sample than ~3.5-4.0 Angstroem ( because van der Waals radius of most atoms is typically 1.5-2.0 Angstroem ). For this reason we do not want to sample region closer than 1.0-2.0 Angstroem to the molecule where the Pauli repulsion would be extremely high, and where quantum mechanical interactions (chemical force) would be important. 
-* The region of sanning `scanMax`,`scanMin` is defined as a postion of **tip apex** (not probe particle). This means that probe particle can be outside the sampled forcefield grid. The real position of probe particle (i.e. the point where the force is interpolated from forcefield grid ) is shifted from this position by considerable distance ( ~ 4.0 Angstroem ). E.g. At the begining of each tip aproach the shift is  `r0Probe` (relaxation is negligible).
+* In reality probe particle (PP) cannot approach to sample than ~3.5-4.0 Angstroem ( because van der Waals radius of most atoms is typically 1.5-2.0 Angstroem ). For this reason we do not want to sample region closer than 1.0-2.0 Angstroem to the molecule where the Pauli repulsion would be extremely high, and where quantum mechanical interactions (chemical force) would be important. 
+* The region of sanning `scanMax`,`scanMin` is defined as a position of **metallic tip apex** (not the probe particle!!!). This means that probe particle can be outside the sampled forcefield grid. The real position of the {{ (i.e. the point where the force is interpolated from forcefield grid ) is shifted from this position by considerable distance ( ~ 4.0 Angstroem ). E.g. At the beginning of each tip approach the shift is  `r0Probe` (relaxation is negligible).
 
 Overview of relative position of various points in space is schematically illustrate on following image: 
 
@@ -41,6 +41,6 @@ Overview of relative position of various points in space is schematically illust
 
 For **periodic systems** ( `PBC=true` ) the lateral position of sample is taken as it is provided by user and geometry of supercell ( `gridA`, `gridB`, `gridC`) are defined manually. 
 
-However, for **non-periodic system** it is convenient to use automatic routine `PP.autoGeom`. Please note, that this routine is not used in [generateLJFF.py](https://github.com/ProkopHapala/ProbeParticleModel/blob/master/generateLJFF.py) by default. This routine will make a bounding box around the sample ( according to min an max coordinates of atoms ), and add some border (by default 3.0 Angstroem ) and than shift the molecule in the center of that box. The result should be aligned like this:
+However, for **non-periodic system** it is convenient to use automatic routine `PP.autoGeom`. Please note, that this routine is not used in [generateLJFF.py](https://github.com/Probe-Particle/ppafm/blob/main/ppafm/cli/generateLJFF.py) by default. This routine will make a bounding box around the sample ( according to min an max coordinates of atoms ), and add some border (by default 3.0 Angstroem ) and than shift the molecule in the center of that box. The result should be aligned like this:
 
 ![](IMG/PPC_lateral_alignment_autoGeom.png)
