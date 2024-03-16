@@ -1,5 +1,5 @@
 
-The GPU version of PPM comes with a graphical user interface (GUI) application. It requires some optional dependencies that can be installed according to the [instructions on the installation page](https://github.com/Probe-Particle/ppafm/wiki/Install-ppafm#enable-gpugui-support). After the installation you can launch the GUI from the command line with
+The GPU version of Probe-Particle Model (namely the AFM part - ppafm) comes with a graphical user interface (GUI) application. It requires some optional dependencies that can be installed according to the [instructions on the installation page](https://github.com/Probe-Particle/ppafm/wiki/Install-ppafm#enable-gpugui-support). After the installation you can launch the GUI from the command line with
 ```
 ppafm-gui
 ```
