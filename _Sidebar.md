@@ -39,7 +39,7 @@
 
 [Complex tip alias double probe particle](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle)
 
-[KPFM approximations](https://github.com/Probe-Particle/ppafm/wiki/KPFM-approximations)
+[omitted KPFM approximations](https://github.com/Probe-Particle/ppafm/wiki/ommited-KPFM-approximations)
 
 [double-electrostatics](https://github.com/Probe-Particle/ppafm/wiki/Double-electrostatics)
 
