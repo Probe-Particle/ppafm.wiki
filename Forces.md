@@ -1,11 +1,11 @@
-The Probe Particle (AFM) Model calculates all the forces that affect the Probe Particle:
+The Probe-Particle Model (the AFM part - ppafm) calculates all the forces that affect the probe particle (PP):
 
 ![](IMG/Forces.png)
 
 1. Forces caused by the interaction with (metallic) tip
 
-   * The lateral forces - _x_ and _y_ are holding the tip in its equilibrium position from its lateral sides. These forces are **harmonic** (spring) forces. For CO they are around 0.24 N/m. Note: For the [Double Probe Particle](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle) model different forces are used, see its [wiki](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle).
-   * The radial force - _R_ is holding the Probe Particle in the appropriate distance bellow the last metallic-tip atom. !!! Unlike in the original Fortran code and the [paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.085421) this force is also **harmonic** (spring) !!! - This allows for better computational stability, than the original Lennard-Jones (L-J) model. L-J could in extreme cases lead to the loss of Probe Particle, which is physically right, but  the exact constant is unknown and is extremely tip-dependent. Anyway, if the Probe Particle/tip-apex is lost in theory or experiment it causes loss of high resolution and the results are generally not usable. From our experience the usage of less precise potential is not causing any additional problems with the usage of spring constant around 20.0 or 30.0 N/m.
+   * The lateral forces - _x_ and _y_ are holding the (PP) in its equilibrium position from its lateral sides. These forces are **harmonic** (spring) forces. For CO they are around 0.24 N/m. Note: For the [Double Probe Particle](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle) model different forces are used, see its [wiki](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle).
+   * The radial force - _R_ is holding the PP in the appropriate distance bellow the last metallic-tip atom. !!! Unlike in the original Fortran code and the [paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.085421) this force is also **harmonic** (spring) !!! - This allows for better computational stability, than the original Lennard-Jones (L-J) model. L-J could in extreme cases lead to the loss of PP, which is physically right, but  the exact constant is unknown and is extremely tip-dependent. Anyway, if the PP (standing for the flexible tip-apex) is lost in theory or experiment it causes loss of high resolution and the results are generally not usable. From our experience the usage of less precise potential is not causing any additional problems with the usage of spring constant around 20.0 or 30.0 N/m.
 2. Forces caused by the interaction with the sample
    * The interaction with the sample is explained in detail below in the section [Force-field models](https://github.com/Probe-Particle/ppafm/wiki/Forces#force-field-models)
 
@@ -13,7 +13,7 @@ During the relaxation, all the forces are taking into account and once a new equ
 
 ## Force-field models 
  
-The force field governing the interaction between the probe particle and the sample atoms in ppafm is divided into three components:
+The force field governing the interaction between the PP and the sample atoms in ppafm is divided into three components:
 ```math
 E(\vec{r}) = E_\mathrm{Pauli}(\vec{r}) + E_\mathrm{vdW}(\vec{r}) + E_\mathrm{ES}(\vec{r}).
 ```
@@ -60,7 +60,7 @@ ppafm-generate-ljff -i Gr6x6N3hole.xyz
 This outputs the LJ force field in three files `FFLJ_{x,y,z}.xsf` for each of the spatial directions.  Optionally one can choose to also output energy using the `--energy`/`-E` option. Also note the `--ffModel` option which when set to `vdW` only outputs the vdW contribution without the Pauli term.
 ### Electrostatics
 
-ppafm supports two different ways of computing the electrostatics term, using either point charges or the Hartree potential. The point-charge model is the simpler one, where the electrostatic force is obtained from the Coulomb force between the probe particle and the sample atoms, which all have a point charge associated with them. The force is
+ppafm supports two different ways of computing the electrostatics term, using either point charges or the Hartree potential. The point-charge model is the simpler one, where the electrostatic force is obtained from the Coulomb force between the PP and the sample atoms, which all have a point charge associated with them. The force is
 ```math
 \vec{F}_\mathrm{ES}(\vec{r}_{ab}) = \frac{1}{4 \pi \varepsilon_0} \frac{q_a q_b}{r_{ab}^3} \vec{r}_{ab},
 ```
@@ -72,7 +72,7 @@ ppafm-generate-elff-point-charges -i Gr6x6N3hole.xyz --tip s
 ```
 This outputs the electrostatic force field in three files `FFel_{x,y,z}.xsf` for each of the spatial directions. The point charges are contained in the input xyz file. Inspection of the [Gr6x6N3hole.xyz](https://github.com/Probe-Particle/ppafm/blob/main/examples/Graphene/Gr6x6N3hole.xyz) file shows how the point charges are included as an additional fifth column in the xyz file. The [Extended XYZ format](https://wiki.fysik.dtu.dk/ase/ase/io/formatoptions.html#ase.io.extxyz.read_extxyz) of ASE is also supported.
 
-The point-charge approximation works reasonably well in many places, but for a more physically accurate model we have to consider the full continuous charge density of the sample and the tip. Using the Hartree potential of the sample $V_\mathrm{S}$ and the charge distribution of the probe particle $\rho_\mathrm{PP}$, the electrostatic interaction energy can be calculated as
+The point-charge approximation works reasonably well in many places, but for a more physically accurate model we have to consider the full continuous charge density of the sample and the tip. Using the Hartree potential of the sample $V_\mathrm{S}$ and the charge distribution of the PP $\rho_\mathrm{PP}$, the electrostatic interaction energy can be calculated as
 ```math
 E_{ES}(\vec{r}) = \int_{\vec{r}' \in \mathbb{R}^3} \rho_\mathrm{PP}(\vec{r}' + \vec{r}) V_\mathrm{S}(\vec{r}') d \vec{r}'
 ```
@@ -83,12 +83,12 @@ ppafm-generate-elff -i LOCPOT.xsf --tip dz2 -f npy
 using the Hartree potential in `LOCPOT.xsf` generated with VASP.
 
 Usage of multipoles is available for both of methods as well.
-Generally speaking it is important to consider the charge and the multipole character of the probe particle.
+Generally speaking it is important to consider the charge and the multipole character of the PP.
 The character of the charge distribution depends on what the functionalization of the tip is. Typically for a CO molecule we use the quadrupole charge distribution of the dz2 orbital, but for example for a Xe-tip the simpler monopole s-orbital is a better model. In the point-charge approximation the quadrupole is created by placing three point charges in a $-q$, $2q$, $-q$ pattern equidistantly on the z-axis. The width of the charge distribution or the distance of the point charges can be controlled using the `sigma` parameter. 
 The multipole moment is calculated by  `Q*sigma` for dipole or `Q*sigma*sigma` for quadrupole.
 ### Full-density based model
 
-The Pauli repulsion modelled by the $r^{-12}$-term in the LJ-potential is not physically well justified. In order the arrive at a better approximation of the Pauli repulsion, [Ellner et al.](https://doi.org/10.1021/acsnano.8b08209) introduced the full-density based model (FDBM). It models the repulsion as an overlap integral between the sample ($\rho_\mathrm{S}$) and probe particle ($\rho_\mathrm{PP}$) electron densities
+The Pauli repulsion modelled by the $r^{-12}$-term in the LJ-potential is not physically well justified. In order the arrive at a better approximation of the Pauli repulsion, [Ellner et al.](https://doi.org/10.1021/acsnano.8b08209) introduced the full-density based model (FDBM). It models the repulsion as an overlap integral between the sample ($\rho_\mathrm{S}$) and PP ($\rho_\mathrm{PP}$) electron densities
 ```math
 E_\mathrm{Pauli}(\vec{r}) = A \int_{\vec{r}' \in \mathbb{R}^3} \left[ \rho_\mathrm{PP}(\vec{r}' + \vec{r}) \rho_\mathrm{S}(\vec{r}') \right]^{\beta} d\vec{r}',
 ```
@@ -105,7 +105,7 @@ In their implementation of the FDBM, Ellner et al. chose to use the DFT-D3 inste
 ```math
 E_\mathrm{vdW}(\vec{r}_\mathrm{PP}) = - \sum_{a=1}^{N_\mathrm{at}} s_6 \frac{C_6^{a\mathrm{PP}}}{r_{a\mathrm{PP}}^6 + f(R_{a\mathrm{PP}}^0)^6} + s_8 \frac{C_8^{a\mathrm{PP}}}{r_{a\mathrm{PP}}^8 + f(R_{a\mathrm{PP}}^0)^8},
 ```
-where the sum is over all of the atoms in the sample, $r_{a\mathrm{PP}}$ is the distance between the probe particle and atom $a$,
+where the sum is over all of the atoms in the sample, $r_{a\mathrm{PP}}$ is the distance between the PP and atom $a$,
 ```math
 f(R_{a\mathrm{PP}}^0) = a_1 R_{a\mathrm{PP}}^0 + a_2
 ```
@@ -115,7 +115,7 @@ R_{a\mathrm{PP}}^{0}= \sqrt{\frac{C_8^{a\mathrm{PP}}}{C_6^{a\mathrm{PP}}}}
 ```
 is a cutoff radius, and the $C_6^{a\mathrm{PP}}$ and $C_8^{a\mathrm{PP}}$ are coefficients for the energy and length scale. The parameters $s_6$, $s_8$, $a_1$, and $a_2$ are additional scaling parameters for different DFT functionals. ppafm takes the tabulated values of all of these parameters from the [original Fortran implementation of DFT-D3](https://www.chemie.uni-bonn.de/grimme/de/software/dft-d3).
 
-The $C_{6/8}^{a\mathrm{PP}}$-coefficients are different from the LJ-coefficients in that they depend on the environment of the atoms in order to account for the changing polarizabilities of the atoms depending on their bonding configuration. In principle the probe particle would be included in this environment. However, due to chemically inert nature of the functionalized AFM tip, in ppafm the probe particle is left out of this calculation. This makes the calculation more efficient, since the coefficients can be calculated just once for each atom in the sample, independent of the position of the probe particle.
+The $C_{6/8}^{a\mathrm{PP}}$-coefficients are different from the LJ-coefficients in that they depend on the environment of the atoms in order to account for the changing polarizabilities of the atoms depending on their bonding configuration. In principle the PP would be included in this environment. However, due to chemically inert nature of the functionalized AFM tip, in the ppafm the PP is left out of this calculation. This makes the calculation more efficient, since the coefficients can be calculated just once for each atom in the sample, independent of the position of the PP.
 
 The DFT-D3 vdW force field can be calculated in the ppafm CLI using the `ppafm-generate-dftd3` command. For example, in the [pyridineDensOverlap example](https://github.com/Probe-Particle/ppafm/tree/main/examples/pyridineDensOverlap) we run
 ```sh
