@@ -1,5 +1,5 @@
 
-# Probe Particle Model
+# Probe-Particle Model
 
 This is an implementation of an efficient and simple model to simulate high-resolution atomic force microscopy (AFM), scanning probe microscopy (STM) and inelastic tunnelling microscopy (IETS) images using classical forcefields.
 The main principle is illustrated in the following image:
@@ -32,7 +32,7 @@ If you have the possibility to calculate the electrostatic = Hartree potential f
 
 We have prepared a few [examples](https://github.com/Probe-Particle/ppafm/tree/main/examples) which should run out-of-the-box under LINUX just by running the `run.sh` bash script. This includes 
  - A very simple and fast calculation of [Graphene with nitrogen defects](https://github.com/Probe-Particle/ppafm/tree/master/examples/Graphene) using a point-charge model of electrostatics.
- - A bit more sophisticated calculation of monolayer of PTCDA molecule on Ag111 with DFT Hartree potential as input. The Hartree potential in `LOCPOT.xsf` is downloaded automatically by `wget` from our hosting. (Usually doesn't work on OSX, it is better to download the file manually and update `run.sh` accordingly). There are two examples: first of them is using [monopole](https://github.com/Probe-Particle/ppafm/tree/master/examples/PTCDA_Hartree) or [quadrupole](https://github.com/Probe-Particle/ppafm/tree/master/examples/PTCDA_Hartree_dz2) charge on the probe particle. The differences between monopole and quadrupole charge is illustrated in figure from Supplementary Information of [Nat. Commun. 7, 11560 (2016)](https://www.nature.com/articles/ncomms11560):
+ - A bit more sophisticated calculation of monolayer of PTCDA molecule on Ag111 with DFT Hartree potential as input. The Hartree potential in `LOCPOT.xsf` is downloaded automatically by `wget` from our hosting. (Usually doesn't work on OSX, it is better to download the file manually and update `run.sh` accordingly). There are two examples: first of them is using [monopole](https://github.com/Probe-Particle/ppafm/tree/master/examples/PTCDA_Hartree) or [quadrupole](https://github.com/Probe-Particle/ppafm/tree/master/examples/PTCDA_Hartree_dz2) charge on the probe particle (PP). The differences between monopole and quadrupole charge is illustrated in figure from Supplementary Information of [Nat. Commun. 7, 11560 (2016)](https://www.nature.com/articles/ncomms11560):
 ![](IMG/monopole_and_quadrupole.png)
  - IETS example recalculating the theoretical data without any electrostatics published in [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101).
 
@@ -59,23 +59,23 @@ ppafm-generate-ljff -i LOCPOT.xsf
 ```
 if you have Hartree potential and geometry stored in LOCPOT.xsf file ( LOCPOT.xsf can be generated e.g. from [VASP](https://www.vasp.at/) using [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html) utility). Hartree potential from [Fireball](https://sites.google.com/site/fireballofficialsite/home) (`fftpot.xsf`) or generated from [FHI-aims](https://aimsclub.fhi-berlin.mpg.de/) or [CP2K](https://www.cp2k.org) codes (`*.cube` files). _The computation of electrostatic force is mainly explained in Supplementary Material of [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101)._
 
-Output `FFLJ_?.xsf` is x,y,z component of Lenard-Jones force in units `[eV/Angstroem]` for the position of Probe-Particle sample on a grid defined by the sampling of input LOCPOT.xsf or defined by `gridA,gridB,gridC,gridN` parameters in `parameters.ini`.
+Output `FFLJ_?.xsf` is x,y,z component of Lenard-Jones force in units `[eV/Angstroem]` for the position of PP sample on a grid defined by the sampling of input LOCPOT.xsf or defined by `gridA,gridB,gridC,gridN` parameters in `parameters.ini`.
 
-The `FFel_?.xsf` contains x,y,z components of Electrostatic filed in `[V/Angstroem]` (scaling by probe charge `Q` is done only in relaxed scan procedure)  
+The `FFel_?.xsf` contains x,y,z components of Electrostatic filed in `[V/Angstroem]` (scaling by PP charge `Q` is done only in relaxed scan procedure)  
 
 #### 2. **Relaxed scan of tip over sample**,
-where the position of the probe particle is relaxed in order to minimize its total energy, i.e. to find a balance of force between forces from tip and sample. The sample force is found by interpolation of total force-filed obtained `Ftot = FFLJ + Q*FFel`. Spring potential from the tip. This is done by executing the script:
+where the position of the PP is relaxed in order to minimize its total energy, i.e. to find a balance of force between forces from tip and sample. The sample force is found by interpolation of total force-filed obtained `Ftot = FFLJ + Q*FFel`. Spring potential from the tip. This is done by executing the script:
 ```
 ppafm-relaxed-scan -k 0.5 --qrange -0.05 0.0 2 --pos
 ```
-where `-k` denotes tip stiffness in `[N/m]`; `--qrange` range of charges on probe particle; and `--pos` indicates that beside the force also relaxed positions of probe particle should be exported. The results for different stiffness and probe charge are stored to independent directories. 
+where `-k` denotes tip stiffness in `[N/m]`; `--qrange` range of charges on PP; and `--pos` indicates that beside the force also relaxed positions of PP should be exported. The results for different stiffness and PP charge are stored to independent directories. 
 
 #### 3. **Plotting**,
 where we just read output `OutFz.xsf` and `PPpos_?.xsf` and generate set of images from it. Here  we also convert of vertical force `Fz` to frequency shift `df` for given (peak-to-peak) oscillation amplitudes set by `-a` or `--arange` and given parameters of the cantilever `kCantilever,f0Cantilever` (default parameters are for standard Qplus sensor). This is done be executing script:
 ```
 ppafm-plot-results -k 0.5 --qrange -0.05 0.0 2 --arange 0.5 2.0 2 --pos --df 
 ```   
-Flag `--df` enables plotting of the `df_???.png` images with calculated df data, while `--pos` plots the positions of probe particle positions during the simulated scan into `xy__???.png`
+Flag `--df` enables plotting of the `df_???.png` images with calculated df data, while `--pos` plots the positions of PP during the simulated scan into `xy__???.png`
 This is the only part of the procedure where dependence on `matplotlib` is required. Instead, you can also use other visualisation tools:   
      - By adding the `--save_df` flag you can save your `df` results in the `df.xsf` file, which you can visualise e.g. via VESTA.   
      - Using the `--WSxM` flag you will print each height slice into a `df_???.xyz` file, readable e.g. by WSxM visualisation tools.
@@ -84,7 +84,7 @@ This is the only part of the procedure where dependence on `matplotlib` is requi
 
 The z-component of the force acting on the tip can be plotted into `Fz_???.png` files by using the `--Fz` flag. (Second electrostatics is not taken into account in the plotted force!)
 
-The IETS signal (as calculated in [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101), that means using variation of CO frustrated translation peak energy approximation, see [PRL 119, 166001 (2017)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.166001) for more details) will be calculated and plotted via applying `--iets=M,V,W` flag, where: M - probe particle mass [a.u.]; V - bias offset [eV]; W - peak width [eV].
+The IETS signal (as calculated in [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101), that means using variation of CO frustrated translation peak energy approximation, see [PRL 119, 166001 (2017)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.166001) for more details) will be calculated and plotted via applying `--iets=M,V,W` flag, where: M - PP mass [a.u.]; V - bias offset [eV]; W - peak width [eV].
 
 Both of these quantities can be printed into `*.xyz` files by means of the `--WSxM` flag.
 
@@ -119,7 +119,7 @@ Stiffness of 0.24-0.25 N/m (`stiffness 0.24 0.24 20.0`) is mostly used for CO-ti
 
 `gridN` can be assigned automatically (commented or missing in `params.ini`) with a division of 0.1 A. 
 
-The scanning height is referred to the position of _the last atom of the metal tip-base_. The equilibrium position of the probe particle is then by `r0Probe`-z component lower. (4 A is default; e.g. in [Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251) and [ACS Nano 12, 5274−5283 (2018)](https://pubs.acs.org/doi/10.1021/acsnano.7b08997) 3 A were used.)
+The scanning height is referred to the position of _the last atom of the metal tip-base_. The equilibrium position of the PP is then by `r0Probe`-z component lower. (4 A is default; e.g. in [Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251) and [ACS Nano 12, 5274−5283 (2018)](https://pubs.acs.org/doi/10.1021/acsnano.7b08997) 3 A were used.)
 
 If in IETS you get many negative frequencies, try to change the scanning grid or `gridN`. There are always a few negative energies, especially at really close distances.
 
@@ -176,7 +176,12 @@ _Example of Simulated (right) and experimental (left) High-resolution AFM image 
 
 ### KPFM (to be updated):
 
+## Notes on the naming
 
+ - Probe-Particle Model (in capital letters) - the name of the simulation model/method; Note: in some publications it could be referred to as _Probe Patricle Model_. We will try to stick to the proposed naming in the future.
+ - probe particle - the simulation particle (e.g. CO or Xe); Note: in some publications it could be referred to as _probe-particle_ or even _Probe-Particle_. We will try to stick to the proposed naming in the future.
+ - PP - abbreviation of probe particle
+ - ppafm - the name of this Python package as well as the general term for an AFM simulation done using the Probe-Particle Model.
 
 ## How it works
 
@@ -186,12 +191,12 @@ The code considers basically three types of interaction between the tip ( PP par
 * electrostatic ( currently can be computed as coulomb pairwise interaction between PP and point charges in centres of atoms of sample, or by reading electrostatic force-field obtained by a derivative of sample Hartree potential as described in supplementary of [PRL 113, 226101 (2014)](http://journals.aps.org/prl/supplemental/10.1103/PhysRevLett.113.226101/SI-IETS_v2.pdf).
 
 The computation of images is divided into two parts:
-* precompute vector Forcefield ( Fx(x,y,z), Fy(x,y,z), Fz(x,y,z) ) over sample and store it on a 3D-grid. ( see `getLenardJonesFF` and `getCoulombFF` functions for more details ). After individual components of forcefield are sampled ( i.e. Lenard-Jones and electrostatic ) they are summed up to form one single total effective forcefield in which Probe-Particle moves.
-* relax Probe-Particle attached to the tip under the influence of the total effective forcefield. The relaxation of the Probe-Particle is done using the "Fast Inertial Relaxation Engine" (FIRE) algorithm ( see.   
+* precompute vector Forcefield ( Fx(x,y,z), Fy(x,y,z), Fz(x,y,z) ) over sample and store it on a 3D-grid. ( see `getLenardJonesFF` and `getCoulombFF` functions for more details ). After individual components of forcefield are sampled ( i.e. Lenard-Jones and electrostatic ) they are summed up to form one single total effective forcefield in which PP moves.
+* relax PP attached to the tip under the influence of the total effective forcefield. The relaxation of the PP is done using the "Fast Inertial Relaxation Engine" (FIRE) algorithm ( see.   
  [PRL 97, 170201 (2006)](http://users.jyu.fi/~pekkosk/resources/pdf/FIRE.pdf) implemented in `FIRE:move()` function. In each step of relaxation, the forcefield on the grid is interpolated in the `interpolate3DvecWrap` function, considering periodic boundary conditions. 
-From Python the relaxation is called as `relaxTipStroke` function providing a 1D-array of tip positions, and obtaining back 1D-array of Probe-Particle position after the relaxation and of force between tip ProbePartcile and sample at that position. The lateral scan in (x,y) to obtain a stack of images is done by calling `relaxTipStroke` at different (x,y) positions of the tip, where each call of `relaxTipStroke` does one approach along the z-direction.
+From Python the relaxation is called as `relaxTipStroke` function providing a 1D-array of tip positions, and obtaining back 1D-array of PP position after the relaxation and of force between tip PP and sample at that position. The lateral scan in (x,y) to obtain a stack of images is done by calling `relaxTipStroke` at different (x,y) positions of the tip, where each call of `relaxTipStroke` does one approach along the z-direction.
 
 ### Why it is split like this?
 This splitting of computation (first sampling of forcefield on the grid, and then relaxation using interpolation) has several advantages over the straightforward computation of interaction on the fly during the relaxation process. 
 * **It is faster** - if there are ~100 atoms of a sample, summing over each pairwise Lennard-Jones interaction, is much slower, than just interpolating the forcefield from the grid. Because force evaluation is done several times for each voxel of the 3D scanning grid, it is more efficient to precompute it just once for each voxel, and then interpolate.
-* **It is more flexible and general** - Decoupling of the relaxation process and computation of the forcefield allows us to plug in any forcefield. The original motivation was to use an electrostatic forcefield obtained from Hartree potential from DFT calculation. However, it is not limited to that. We can plug in e.g. a derivative of the potential energy of probe particle (i.e. Xe or CO ) obtained by scanning it in DFT code, in a similar way as Guo did in [JPC C  119, 3, 1483-1488 (2015)](http://pubs.acs.org/doi/abs/10.1021/jp511214e). The only limitation here is the computational cost of obtaining such potential from ab-initio calculation.
+* **It is more flexible and general** - Decoupling of the relaxation process and computation of the forcefield allows us to plug in any forcefield. The original motivation was to use an electrostatic forcefield obtained from Hartree potential from DFT calculation. However, it is not limited to that. We can plug in e.g. a derivative of the potential energy of PP (i.e. Xe or CO ) obtained by scanning it in DFT code, in a similar way as Guo did in [JPC C  119, 3, 1483-1488 (2015)](http://pubs.acs.org/doi/abs/10.1021/jp511214e). The only limitation here is the computational cost of obtaining such potential from ab-initio calculation.
