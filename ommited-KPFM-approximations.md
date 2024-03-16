@@ -1,6 +1,6 @@
 # Overview
 
-The KPFM (Kelvin Probe Force Microscopy) _flags_ and _key-words_ in the [**ppafm/Master**](https://github.com/ProkopHapala/ProbeParticleModel) part are only models, that were developed through [QMKPFM project](https://github.com/SINGROUP/KPFM_sim/wiki/QMKPFM). They are based on the equation (1) of [L. Gross et al. AFM and KPFM contrast PRB paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.155455). It is also explained in [this video poster](https://youtu.be/hbAlABSMaRg) starting from 0:40.
+The KPFM (Kelvin Probe Force Microscopy) _flags_ and _key-words_ in the [**old ppafm/Master**](https://github.com/Probe-Particle/ppafm/tree/master_backup) part are only models, that were developed through [QMKPFM project](https://github.com/SINGROUP/KPFM_sim/wiki/QMKPFM). They are based on the equation (1) of [L. Gross et al. AFM and KPFM contrast PRB paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.155455). It is also explained in [this video poster](https://youtu.be/hbAlABSMaRg) starting from 0:40.
 
 This work **IS NOT** connected with Probe-Particle Model related KPFM technique published in [SCIENCE  374, pp. 863-867 (2021)](https://www.science.org/doi/abs/10.1126/science.abk1479).
 
@@ -11,7 +11,7 @@ There are 3 connected _key-words_ in `params.ini` file, connected with this poss
  - `KPFM` which allows for a calculation of the _z_-component of electrostatic field and it has four different parameters:
     > `'None'/True` - Don't/do calculate the _z_-component
 
-    > `0.71` - sigma (FWHM) for the gaussian cloud for the density (as in classical electrostatic as explained in [Wiki](https://github.com/ProkopHapala/ProbeParticleModel/wiki#probe-particle-model)) - normally 0.7 or 0.71
+    > `0.71` - sigma (FWHM) for the gaussian cloud for the density (as in classical electrostatic as explained in [Wiki main page](https://github.com/Probe-Particle/ppafm/wiki)) - normally 0.7 or 0.71
 
     > `0.0` - the _z_ shift with regards, to the final metal atom of the tip-base
 
