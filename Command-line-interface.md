@@ -80,7 +80,7 @@ Creates an electrostatic field around the sample, if the (approximate projection
                         field. Supported formats are: xsf,npy
 ```
 ### `ppafm-relaxed-scan`
-The essential script for the simulations, which loads the calculated force fields - if you consider zero charge, then only the Lennard-Jones force-field is loaded and considered - and relax the _Probe Particle_ according to the force fields of the sample and the tip. (Additional information about the forces is provided [here](https://github.com/Probe-Particle/ppafm/wiki/Forces)). The output are forces acting on the tip in the _z_ direction. This is the second step of the simulation, after creating the force field. The possible options for this script are:
+The essential script for the simulations, which loads the calculated force fields - if you consider zero charge, then only the Lennard-Jones force-field is loaded and considered - and relax the probe particle (PP) according to the force fields of the sample and the tip. (Additional information about the forces is provided [here](https://github.com/Probe-Particle/ppafm/wiki/Forces)). The output are forces acting on the tip in the _z_ direction. This is the second step of the simulation, after creating the force field. The possible options for this script are:
 ```
   -h, --help            show this help message and exit
   -k KLAT, --klat=KLAT  tip stiffenss [N/m]
@@ -160,7 +160,7 @@ If you [compile a version with provided source](https://github.com/Probe-Particl
 
 * `relaxed_scan.py` - the same as [`ppafm-relaxed-scan`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-relaxed-scan)
 
-* `relaxed_scan_PVE.py` - do scan with relaxing the Probe Particle using force-field composed of 3 components (PVE: P=Pauli from DensityOverlap V=van der Waals from C6/R^6 as atractive part of Lennard-Jones, E=Electrostatics from convolution of Hartree potential and density)
+* `relaxed_scan_PVE.py` - do scan with relaxing the PP using force-field composed of 3 components (PVE: P=Pauli from DensityOverlap V=van der Waals from C6/R^6 as atractive part of Lennard-Jones, E=Electrostatics from convolution of Hartree potential and density)
 
 To get additional information about provided script options use: `-h` flag.
 
