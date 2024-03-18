@@ -144,6 +144,32 @@ The code expects, that your system is in the cell starting in 0,0,0, given by th
 
 _Example of a simulated (right) and experimental (left) high-resolution AFM image of a self-assembled monolayer of PTCDA molecules on Ag(111) surface with a Xe tip (at liquid helium temperature with collibry sensor). A positive monopole of 0.3e was used for the simulations_
 
+## Notes on the naming
+
+ - Probe-Particle Model (in capital letters) - the name of the simulation model/method; Note: in some publications it could be referred to as _Probe Particle Model_. We will try to stick to the proposed naming in the future.
+ - probe particle - the simulation particle (e.g. CO or Xe); Note: in some publications it could be referred to as _probe-particle_ or even _Probe-Particle_. We will try to stick to the proposed naming in the future.
+ - PP - abbreviation of probe particle
+ - ppafm - the name of this Python package as well as the general term for an AFM simulation done using the Probe-Particle Model.
+
+## How it works
+
+The code considers basically three types of interaction between the tip ( PP particle) and the sample.
+* Pauli-repulsion ( currently approximated by repulsive part of Lennard-Jones potential `r^-12` )
+* van der Waals attraction ( currently approximated by attractive part of Lennard-Jones potential `r^-6` )
+* Electrostatic ( currently can be computed as Coulomb pairwise interaction between the PP and point charges in centres of atoms of the sample, or by reading the electrostatic force-field obtained by a derivative of sample Hartree potential as described in supplementary of [PRL 113, 226101 (2014)](http://journals.aps.org/prl/supplemental/10.1103/PhysRevLett.113.226101/SI-IETS_v2.pdf).
+
+The computation of images is divided into two parts:
+* Precompute vector force field ( Fx(x,y,z), Fy(x,y,z), Fz(x,y,z) ) over the sample and store it on a 3D-grid. ( see `getLenardJonesFF` and `getCoulombFF` functions for more details ). After individual components of the force field are sampled ( i.e. Lennard-Jones and electrostatic ) they are summed up to form one single total effective force field in which the PP moves.
+* Relax the PP attached to the tip under the influence of the total effective force field. The relaxation of the PP is done using the "Fast Inertial Relaxation Engine" (FIRE) algorithm ( see.
+[PRL 97, 170201 (2006)](http://users.jyu.fi/~pekkosk/resources/pdf/FIRE.pdf) implemented in `FIRE:move()` function. In each step of the relaxation, the force field on the grid is interpolated in the `interpolate3DvecWrap` function, considering periodic boundary conditions. 
+From Python the relaxation is called as `relaxTipStroke` function providing a 1D-array of tip positions, and obtaining back 1D-array of PP position after the relaxation and of force between tip PP and sample at that position. The lateral scan in (x,y) to obtain a stack of images is done by calling `relaxTipStroke` at different (x,y) positions of the tip, where each call of `relaxTipStroke` does one approach along the z-direction.
+
+### Why it is split like this?
+This splitting of the computation (first sampling of the force field on the grid, and then relaxation using interpolation) has several advantages over the straightforward computation of interaction on the fly during the relaxation process. 
+* **It is faster** - if there are ~100 atoms of a sample, summing over each pairwise Lennard-Jones interaction, is much slower, than just interpolating the force field from the grid. Because the force evaluation is done several times for each voxel of the 3D scanning grid, it is more efficient to precompute it just once for each voxel, and then interpolate.
+* **It is more flexible and general** - Decoupling of the relaxation process and computation of the force field allows us to plug in any force field. The original motivation was to use an electrostatic force field obtained from a Hartree potential from a DFT calculation. However, it is not limited to that. We can plug in e.g. a derivative of the potential energy of the PP (i.e. Xe or CO ) obtained by scanning it in DFT code, in a similar way as Guo did in [JPC C  119, 3, 1483-1488 (2015)](http://pubs.acs.org/doi/abs/10.1021/jp511214e). The only limitation here is the computational cost of obtaining such a potential from an ab-initio calculation.
+
+
 ## References:
 
 ### Main References:
@@ -175,28 +201,3 @@ _Example of a simulated (right) and experimental (left) high-resolution AFM imag
 * [Niko Oinonen, Aliaksandr V. Yakutovich, Aurelio Gallardo, Martin Ondracek, Prokop Hapala, Ondrej Krejci, Advancing Scanning Probe Microscopy Simulations: A Decade of Development in Probe-Particle Models, arXiv:2401.14564, 25 Jan 2024](https://arxiv.org/abs/2401.14564)
 
 ### KPFM (to be updated):
-
-## Notes on the naming
-
- - Probe-Particle Model (in capital letters) - the name of the simulation model/method; Note: in some publications it could be referred to as _Probe Particle Model_. We will try to stick to the proposed naming in the future.
- - probe particle - the simulation particle (e.g. CO or Xe); Note: in some publications it could be referred to as _probe-particle_ or even _Probe-Particle_. We will try to stick to the proposed naming in the future.
- - PP - abbreviation of probe particle
- - ppafm - the name of this Python package as well as the general term for an AFM simulation done using the Probe-Particle Model.
-
-## How it works
-
-The code considers basically three types of interaction between the tip ( PP particle) and the sample.
-* Pauli-repulsion ( currently approximated by repulsive part of Lennard-Jones potential `r^-12` )
-* van der Waals attraction ( currently approximated by attractive part of Lennard-Jones potential `r^-6` )
-* Electrostatic ( currently can be computed as Coulomb pairwise interaction between the PP and point charges in centres of atoms of the sample, or by reading the electrostatic force-field obtained by a derivative of sample Hartree potential as described in supplementary of [PRL 113, 226101 (2014)](http://journals.aps.org/prl/supplemental/10.1103/PhysRevLett.113.226101/SI-IETS_v2.pdf).
-
-The computation of images is divided into two parts:
-* Precompute vector force field ( Fx(x,y,z), Fy(x,y,z), Fz(x,y,z) ) over the sample and store it on a 3D-grid. ( see `getLenardJonesFF` and `getCoulombFF` functions for more details ). After individual components of the force field are sampled ( i.e. Lennard-Jones and electrostatic ) they are summed up to form one single total effective force field in which the PP moves.
-* Relax the PP attached to the tip under the influence of the total effective force field. The relaxation of the PP is done using the "Fast Inertial Relaxation Engine" (FIRE) algorithm ( see.
-[PRL 97, 170201 (2006)](http://users.jyu.fi/~pekkosk/resources/pdf/FIRE.pdf) implemented in `FIRE:move()` function. In each step of the relaxation, the force field on the grid is interpolated in the `interpolate3DvecWrap` function, considering periodic boundary conditions. 
-From Python the relaxation is called as `relaxTipStroke` function providing a 1D-array of tip positions, and obtaining back 1D-array of PP position after the relaxation and of force between tip PP and sample at that position. The lateral scan in (x,y) to obtain a stack of images is done by calling `relaxTipStroke` at different (x,y) positions of the tip, where each call of `relaxTipStroke` does one approach along the z-direction.
-
-### Why it is split like this?
-This splitting of the computation (first sampling of the force field on the grid, and then relaxation using interpolation) has several advantages over the straightforward computation of interaction on the fly during the relaxation process. 
-* **It is faster** - if there are ~100 atoms of a sample, summing over each pairwise Lennard-Jones interaction, is much slower, than just interpolating the force field from the grid. Because the force evaluation is done several times for each voxel of the 3D scanning grid, it is more efficient to precompute it just once for each voxel, and then interpolate.
-* **It is more flexible and general** - Decoupling of the relaxation process and computation of the force field allows us to plug in any force field. The original motivation was to use an electrostatic force field obtained from a Hartree potential from a DFT calculation. However, it is not limited to that. We can plug in e.g. a derivative of the potential energy of the PP (i.e. Xe or CO ) obtained by scanning it in DFT code, in a similar way as Guo did in [JPC C  119, 3, 1483-1488 (2015)](http://pubs.acs.org/doi/abs/10.1021/jp511214e). The only limitation here is the computational cost of obtaining such a potential from an ab-initio calculation.
