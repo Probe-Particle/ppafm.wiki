@@ -178,7 +178,7 @@ _Example of Simulated (right) and experimental (left) High-resolution AFM image 
 
 ## Notes on the naming
 
- - Probe-Particle Model (in capital letters) - the name of the simulation model/method; Note: in some publications it could be referred to as _Probe Patricle Model_. We will try to stick to the proposed naming in the future.
+ - Probe-Particle Model (in capital letters) - the name of the simulation model/method; Note: in some publications it could be referred to as _Probe Particle Model_. We will try to stick to the proposed naming in the future.
  - probe particle - the simulation particle (e.g. CO or Xe); Note: in some publications it could be referred to as _probe-particle_ or even _Probe-Particle_. We will try to stick to the proposed naming in the future.
  - PP - abbreviation of probe particle
  - ppafm - the name of this Python package as well as the general term for an AFM simulation done using the Probe-Particle Model.
