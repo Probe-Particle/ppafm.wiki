@@ -6,9 +6,9 @@ The main principle is illustrated in the following image:
 
 ![](IMG/Main_image.png)
 
-_The schematics illustrate all the forces acting on the relaxing probe particle (PP - blue ball), which represents the last atom of the flexible tip apex. Those forces are i) spring forces - representing the forces of the tip and keeping the PP bellow the last atom of the metallic tip-base (yellow ball); ii) Pauli repulsion and van der Waals attraction between the PP and fixed atoms of the substrate approximated by Lennard-Jones potential; iii) Electrostatic forces between sample (calculated via DFT) and (monopole/dipole/quadrupole) charged PP (if PP/flexible tip apex is charged). A detailed description of the forces and differences between the [original paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.085421) and the current implementation is described [here](https://github.com/Probe-Particle/ppafm/wiki/Forces)_
+_The schematics illustrate all the forces acting on the relaxing probe particle (PP - blue ball), which represents the last atom of the flexible tip apex. Those forces are i) spring forces - representing the forces of the tip and keeping the PP below the last atom of the metallic tip-base (yellow ball); ii) Pauli repulsion and van der Waals attraction between the PP and fixed atoms of the substrate approximated by the Lennard-Jones potential; iii) Electrostatic forces between sample (calculated via DFT) and (monopole/dipole/quadrupole) charged PP (if PP/flexible tip apex is charged). A detailed description of the forces and differences between the [original paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.085421) and the current implementation are described [here](https://github.com/Probe-Particle/ppafm/wiki/Forces)_
 
-The code has a form of python module which imports C/C++ library using `ctypes`. This way it should be very friendly to any further development and integration to other projects.
+The code has a form of Python module which imports C/C++ library using `ctypes`. This way it should be very friendly to any further development and integration to other projects.
 
 ## Quick start
 
@@ -19,36 +19,36 @@ Check [here](https://github.com/Probe-Particle/ppafm/wiki/Install-ppafm) for the
 ### Inputs
 
 For the minimal input without any electrostatics only atomic positions are needed:
-* They can be provided in a _bas_ or _xyz_ format in and `*.xyz`file. . You can also add (e.g. Mulliken) charges as a 5th column to this file. See the [**forcefield section**](https://github.com/Probe-Particle/ppafm/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample) for more details. Also don't forget to specify the cell into the `params.ini` file, or changing the cell parts of your `params.ini` file.
+* They can be provided in a _bas_ or _xyz_ format in and `*.xyz`file. . You can also add (e.g. Mulliken) charges as a 5th column to this file. See the [**forcefield section**](https://github.com/Probe-Particle/ppafm/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample) for more details. Also don't forget to specify the cell in the `params.ini` file, or change the cell parts of your `params.ini` file.
 * Another option is to use _FHI-AIMS_ geometry format `*.in`. The cell can be read directly from the geometry file if specified there.
-* Currently also the _POSCAR_ or _COTCAR_ from VASP could be used.
+* Currently also the _POSCAR_ or _CONTCAR_ from VASP can be used.
 
-If you have the possibility to calculate the electrostatic = Hartree potential from a DFT code, this should give you more precise results. At the moment 4 codes are supported: [_Fireball_](https://github.com/fireball-QMD), [_VASP_](https://www.vasp.at), [_FHI-AIMS_](https://aimsclub.fhi-berlin.mpg.de) and [_CP2K_](https://www.cp2k.org). (Using other codes shouldn't be a big problem, but beware of different units. Please write us, if you are unsure, or you are running into problems.) The files can be used to provide everything - information about electrostatics, geometry and cell. Look at the [**forcefield section**](https://github.com/Probe-Particle/ppafm/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample) how to run the calculations using these. With these 4 codes, two input file types should be used:
-* `*.xsf` -- from _Fireball_ or _VASP_ (use [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html) to transfer `LOCPOT` into `LOCPOT.xsf`). Potential is in eV (same units as PP is using).
-* `*.cube` -- from _FHI-AIMS_ or _CP2K_. Potential in Hartree. PP uses internal rescaling.
+If you have the possibility to calculate the electrostatic (= Hartree) potential using a DFT code, this should give you more precise results. At the moment 4 codes are supported: [_Fireball_](https://github.com/fireball-QMD), [_VASP_](https://www.vasp.at), [_FHI-AIMS_](https://aimsclub.fhi-berlin.mpg.de) and [_CP2K_](https://www.cp2k.org). (Using other codes shouldn't be a big problem, but beware of different units. Please write us if you are unsure, or you are running into problems.) The files can be used to provide everything - information about electrostatics, geometry, and cell. Look at the [**forcefield section**](https://github.com/Probe-Particle/ppafm/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample) for how to run the calculations using these. With these 4 codes, two input file types should be used:
+* `*.xsf` -- from _Fireball_ or _VASP_ (use [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html) to transfer `LOCPOT` into `LOCPOT.xsf`). Potential is in eV (same units as ppafm uses).
+* `*.cube` -- from _FHI-AIMS_ or _CP2K_. Potential in Hartree. ppafm uses internal rescaling.
 * Please do not mix these workflow paths, otherwise, you can encounter problems with units.
 
 ### Examples
 
-We have prepared a few [examples](https://github.com/Probe-Particle/ppafm/tree/main/examples) which should run out-of-the-box under LINUX just by running the `run.sh` bash script. This includes 
+We have prepared a few [examples](https://github.com/Probe-Particle/ppafm/tree/main/examples) which should run out-of-the-box under Linux just by running the `run.sh` bash script. This includes 
  - A very simple and fast calculation of [Graphene with nitrogen defects](https://github.com/Probe-Particle/ppafm/tree/master/examples/Graphene) using a point-charge model of electrostatics.
  - A bit more sophisticated calculation of monolayer of PTCDA molecule on Ag111 with DFT Hartree potential as input. The Hartree potential in `LOCPOT.xsf` is downloaded automatically by `wget` from our hosting. (Usually doesn't work on OSX, it is better to download the file manually and update `run.sh` accordingly). There are two examples: first of them is using [monopole](https://github.com/Probe-Particle/ppafm/tree/master/examples/PTCDA_Hartree) or [quadrupole](https://github.com/Probe-Particle/ppafm/tree/master/examples/PTCDA_Hartree_dz2) charge on the probe particle (PP). The differences between monopole and quadrupole charge is illustrated in figure from Supplementary Information of [Nat. Commun. 7, 11560 (2016)](https://www.nature.com/articles/ncomms11560):
 ![](IMG/monopole_and_quadrupole.png)
- - IETS example recalculating the theoretical data without any electrostatics published in [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101).
+ - IETS example recalculating the theoretical data without any electrostatics, published in [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101).
 
 ### Running calculations
 
-As you can see from the content of the directories 2 input files are required:
-  1. `params.ini` which contains input parameters of simulation (dictionary of all parameters can be found in [pyProbeParticle.common.params](https://github.com/Probe-Particle/ppafm/blob/master/pyProbeParticle/common.py)).
-  2. `*.xyz` which contains input atomistic geometry (first column atom type, followed by 3 columns of x,y,z cartesian coordinates of the atom, followed by an optional column of atomic charges ) ... [see example](https://github.com/Probe-Particle/ppafm/blob/master/examples/Graphene/Gr6x6N3hole.xyz)   
-     - In more sophisticated calculations you can use Hartree potential from DFT calculation instead of atomic charges, in this situation both the atomic geometry can be read from a single `*.xsf` or `*.cube` file. An example of the first of them can be seen while running the example in `https://github.com/Probe-Particle/ppafm/tree/master/examples/PTCDA_Hartree`
+As you can see from the content of the directories, 2 input files are required:
+  1. `params.ini` which contains input parameters of the simulation. A dictionary of all parameters can be found on the [wiki page about setting simulation parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters).
+  2. `*.xyz` which contains input atomistic geometry (first column atom type, followed by 3 columns of x,y,z Cartesian coordinates of the atom, followed by an optional column of atomic charges) ... [see example](https://github.com/Probe-Particle/ppafm/blob/master/examples/Graphene/Gr6x6N3hole.xyz)
+     - In more sophisticated calculations you can use the Hartree potential from a DFT calculation instead of atomic charges. In this situation also the atomic geometry can be read from the `*.xsf` or `*.cube` file. An example of the first of them can be seen while running the example in `https://github.com/Probe-Particle/ppafm/tree/master/examples/PTCDA_Hartree`
      - Atomic geometry and parameters of the cell can be also read from the `geometry.in` FHI-AIMS file.
 
-To run the calculations directly and see the results instantaneously you can use Graphic User Interface (GUI) through `ppafm-gui`, which implicitly calculates everything on GPUs. GUI is described [here](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI). 
+To run the calculations directly and see the results instantaneously you can use Graphical User Interface (GUI) through `ppafm-gui`, which implicitly calculates everything on a GPU. The GUI is described [here](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI). 
 
 To have a larger amount of options or for a better understanding of the inner process you can see in [run.sh](https://github.com/Probe-Particle/ppafm/blob/master/examples/Graphene/run.sh) the _df_ calculation is always composed of 3 independent steps:
 #### 1. **Calculation of Lennard-Jones and Electrostatic forcefield over sample**.
-This is done by running script (all the _ppafm_ scripts are explained [here](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface)):
+This is done by running the script (all the ppafm scripts are explained [here](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface)):
 ```
 ppafm-generate-ljff -i input.xyz -q
 ``` 
@@ -57,28 +57,28 @@ if you use the point-charge electrostatics model and geometry in `input.xyz` or 
 ppafm-generate-elff -i LOCPOT.xsf
 ppafm-generate-ljff -i LOCPOT.xsf
 ```
-if you have Hartree potential and geometry stored in LOCPOT.xsf file ( LOCPOT.xsf can be generated e.g. from [VASP](https://www.vasp.at/) using [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html) utility). Hartree potential from [Fireball](https://sites.google.com/site/fireballofficialsite/home) (`fftpot.xsf`) or generated from [FHI-aims](https://aimsclub.fhi-berlin.mpg.de/) or [CP2K](https://www.cp2k.org) codes (`*.cube` files). _The computation of electrostatic force is mainly explained in Supplementary Material of [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101)._
+if you have a Hartree potential and a geometry stored in LOCPOT.xsf. _The computation of the electrostatic force is mainly explained in the Supplementary Material of [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101)._
 
-Output `FFLJ_?.xsf` is x,y,z component of Lenard-Jones force in units `[eV/Angstroem]` for the position of PP sample on a grid defined by the sampling of input LOCPOT.xsf or defined by `gridA,gridB,gridC,gridN` parameters in `parameters.ini`.
+The output `FFLJ_?.xsf` are the x,y,z component of the Lennard-Jones force field in units `[eV/Å]` for the positions of PP over the sample on a grid defined by the sampling of input LOCPOT.xsf or defined by `gridA, gridB, gridC, gridN` parameters in `params.ini`.
 
-The `FFel_?.xsf` contains x,y,z components of Electrostatic filed in `[V/Angstroem]` (scaling by PP charge `Q` is done only in relaxed scan procedure)  
+The `FFel_?.xsf` contain the x,y,z components of the electrostatic force field in `[V/Å]` (scaling by the PP charge `Q` is done only in relaxed scan procedure).
 
-#### 2. **Relaxed scan of tip over sample**,
-where the position of the PP is relaxed in order to minimize its total energy, i.e. to find a balance of force between forces from tip and sample. The sample force is found by interpolation of total force-filed obtained `Ftot = FFLJ + Q*FFel`. Spring potential from the tip. This is done by executing the script:
+#### 2. **Relaxed scan of the tip over the sample**,
+where the position of the PP is relaxed in order to minimize its total energy, i.e. to find a balance of forces between forces from the tip and the sample. The sample force is found by an interpolation of the total force-field obtained as `Ftot = FFLJ + Q*FFel`. This is done by executing the script:
 ```
 ppafm-relaxed-scan -k 0.5 --qrange -0.05 0.0 2 --pos
 ```
-where `-k` denotes tip stiffness in `[N/m]`; `--qrange` range of charges on PP; and `--pos` indicates that beside the force also relaxed positions of PP should be exported. The results for different stiffness and PP charge are stored to independent directories. 
+where `-k` denotes tip stiffness in `[N/m]`; `--qrange` range of charges on PP, and `--pos` indicates that, in addition to the force, also relaxed positions of PP should be exported. The results for different stiffnesses and PP charges are stored to separate directories. 
 
 #### 3. **Plotting**,
-where we just read output `OutFz.xsf` and `PPpos_?.xsf` and generate set of images from it. Here  we also convert of vertical force `Fz` to frequency shift `df` for given (peak-to-peak) oscillation amplitudes set by `-a` or `--arange` and given parameters of the cantilever `kCantilever,f0Cantilever` (default parameters are for standard Qplus sensor). This is done be executing script:
+where we just read the output `OutFz.xsf` and `PPpos_?.xsf` and generate a set of images from it. Here, we also convert the vertical force `Fz` to frequency shift `df` for given (peak-to-peak) oscillation amplitudes set by `-a` or `--arange` and given parameters of the cantilever `kCantilever, f0Cantilever` (default parameters are for a standard Qplus sensor). This is done by executing the script:
 ```
 ppafm-plot-results -k 0.5 --qrange -0.05 0.0 2 --arange 0.5 2.0 2 --pos --df 
 ```   
 Flag `--df` enables plotting of the `df_???.png` images with calculated df data, while `--pos` plots the positions of PP during the simulated scan into `xy__???.png`
-This is the only part of the procedure where dependence on `matplotlib` is required. Instead, you can also use other visualisation tools:   
-     - By adding the `--save_df` flag you can save your `df` results in the `df.xsf` file, which you can visualise e.g. via VESTA.   
-     - Using the `--WSxM` flag you will print each height slice into a `df_???.xyz` file, readable e.g. by WSxM visualisation tools.
+This is the only part of the procedure where dependence on `matplotlib` is required. Instead, you can also use other visualization tools:   
+     - By adding the `--save_df` flag you can save your `df` results in the `df.xsf` file, which you can visualize e.g. via VESTA.   
+     - Using the `--WSxM` flag you will print each height slice into a `df_???.xyz` file, readable e.g. by the WSxM visualization tools.
 
 **Further outputs**
 
@@ -95,7 +95,7 @@ Both of these quantities can be printed into `*.xyz` files by means of the `--WS
  - `--bonds`: adds also lines in between close-by atoms ...
  - `--no_int`: allows for plotting of images without any interpolation between pixels
 
-You can also speed up the calculations and spare approx. 1/2 of your disc memory by using `--npy` behind all the scripts. It will save all your intermediate data into "machine-readable" `*.npy` files, which on the other hand are hard to be debugged.
+You can also speed up the calculations and spare approx. 1/2 of your disc memory by using `--npy` behind all the scripts. It will save all your intermediate data into "machine-readable" `*.npy` files, which on the other hand are inconvenient for debugging.
 
 There are also other flags, that are connected with other developments. For example, see [KPFM approximations here](https://github.com/Probe-Particle/ppafm).
 
@@ -105,21 +105,21 @@ We strongly recommend keeping all the parameters for the calculations (mainly mu
 
 Any line in the `params.ini` file can be commented on by using `# ` (ideally with space).
 
-Multipole (dipole, quadrupole) charge **is not** multipole moment. Dipole moment can be calculated as `charge * sigma [e*A]`; quadrupole moment is `charge * sigmaˆ2 [e*Aˆ2]`.
+Multipole (dipole, quadrupole) charge **is not** multipole moment. Dipole moment can be calculated as `charge * sigma [e*Å]`; quadrupole moment is `charge * sigmaˆ2 [e*Åˆ2]`.
 
 CO quadrupole charge varies from -0.05 to -0.30 (using sigma = 0.71 or 0.7) depending on the experiment.
 
 Stiffness of 0.24-0.25 N/m (`stiffness 0.24 0.24 20.0`) is mostly used for CO-tips ([Nat. Commun. 7, 11560 (2016)](https://www.nature.com/articles/ncomms11560)).
 
-`PBC` affects only calculations of L-J potential. The code is always periodic from the nature of its design: `PBC False` means `nPBC 0 0 0` ; `PBC True` means read `nPBC` parameter.
+`PBC` affects only calculations of LJ potential. The code is always periodic from the nature of its design: `PBC False` means `nPBC 0 0 0` ; `PBC True` means read `nPBC` parameter.
 
-`nPBC` affects only calculations of L-J potential -- how many cells around the original one are used for L-J force-field calculation. The last number plays no role. The total amount of cells is given by (nPBC(x).2+1).(nPBC(y).2+1) and the final geometry is always centred in the original geometry as given in the input file. `nPBC 0 0 0` means only the original cell;  `nPBC 1 1 1` 3x3 cells around the original one and so on. See the image below for a graphical representation.
+`nPBC` affects only calculations of LJ potential -- how many cells around the original one are used for LJ force-field calculation. The last number plays no role. The total amount of cells is given by (nPBC(x).2+1).(nPBC(y).2+1) and the final geometry is always centered in the original geometry as given in the input file. `nPBC 0 0 0` means only the original cell;  `nPBC 1 1 1` 3x3 cells around the original one and so on. See the image below for a graphical representation.
 
 ![](IMG/nPBC_PP.png)
 
 `gridN` can be assigned automatically (commented or missing in `params.ini`) with a division of 0.1 A. 
 
-The scanning height is referred to the position of _the last atom of the metal tip-base_. The equilibrium position of the PP is then by `r0Probe`-z component lower. (4 A is default; e.g. in [Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251) and [ACS Nano 12, 5274−5283 (2018)](https://pubs.acs.org/doi/10.1021/acsnano.7b08997) 3 A were used.)
+The scanning height is referred to the position of _the last atom of the metal tip-base_. The equilibrium position of the PP is then by `r0Probe`-z component lower. (4Å is default; e.g. in [Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251) and [ACS Nano 12, 5274−5283 (2018)](https://pubs.acs.org/doi/10.1021/acsnano.7b08997) 3Å were used.)
 
 If in IETS you get many negative frequencies, try to change the scanning grid or `gridN`. There are always a few negative energies, especially at really close distances.
 
@@ -132,7 +132,7 @@ The code expects, that your system is in the cell starting in 0,0,0, given by th
 - which leads to another good practice to shift the system to a lower part of your cell.
 
 **If you are using Hartree potential (xsf or cube files)**; Then you do not need to care about these - the points of the grid are the same as in those files with potential.
-- If you want better (more dense) spacing or larger cell, then you need to redo your DFT calculations with adjusted parameters
+- If you want better (more dense) spacing or larger cell, then you need to redo your DFT calculations with adjusted parameters.
 
 **If not -- you have to specify:** `gridA`, `gridB` and `gridC` by hand (default values do not make any sense):
 - if you have a system that is periodic in _x_ and _y_ (surface) then adjust `gridA` and `gridB` with the exact lattice vector; `gridC` needs to have enough space about the atoms (as mentioned above).
@@ -142,7 +142,7 @@ The code expects, that your system is in the cell starting in 0,0,0, given by th
 ## Results Example
 ![](IMG/PTCDA_Xe.png)
 
-_Example of Simulated (right) and experimental (left) High-resolution AFM image of self-assembled monolayer of PTCDA molecules on Ag(111) surface with Xe tip ( at liquid helium temperature with collibry sensor). A positive monopole of 0.3 e was used for the simulations_
+_Example of a simulated (right) and experimental (left) high-resolution AFM image of a self-assembled monolayer of PTCDA molecules on Ag(111) surface with a Xe tip (at liquid helium temperature with collibry sensor). A positive monopole of 0.3e was used for the simulations_
 
 ## References:
 
@@ -186,17 +186,17 @@ _Example of Simulated (right) and experimental (left) High-resolution AFM image 
 ## How it works
 
 The code considers basically three types of interaction between the tip ( PP particle) and the sample.
-* Pauli-repulsion ( currently approximated by repulsive part of Lenard-Jones potential `r^-12` )
-* van der Waals attraction ( currently approximated by attractive part of Lenard-Jones potential `r^-6` )
-* electrostatic ( currently can be computed as coulomb pairwise interaction between PP and point charges in centres of atoms of sample, or by reading electrostatic force-field obtained by a derivative of sample Hartree potential as described in supplementary of [PRL 113, 226101 (2014)](http://journals.aps.org/prl/supplemental/10.1103/PhysRevLett.113.226101/SI-IETS_v2.pdf).
+* Pauli-repulsion ( currently approximated by repulsive part of Lennard-Jones potential `r^-12` )
+* van der Waals attraction ( currently approximated by attractive part of Lennard-Jones potential `r^-6` )
+* Electrostatic ( currently can be computed as Coulomb pairwise interaction between the PP and point charges in centres of atoms of the sample, or by reading the electrostatic force-field obtained by a derivative of sample Hartree potential as described in supplementary of [PRL 113, 226101 (2014)](http://journals.aps.org/prl/supplemental/10.1103/PhysRevLett.113.226101/SI-IETS_v2.pdf).
 
 The computation of images is divided into two parts:
-* precompute vector Forcefield ( Fx(x,y,z), Fy(x,y,z), Fz(x,y,z) ) over sample and store it on a 3D-grid. ( see `getLenardJonesFF` and `getCoulombFF` functions for more details ). After individual components of forcefield are sampled ( i.e. Lenard-Jones and electrostatic ) they are summed up to form one single total effective forcefield in which PP moves.
-* relax PP attached to the tip under the influence of the total effective forcefield. The relaxation of the PP is done using the "Fast Inertial Relaxation Engine" (FIRE) algorithm ( see.   
- [PRL 97, 170201 (2006)](http://users.jyu.fi/~pekkosk/resources/pdf/FIRE.pdf) implemented in `FIRE:move()` function. In each step of relaxation, the forcefield on the grid is interpolated in the `interpolate3DvecWrap` function, considering periodic boundary conditions. 
+* Precompute vector force field ( Fx(x,y,z), Fy(x,y,z), Fz(x,y,z) ) over the sample and store it on a 3D-grid. ( see `getLenardJonesFF` and `getCoulombFF` functions for more details ). After individual components of the force field are sampled ( i.e. Lennard-Jones and electrostatic ) they are summed up to form one single total effective force field in which the PP moves.
+* Relax the PP attached to the tip under the influence of the total effective force field. The relaxation of the PP is done using the "Fast Inertial Relaxation Engine" (FIRE) algorithm ( see.
+[PRL 97, 170201 (2006)](http://users.jyu.fi/~pekkosk/resources/pdf/FIRE.pdf) implemented in `FIRE:move()` function. In each step of the relaxation, the force field on the grid is interpolated in the `interpolate3DvecWrap` function, considering periodic boundary conditions. 
 From Python the relaxation is called as `relaxTipStroke` function providing a 1D-array of tip positions, and obtaining back 1D-array of PP position after the relaxation and of force between tip PP and sample at that position. The lateral scan in (x,y) to obtain a stack of images is done by calling `relaxTipStroke` at different (x,y) positions of the tip, where each call of `relaxTipStroke` does one approach along the z-direction.
 
 ### Why it is split like this?
-This splitting of computation (first sampling of forcefield on the grid, and then relaxation using interpolation) has several advantages over the straightforward computation of interaction on the fly during the relaxation process. 
-* **It is faster** - if there are ~100 atoms of a sample, summing over each pairwise Lennard-Jones interaction, is much slower, than just interpolating the forcefield from the grid. Because force evaluation is done several times for each voxel of the 3D scanning grid, it is more efficient to precompute it just once for each voxel, and then interpolate.
-* **It is more flexible and general** - Decoupling of the relaxation process and computation of the forcefield allows us to plug in any forcefield. The original motivation was to use an electrostatic forcefield obtained from Hartree potential from DFT calculation. However, it is not limited to that. We can plug in e.g. a derivative of the potential energy of PP (i.e. Xe or CO ) obtained by scanning it in DFT code, in a similar way as Guo did in [JPC C  119, 3, 1483-1488 (2015)](http://pubs.acs.org/doi/abs/10.1021/jp511214e). The only limitation here is the computational cost of obtaining such potential from ab-initio calculation.
+This splitting of the computation (first sampling of the force field on the grid, and then relaxation using interpolation) has several advantages over the straightforward computation of interaction on the fly during the relaxation process. 
+* **It is faster** - if there are ~100 atoms of a sample, summing over each pairwise Lennard-Jones interaction, is much slower, than just interpolating the force field from the grid. Because the force evaluation is done several times for each voxel of the 3D scanning grid, it is more efficient to precompute it just once for each voxel, and then interpolate.
+* **It is more flexible and general** - Decoupling of the relaxation process and computation of the force field allows us to plug in any force field. The original motivation was to use an electrostatic force field obtained from a Hartree potential from a DFT calculation. However, it is not limited to that. We can plug in e.g. a derivative of the potential energy of the PP (i.e. Xe or CO ) obtained by scanning it in DFT code, in a similar way as Guo did in [JPC C  119, 3, 1483-1488 (2015)](http://pubs.acs.org/doi/abs/10.1021/jp511214e). The only limitation here is the computational cost of obtaining such a potential from an ab-initio calculation.
