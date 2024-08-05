@@ -1,15 +1,15 @@
-**content:**
-* [Essential and Executable](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#essential-and-executable)
-  * [ppafm-gui](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-gui)
-  * [ppafm-generate-ljff](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-generate-ljff)
-  * [ppafm-generate-elff](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-generate-elff)
-  * [ppafm-generate-elff-point-charges](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-generate-elff-point-charges)
-  * [ppafm-relaxed-scan](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-relaxed-scan)
-  * [ppafm-plot-results](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-plot-results)
-* [CLI](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#cli)
-* [Utilities](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#utilities)
-* [GUI](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#gui)
-* [fitting](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#fitting)
+**Content:**
+* [Essential and Executable](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#essential-and-executable)
+  * [ppafm-gui](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#ppafm-gui)
+  * [ppafm-generate-ljff](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#ppafm-generate-ljff)
+  * [ppafm-generate-elff](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#ppafm-generate-elff)
+  * [ppafm-generate-elff-point-charges](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#ppafm-generate-elff-point-charges)
+  * [ppafm-relaxed-scan](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#ppafm-relaxed-scan)
+  * [ppafm-plot-results](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#ppafm-plot-results)
+* [CLI](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#cli)
+* [Utilities](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#utilities)
+* [GUI](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#gui)
+* [fitting](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#fitting)
 
 # Essential and Executable
 
@@ -148,17 +148,17 @@ If you [compile a version with provided source](https://github.com/Probe-Particl
 
 * `generateDFTD3` - Generate Grimme DFT-D3 vdW force field using the Becke-Johnson damping function. The generated force field is saved to FFvdW_{x,y,z}.
 
-* `generateElFF.py` - the same as [`ppafm-generate-elff`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-generate-elff)
+* `generateElFF.py` - the same as [`ppafm-generate-elff`](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#ppafm-generate-elff)
 
-* `generateElFF_point_charges.py` - the same as [`ppafm-generate-elff-point-charges`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-generate-elff-point-charges)
+* `generateElFF_point_charges.py` - the same as [`ppafm-generate-elff-point-charges`](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#ppafm-generate-elff-point-charges)
 
-* `generateLJFF.py` - the same as [`ppafm-generate-ljff`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-generate-ljff)
+* `generateLJFF.py` - the same as [`ppafm-generate-ljff`](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#ppafm-generate-ljff)
 
 * `generateTraining_PVE.py` - generate training data for machine-learning using Density-Overlap model
 
-* `plot_results.py` - the same as [`ppafm-plot-results`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-plot-results)
+* `plot_results.py` - the same as [`ppafm-plot-results`](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#ppafm-plot-results)
 
-* `relaxed_scan.py` - the same as [`ppafm-relaxed-scan`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-relaxed-scan)
+* `relaxed_scan.py` - the same as [`ppafm-relaxed-scan`](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#ppafm-relaxed-scan)
 
 * `relaxed_scan_PVE.py` - do scan with relaxing the PP using force-field composed of 3 components (PVE: P=Pauli from DensityOverlap V=van der Waals from C6/R^6 as atractive part of Lennard-Jones, E=Electrostatics from convolution of Hartree potential and density)
 
@@ -194,7 +194,7 @@ Various Graphic User interfaces can be found in [_ppamf/cli/gui_](https://github
 
 * `ExpShifter_2tips.py` - GUI for shifting two experimental AFM images obtained with different tip-apices (like CO and Xe), so they visualize the roughly the same area - used for work on [Electrostatic discovery atomic force microscopy paper - ACS Nano 2022, 16, 1, 89–97](https://pubs.acs.org/doi/full/10.1021/acsnano.1c06840).
 
-* `ppafm_gui.py` - the same as [`ppafm-gui`](https://github.com/Probe-Particle/ppafm/wiki/Root-Scripts#ppafm-gui)
+* `ppafm_gui.py` - the same as [`ppafm-gui`](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface#ppafm-gui)
 
 * `Viewer.py` - GUI to load `.xsf` files and view it (brows over slices).
 
