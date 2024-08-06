@@ -29,10 +29,16 @@
 [PPAFM-GUI](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI)
 
 [Forces](https://github.com/Probe-Particle/ppafm/wiki/Forces)
-
-[For Developers](https://github.com/Probe-Particle/ppafm/wiki/For-Developers)
+ - [Force-Field models](https://github.com/Probe-Particle/ppafm/wiki/Forces#force-field-models)
+ - [Lennard-Jones](https://github.com/Probe-Particle/ppafm/wiki/Forces#lennard-jones)
+ - [Electrostatics](https://github.com/Probe-Particle/ppafm/wiki/Forces#electrostatics)
+ - [Full-density based model](https://github.com/Probe-Particle/ppafm/wiki/Forces#full-density-based-model)
+ - [D3-vdW](https://github.com/Probe-Particle/ppafm/wiki/Forces#dft-d3-vdw)
+ - [DFT x L-J x D3-vdW](https://github.com/Probe-Particle/ppafm/wiki/Forces#comparison-of-dft-vs-original-l-j-vs-fdbm-d3-implementation)
 
 [Command line interface](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface)
+
+[For Developers](https://github.com/Probe-Particle/ppafm/wiki/For-Developers)
 
 [Setting simulation parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters)
 
@@ -40,9 +46,9 @@
 
 [Complex tip alias double probe particle](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle)
 
-[omitted KPFM approximations](https://github.com/Probe-Particle/ppafm/wiki/ommited-KPFM-approximations)
-
 [double-electrostatics](https://github.com/Probe-Particle/ppafm/wiki/Double-electrostatics)
+
+[Omitted KPFM approximations](https://github.com/Probe-Particle/ppafm/wiki/Omitted-KPFM-approximations)
 
 ## Related codes:
 
