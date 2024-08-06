@@ -122,3 +122,32 @@ The DFT-D3 vdW force field can be calculated in the ppafm CLI using the `ppafm-g
 ppafm-generate-dftd3 -i sample/LOCPOT.xsf --df_name PBE
 ```
 Here we choose to use the $s_6$, $s_8$, $a_1$, and $a_2$ parameters corresponding to the PBE DFT-functional, since that is the functional used for generating the densities and potentials for the FDBM calculation. The parameters can also be specified manually using the `--df_params` option. The output force field is saved in the three files `FFvdW_{x,y,z}.xsf` for each of the spatial directions. Also note that we have to subsequently call the `ppafm-relaxed-scan` with the `--noLJ` option to use the vdW from the separate files.
+
+### Comparison of DFT vs (original) L-J vs FDBM-D3 implementation:
+
+Total forces including van der Waals for 6 different model systems, 4 molecules (benzene, bromomethane, carbon monoxide, and water) and 2 atoms (He, Xe). The tip is always a CO molecule, with the oxygen atom pointing towards the sample. On the molecules, the tip is placed over the C (in  benzene), Br (in bromomethane), and O (in CO and H2O) atoms, respectively. The benzene and H2O molecules are flat-lying, CH3Br points with the Br atom towards the tip, CO is in an upright position wit the O atom pointing towards the tip:
+
+<img width="396" alt="C6H6+CO_Ftot" src="https://github.com/user-attachments/assets/d9c340ec-afe3-45a5-a45c-40786aad2d2e">
+<img width="396" alt="CH3Br+CO_Ftot" src="https://github.com/user-attachments/assets/18d45102-a833-4f00-8f97-211c717c8747">
+<img width="396" alt="CO+CO_Ftot" src="https://github.com/user-attachments/assets/de20dc47-17ae-4b2c-b3ef-27e60b56a106">
+<img width="396" alt="H2O+CO_Ftot" src="https://github.com/user-attachments/assets/63032462-2ebd-4398-8a74-8705da72997c">
+<img width="396" alt="He+CO_Ftot" src="https://github.com/user-attachments/assets/24352146-c668-4030-bd07-259b125972a3">
+<img width="396" alt="Xe+CO_Ftot" src="https://github.com/user-attachments/assets/ea1b892f-29c0-4056-8d60-d2b8402720dd">
+
+Van der Waals components only for comparison. This demonstrates that the D3 model of dispersion forces as implemented in PPAFM agrees reasonably well with the dispersion forces implemented in VASP:
+
+<img width="396" alt="C6H6+CO_FvdW" src="https://github.com/user-attachments/assets/088b1db4-499b-43b9-9173-245f4a051404">
+<img width="396" alt="CH3Br+CO_FvdW" src="https://github.com/user-attachments/assets/f6239c92-3357-4925-9360-d53cd7927fe8">
+<img width="396" alt="CO+CO_FvdW" src="https://github.com/user-attachments/assets/b1af8a85-4f31-4f9e-add4-3fba2d43fcd5">
+<img width="396" alt="H2O+CO_FvdW" src="https://github.com/user-attachments/assets/581adca4-7f64-4e17-bccf-2fde6a7435fa">
+<img width="396" alt="He+CO_FvdW" src="https://github.com/user-attachments/assets/17ad1cea-4ec9-4b2e-af90-4aa695e48429">
+<img width="396" alt="Xe+CO_FvdW" src="https://github.com/user-attachments/assets/32813015-3822-4080-a032-be85cb659a3d">
+
+Forces without the van der Waals component. This shows the discrepancy between FDBM of PPAFM and VASP while also demonstrating that the problem is not with the dispersion (vdW) forces but somewhere else:
+
+<img width="396" alt="C6H6+CO_F-noVDW" src="https://github.com/user-attachments/assets/555ab1af-db18-4767-bc4e-a015d15fdbc2">
+<img width="396" alt="CH3Br+CO_F-noVDW" src="https://github.com/user-attachments/assets/ee261a4d-1f31-4958-9a20-348f7d736c26">
+<img width="396" alt="CO+CO_F-noVDW" src="https://github.com/user-attachments/assets/b3c7f8b8-a3d3-4339-be26-da4971dedcdb">
+<img width="396" alt="H2O+CO_F-noVDW" src="https://github.com/user-attachments/assets/0a7c68db-f10c-43c3-b058-c95108fbc5bc">
+<img width="396" alt="He+CO_F-noVDW" src="https://github.com/user-attachments/assets/d656a15f-6007-4256-8eb5-8ff841c1686d">
+<img width="396" alt="Xe+CO_F-noVDW" src="https://github.com/user-attachments/assets/9d2b4c11-9ad0-4165-be03-85c77f1851cb">
