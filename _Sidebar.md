@@ -19,7 +19,6 @@
    - [Quadrupole](https://github.com/Probe-Particle/ppafm/wiki#using-of-multipoles-quadrupole)
    - [Double Electrostatics](https://github.com/Probe-Particle/ppafm/wiki#double-electrostatics)
    - [Full-density based model](https://github.com/Probe-Particle/ppafm/wiki#full-density-based-model-to-be-updated)
- - [Notes on the naming](https://github.com/Probe-Particle/ppafm/wiki#notes-on-the-naming)
  - [How It Works](https://github.com/Probe-Particle/ppafm/wiki#how-it-works)
    - [Why Like This](https://github.com/Probe-Particle/ppafm/wiki#why-it-is-splitted-like-this-)
 
