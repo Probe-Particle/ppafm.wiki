@@ -178,7 +178,7 @@ This splitting of the computation (first sampling of the force field on the grid
 
 * [Prokop Hapala, Ruslan Temirov, F. Stefan Tautz, and Pavel Jelínek, Origin of High-Resolution IETS-STM Images of Organic Molecules with Functionalized Tips, Phys. Rev. Lett. 113, 226101 – Published 25 November 2014](http://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101) 
 
-* [Niko Oinonen, Aliaksandr V. Yakutovich, Aurelio Gallardo, Martin Ondracek, Prokop Hapala, Ondrej Krejci, Advancing Scanning Probe Microscopy Simulations: A Decade of Development in Probe-Particle Models, arXiv:2401.14564, 25 Jan 2024](https://arxiv.org/abs/2401.14564)
+* [Niko Oinonen, Aliaksandr V. Yakutovich, Aurelio Gallardo, Martin Ondracek, Prokop Hapala, Ondrej Krejci, Advancing Scanning Probe Microscopy Simulations: A Decade of Development in Probe-Particle Models, arXiv:2401.14564, 25 Jan 2024](https://doi.org/10.1016/j.cpc.2024.109341)
 
 ### OPLS force-field:
 
@@ -192,7 +192,7 @@ This splitting of the computation (first sampling of the force field on the grid
 
 * [Michael Ellner, Pablo Pou, and Rubén Pérez, Molecular Identification, Bond Order Discrimination, and Apparent Intermolecular Features in Atomic Force Microscopy Studied with a Charge Density Based Method, ACS Nano 2019 13 (1), 786-795](https://pubs.acs.org/doi/10.1021/acsnano.8b08209)
 
-* [Niko Oinonen, Aliaksandr V. Yakutovich, Aurelio Gallardo, Martin Ondracek, Prokop Hapala, Ondrej Krejci, Advancing Scanning Probe Microscopy Simulations: A Decade of Development in Probe-Particle Models, arXiv:2401.14564, 25 Jan 2024](https://arxiv.org/abs/2401.14564)
+* [Niko Oinonen, Aliaksandr V. Yakutovich, Aurelio Gallardo, Martin Ondracek, Prokop Hapala, Ondrej Krejci, Advancing Scanning Probe Microscopy Simulations: A Decade of Development in Probe-Particle Models, arXiv:2401.14564, 25 Jan 2024](https://doi.org/10.1016/j.cpc.2024.109341)
 
 ### Double electrostatics (at the moment not working in the main branch):
 
