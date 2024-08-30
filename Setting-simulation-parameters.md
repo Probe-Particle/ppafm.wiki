@@ -1,12 +1,12 @@
 Simulation parameters to ppafm can be set in multiple ways:
 
-* Using command line arguments of the scripts
-* using `params.ini` file put in the simulation folder (if no such file is provided defaults are read from folder [defaults/params.ini](https://github.com/Probe-Particle/ppafm/blob/main/ppafm/defaults/params.ini).
-* All valid parameters are listed in `ppafm.params` dictionary which is defined in [common.py](https://github.com/Probe-Particle/ppafm/blob/931e3485351509b46597054822cd5e335bf5f1fd/ppafm/common.py#L17)
+* Using command line arguments of the scripts.
+* Using the `params.ini/params.toml` file put in the simulation folder. If no such file is provided, the [defaults](https://github.com/Probe-Particle/ppafm/blob/main/ppafm/common.py) are used (see `PpafmParameters` class).
 
-Take a look below to find out the meaning of these parameters.
 
-The parameter types below stand for
+In the table below we list all accepted parameters.
+
+The parameter types stand for
 - `bool`: Boolean (`True` or `False`)
 - `int`: Integer number
 - `real`: Real number
@@ -19,14 +19,15 @@ The parameter types below stand for
 |--------------|---------------|-----------|------------|--------------|
 | PBC          | `True`        | `bool`    | - | To use or not the periodic boundary conditions for calculating the grid force field. (note: electrostatic potential from DFT is always considered as PBC)|
 | nPBC         | `[1, 1, 1]`   | `list(int)` | - | The number of cell replicas along each lattice vector if `PBC` is `True`. |
-| gridN        | `[-1, -1, -1]` | `list(int)` | - | The number of sampling points along each lattice vector for grid force field, if not taken from `XSF` or `cube` input file. When <0 approximate spacing of 0.1 Ångström is using for calculating `gridN` automatically |
-| gridA        | `[12.798,  -7.3889,  0.00000 ]` | `list(real)` |  Ångström | The lattice vector `a` of the  grid force field. Should be in format `[ax,ay,0.0]`. | 
-| gridB        | `[12.798,   7.3889,  0.00000 ]` | `list(real)` | Ångström | The lattice vector `b` of the grid force field. Should be in format `[bx,by,0.0]`.|
-| gridC        | `[0, 0, 5.0 ]` | `list(real)` | Ångström | The lattice vector `c` of the grid force field.  Should be in format `[0.0,0.0,cz]`. |
-| FFgrid0      | `[ -1.0, -1.0, -1.0 ]` | `list(real)` |    Ångström | Force-field grid origin used in the GUI/OpenCL. Usually does not need to specified manually. |
-| FFgridA      | `[ -1.0, -1.0, -1.0 ]` | `list(real)` |    Ångström |Force-field grid lattice vector `a` used in the GUI/OpenCL. Usually does not need to specified manually.  | 
-| FFgridB      | `[ -1.0, -1.0, -1.0 ]`   | `list(real)` |    Ångström |  Force-field grid lattice vector `b` used in the GUI/OpenCL. Usually does not need to specified manually. |
-| FFgridC      | `[ -1.0, -1.0, -1.0 ]`   | `list(real)` |    Ångström | Force-field grid lattice vector `c` used in the GUI/OpenCL. Usually does not need to specified manually. |
+| gridN        | `[-1, -1, -1]` | `list(int)` | - | The number of sampling points along each lattice vector for grid force field, if not taken from `XSF` or `cube` input file. When <0 approximate spacing of 0.1 Ångström is used for calculating `gridN` automatically |
+| gridO        | `[0.0, 0.0, 0.0]` | `list(real)` | - | TBC |
+| gridA        | `[20.0,  0.0,  0.0 ]` | `list(real)` |  Ångström | The lattice vector `a` of the  grid force field. Should be in format `[ax,ay,0.0]`. | 
+| gridB        | `[0.0,   20.0,  0.0 ]` | `list(real)` | Ångström | The lattice vector `b` of the grid force field. Should be in format `[bx,by,0.0]`.|
+| gridC        | `[0, 0, 20.0 ]` | `list(real)` | Ångström | The lattice vector `c` of the grid force field.  Should be in the format `[0.0,0.0,cz]`. |
+| FFgrid0      | `[ -1.0, -1.0, -1.0 ]` | `list(real)` |    Ångström | Force-field grid origin used in the GUI/OpenCL. Usually does not need to be specified manually. |
+| FFgridA      | `[ -1.0, -1.0, -1.0 ]` | `list(real)` |    Ångström |Force-field grid lattice vector `a` used in the GUI/OpenCL. Usually does not need to be specified manually.  | 
+| FFgridB      | `[ -1.0, -1.0, -1.0 ]`   | `list(real)` |    Ångström |  Force-field grid lattice vector `b` used in the GUI/OpenCL. Usually does not need to be specified manually. |
+| FFgridC      | `[ -1.0, -1.0, -1.0 ]`   | `list(real)` |    Ångström | Force-field grid lattice vector `c` used in the GUI/OpenCL. Usually does not need to be specified manually. |
 
 ## Force-field model parameters
 | Parameter    | Default value | Type      | Units      |  Description |
