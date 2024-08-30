@@ -43,9 +43,9 @@ The parameter types stand for
 | Parameter    | Default value | Type      | Units      |  Description |
 |--------------|---------------|-----------|------------|--------------|
 | probeType    |  `O`  | `string` | - | Type of atom that is set to the probe particle (oxygen by default). |
-| charge       | `0.00`  | `real`  | e | Charge of the probe particle (if tip density not provided). For CO tip we normally use `<-0.1,-0.05>` |
-| r0Probe      | `[0.00, 0.00, 4.00]` | `list(real)` | Ångström | The equilibrium position of the probe particle under the tip relative to the anchor point. In Cu-CO tip the oxygen is normally 3 Ångström bellow the last Cu atom. |
-| tip        | `s` | `string` | - | tip electrostatics model if no tip-charge density is provided, typical choice s,pz,dz2, for other see  [here](https://github.com/Probe-Particle/ppafm/blob/4ddfa0485e49a73c4611a159402860498f5e6300/ppafm/HighLevel.py#L223). dz2 is the most common choice for the CO tip, with the quadrupole moment being then Q*sigma**2 . |
+| charge       | `0.0`  | `real`  | e | Charge of the probe particle (if tip density is not provided). For CO tip we normally use `<-0.1,-0.05>` |
+| r0Probe      | `[0.0, 0.0, 4.0]` | `list(real)` | Ångström | The equilibrium position of the probe particle under the tip relative to the anchor point. In the Cu-CO tip, the oxygen is normally 3 Ångström below the last Cu atom. |
+| tip        | `s` | `string` | - | tip electrostatics model if no tip-charge density is provided, typical choice s,pz,dz2, for other see  [here](https://github.com/Probe-Particle/ppafm/blob/4ddfa0485e49a73c4611a159402860498f5e6300/ppafm/HighLevel.py#L223). dz2 is the most common choice for the CO tip, with the quadrupole moment being then `Q*sigma**2` . |
 | sigma     | `0.7` | `real` | Ångström | The radius of Gaussian tip charge density when no tip-charge density is provided. |
 | stiffness | `[-1.0, -1.0, -1.0]` | `list(real)` | N/m | The stiffness of the probe particle x,y, and radial, if negative klat,krad is used. |
 | klat | `0.5` | `real` | N/m | The lateral stiffness (tilt; used if stiffness vector is <0). Normally `<0.2,0.25>` for the CO tip. |
@@ -95,10 +95,10 @@ The Giessibl's Formula is used to perform the conversion.
 | Rtip         | `30.0`          | `real`  | Ångström |  Radius of the metallic apex of the tip used to calculate the mesoscopic cuadratic term of the CPD in the KPFM mode. This term is calculated acording to: https://doi.org/10.1007/s100510050219 | 
 | permit       | `0.00552634959` | `real`  | (e^2)/(eV·Ångström) |  Vacuum permittivity. |
 | Vrange       |   `0.0`         | `real`  | Volts |  Range of voltages within which the LCPD parabolas are calculated in KPFM. The default 0.0 means implies that no KPFM will be performed. |
+| Vbias       |   `0.0`         | `real`  | Volts |  TBC |
 
 ## Temporary or past parameters.
 
 | Parameter    | Default value | Type      | Units      |  Description |
 |--------------|---------------|-----------|------------|--------------|
-| tip_base     |`['None', 0.00 ]`| `list(string)` | e |  At the moment not used - was used for double electrostatics. Will be probably changed in the near future. |
 | moleculeShift| `[0.0, 0.0,0.0 ]` | `list(real)` |    Ångström | ?????? does not seem to be used anywhere - originally grid parameter, probably left from past development of the online version |
