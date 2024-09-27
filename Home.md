@@ -50,14 +50,15 @@ To have a larger amount of options or for a better understanding of the inner pr
 #### 1. **Calculation of Lennard-Jones and Electrostatic forcefield over sample**.
 This is done by running the script (all the ppafm scripts are explained [here](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface)):
 ```
-ppafm-generate-ljff -i input.xyz -q
+ppafm-generate-ljff -i input.xyz
+ppafm-generate-elff-point-charges -i input.xyz
 ``` 
 if you use the point-charge electrostatics model and geometry in `input.xyz` or by:
 ```
-ppafm-generate-elff -i LOCPOT.xsf
 ppafm-generate-ljff -i LOCPOT.xsf
+ppafm-generate-elff -i LOCPOT.xsf
 ```
-if you have a Hartree potential and a geometry stored in LOCPOT.xsf. _The computation of the electrostatic force is mainly explained in the Supplementary Material of [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101)._
+if you have a Hartree potential and a geometry stored in LOCPOT.xsf. The electrostatic forcefield is necessary only for a calculations with charged tip and in both cases it is created during running the second command. _The computation of the electrostatic force is mainly explained in the Supplementary Material of [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101)._
 
 The output `FFLJ_?.xsf` are the x,y,z component of the Lennard-Jones force field in units `[eV/Å]` for the positions of PP over the sample on a grid defined by the sampling of input LOCPOT.xsf or defined by `gridA, gridB, gridC, gridN` parameters in `params.ini`.
 
