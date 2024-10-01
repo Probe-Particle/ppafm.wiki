@@ -96,9 +96,3 @@ The Giessibl's Formula is used to perform the conversion.
 | permit       | `0.00552634959` | `real`  | (e^2)/(eV·Ångström) |  Vacuum permittivity. |
 | Vrange       |   `0.0`         | `real`  | Volts |  Range of voltages within which the LCPD parabolas are calculated in KPFM. The default 0.0 means implies that no KPFM will be performed. |
 | Vbias       |   `0.0`         | `real`  | Volts |  TBC |
-
-## Temporary or past parameters.
-
-| Parameter    | Default value | Type      | Units      |  Description |
-|--------------|---------------|-----------|------------|--------------|
-| moleculeShift| `[0.0, 0.0,0.0 ]` | `list(real)` |    Ångström | ?????? does not seem to be used anywhere - originally grid parameter, probably left from past development of the online version |
