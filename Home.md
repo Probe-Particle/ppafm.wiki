@@ -141,6 +141,7 @@ The code expects, that your system is in the cell starting in 0,0,0, given by th
 **Scan definitions**
 
 ![](IMG/image_z_distance.png)
+_The estimation of appropriate scan height for forces. Be aware that for the frequency shift we need to account for the oscillation, so this height corresponds to the closest point of the oscillation. You can say that the real scanning distance is the closest point of the oscillation + A/2, where A (peak-to-peak amplitude), when describing the tip-height. However, from the computational point of view it makes more sense to refer to the closest point of oscillation in description, while clearly stating it. Finally, the real tip-sample distance is unknown, as any parametrization we provide, cannot ensure the exact match of short-range F(z) forces. This is even more pronounced, when the long-range forces are in the experiment._
 
 
 **Double Electrostatics moved [here](https://github.com/Probe-Particle/ppafm/wiki/Double-electrostatics)**
