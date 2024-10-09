@@ -138,6 +138,11 @@ The code expects, that your system is in the cell starting in 0,0,0, given by th
 **If not -- you have to specify:** `gridA`, `gridB` and `gridC` by hand (default values do not make any sense):
 - if you have a system that is periodic in _x_ and _y_ (surface) then adjust `gridA` and `gridB` with the exact lattice vector; `gridC` needs to have enough space about the atoms (as mentioned above).
 
+**Scan definitions**
+
+![](IMG/image_z_distance.png)
+
+
 **Double Electrostatics moved [here](https://github.com/Probe-Particle/ppafm/wiki/Double-electrostatics)**
 
 ## Results Example
