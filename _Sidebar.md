@@ -43,11 +43,13 @@
 
 [Setting simulation parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters)
 
-[Technical-details](https://github.com/Probe-Particle/ppafm/wiki/Technical-details)
+[Technical details](https://github.com/Probe-Particle/ppafm/wiki/Technical-details)
+
+[Differences between the CPU and GPU implementations](https://github.com/Probe-Particle/ppafm/wiki/Differences-between-the-CPU-and-GPU-implementations.)
 
 [Complex tip alias double probe particle](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle)
 
-[double-electrostatics](https://github.com/Probe-Particle/ppafm/wiki/Double-electrostatics)
+[Double-electrostatics](https://github.com/Probe-Particle/ppafm/wiki/Double-electrostatics)
 
 [Omitted KPFM approximations](https://github.com/Probe-Particle/ppafm/wiki/Omitted-KPFM-approximations)
 
