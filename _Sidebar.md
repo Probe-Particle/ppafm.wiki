@@ -45,7 +45,7 @@
 
 [Technical details](https://github.com/Probe-Particle/ppafm/wiki/Technical-details)
 
-[Differences between the CPU and GPU implementations](https://github.com/Probe-Particle/ppafm/wiki/Differences-between-the-CPU-and-GPU-implementations.)
+[Differences between the CPU and GPU implementations](https://github.com/Probe-Particle/ppafm/wiki/Differences-between-the-CPU-and-GPU-implementations)
 
 [Complex tip alias double probe particle](https://github.com/Probe-Particle/ppafm/wiki/Complex-Tip-alias-Double-Probe-Particle)
 
