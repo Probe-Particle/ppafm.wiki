@@ -21,6 +21,8 @@ Hover the mouse cursor over any parameter for a tooltip explaining the meaning o
 * The `Save parameters...` and `Load parameters...` buttons can be used for saving all of the parameters in the GUI into a `params.ini` file or loading all of the parameters from an existing file. The `params.ini` file is the format used by the [command-line interface to `ppafm`](https://github.com/Probe-Particle/ppafm/wiki/Params).
 * In case there are multiple OpenCL devices installed on the system, use the `-l` or `--list-devices` option to list available devices and choose the device using the `-d` or `--device` option with the device platform number as the argument.
 
+Note that the GPU version of ppafm used in the GUI is not identical in all features and details to the CPU version used in the command-line interface. The differences between the two versions are documented on [this page](https://github.com/Probe-Particle/ppafm/wiki/Differences-between-the-CPU-and-GPU-implementations).
+
 ## Starting a new simulation
 
 You can open files for a new simulation by clicking the `Open File...` button at the bottom. This opens a new dialogue where you can browse for the files. The number and type of input files depend on the type of force field you want to use for the simulation, which you can choose by clicking on one of the tabs. The different options are detailed below.
