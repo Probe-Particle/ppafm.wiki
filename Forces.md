@@ -151,3 +151,6 @@ Forces without the van der Waals component. This shows the discrepancy between F
 <img width="396" alt="H2O+CO_F-noVDW" src="https://github.com/user-attachments/assets/0a7c68db-f10c-43c3-b058-c95108fbc5bc">
 <img width="396" alt="He+CO_F-noVDW" src="https://github.com/user-attachments/assets/d656a15f-6007-4256-8eb5-8ff841c1686d">
 <img width="396" alt="Xe+CO_F-noVDW" src="https://github.com/user-attachments/assets/9d2b4c11-9ad0-4165-be03-85c77f1851cb">
+
+## Units:
+The code internal units for **force** is _eV/Angstrom_ and for **energy** is _eV_ . The conversion between eV to SI units is at the dF calculations.
