@@ -35,6 +35,7 @@
  - [Full-density based model](https://github.com/Probe-Particle/ppafm/wiki/Forces#full-density-based-model)
  - [D3-vdW](https://github.com/Probe-Particle/ppafm/wiki/Forces#dft-d3-vdw)
  - [DFT x L-J x D3-vdW](https://github.com/Probe-Particle/ppafm/wiki/Forces#comparison-of-dft-vs-original-l-j-vs-fdbm-d3-implementation)
+ - [Units](https://github.com/Probe-Particle/ppafm/wiki/Forces#units)
 
 [Command line interface](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface)
 
