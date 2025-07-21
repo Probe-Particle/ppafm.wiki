@@ -29,13 +29,13 @@ To enable pre-commit hooks, please do the following steps:
 1. Make sure you are in the root folder of the repository.
 2. Install ppafm with its development dependencies:
 ```bash
-$ pip install -e .[dev]
+pip install -e .[dev]
 ````
 Note the `-e` option that makes the installation editable: the installed `ppafm` package will read its files from the repository so that if the files are modified, the changes are reflected also in the installed package immediately.
 
 3. Install pre-commit:
 ```bash
-$ pre-commit install
+pre-commit install
 ```
 
 Once this is done, any time you run `git commit` - the pre-commit hooks will run automatically, acting on the files with staged changes.
