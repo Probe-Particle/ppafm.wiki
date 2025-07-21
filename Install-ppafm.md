@@ -12,13 +12,13 @@ The `ppafm-gui` application requires additional Python dependencies.
 These dependencies should be installed automatically when you install the `ppafm` package with the `opencl` option:
 
 ```bash
-$ pip install ppafm[opencl]
+pip install ppafm[opencl]
 ```
 
 On Linux systems (tested on Ubuntu), you also need to install PyQt5.
 
 ```bash
-$ sudo apt install python3-pyqt5
+sudo apt install python3-pyqt5
 ```
 
 Additionally, an OpenCL Installable Client Driver (ICD) for your compute device is required.
