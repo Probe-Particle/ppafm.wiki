@@ -24,7 +24,7 @@ For the minimal input without any electrostatics only atomic positions are neede
 * Currently also the _POSCAR_ or _CONTCAR_ from VASP can be used.
 
 If you have the possibility to calculate the electrostatic (= Hartree) potential using a DFT code, this should give you more precise results. At the moment 4 codes are supported: [_Fireball_](https://github.com/fireball-QMD), [_VASP_](https://www.vasp.at), [_FHI-AIMS_](https://aimsclub.fhi-berlin.mpg.de) and [_CP2K_](https://www.cp2k.org). (Using other codes shouldn't be a big problem, but beware of different units. Please write us if you are unsure, or you are running into problems.) The files can be used to provide everything - information about electrostatics, geometry, and cell. Look at the [**forcefield section**](https://github.com/Probe-Particle/ppafm/wiki#1-calculation-of-lennard-jones-and-electrostatic-forcefield-over-sample) for how to run the calculations using these. With these 4 codes, two input file types should be used:
-* `*.xsf` -- from _Fireball_ or _VASP_ (use [v2xsf](http://theory.chm.tu-dresden.de/~jk/software.html) to transfer `LOCPOT` into `LOCPOT.xsf`). Potential is in eV (same units as ppafm uses).
+* `*.xsf` -- from _Fireball_ or _VASP_ (use [v2xsf](https://github.com/jenskunstmann/xsfconvert) to transfer `LOCPOT` into `LOCPOT.xsf`). Potential is in eV (same units as ppafm uses).
 * `*.cube` -- from _FHI-AIMS_ or _CP2K_. Potential in Hartree. ppafm uses internal rescaling.
 * Please do not mix these workflow paths, otherwise, you can encounter problems with units.
 
