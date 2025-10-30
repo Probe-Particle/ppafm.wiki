@@ -5,6 +5,7 @@ The following features are currently not implemented for the GPU version:
 - Kelvin probe force microscopy (KPFM) simulations
 - Inelastic tunneling spectroscopy (IETS) simulations
 - Command-line interface (CLI)
+- Using a force field on a non-orthogonal grid. However, note that due to the interpolation (see below) the input grid can be also on a non-orthogonal grid.
 
 The following are currently not implemented for the CPU version:
 - Graphical user interface (GUI). However, note that you can save the `params.ini` file from the GUI to use in the CLI for the CPU version.
