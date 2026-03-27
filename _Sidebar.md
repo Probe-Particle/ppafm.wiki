@@ -24,6 +24,8 @@
 
 ## Other important Wiki pages:
 
+[On-line GUI](https://github.com/Probe-Particle/ppafm/wiki/On%E2%80%90line-GUI)
+
 [Install ppafm](https://github.com/Probe-Particle/ppafm/wiki/Install-ppafm)
 
 [PPAFM-GUI](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI)
