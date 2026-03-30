@@ -8,7 +8,7 @@ The main principle is illustrated in the following image:
 
 _The schematics illustrate all the forces acting on the relaxing probe particle (PP - blue ball), which represents the last atom of the flexible tip apex. Those forces are i) spring forces - representing the forces of the tip and keeping the PP below the last atom of the metallic tip-base (yellow ball); ii) Pauli repulsion and van der Waals attraction between the PP and fixed atoms of the substrate approximated by the Lennard-Jones potential; iii) Electrostatic forces between sample (calculated via DFT) and (monopole/dipole/quadrupole) charged PP (if PP/flexible tip apex is charged). A detailed description of the forces and differences between the [original paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.085421) and the current implementation are described [here](https://github.com/Probe-Particle/ppafm/wiki/Forces)_
 
-The code has a form of Python module which imports C/C++ library using `ctypes`. This way it should be very friendly to any further development and integration to other projects.
+The code has a form of Python module which imports C/C++ (**CPU**)library using `ctypes`. This way it should be very friendly to any further development and integration to other projects. The code has also **GPU** implementation ([details on implementation]()) and [**GUI**]() and browser based [**Web GUI**](https://github.com/Probe-Particle/ppafm/wiki/On%E2%80%90line-GUI)
 
 ## Quick start
 
