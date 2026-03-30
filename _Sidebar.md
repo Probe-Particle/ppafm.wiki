@@ -13,14 +13,16 @@
    - [Parameters](https://github.com/Probe-Particle/ppafm/wiki#note-on-parameters-in-paramsin)
  - [Results Example](https://github.com/Probe-Particle/ppafm/wiki#results-example)
  - [Naming in documentation](https://github.com/Probe-Particle/ppafm/wiki#notes-on-the-naming)
+ - [ppafm simulation models and implementations](https://github.com/Probe-Particle/ppafm/wiki#ppafm-simulation-models-and-implementations)
+ - [Other branches](https://github.com/Probe-Particle/ppafm/wiki#other-branches)
+ - [How It Works](https://github.com/Probe-Particle/ppafm/wiki#how-it-works)
+   - [Why Like This](https://github.com/Probe-Particle/ppafm/wiki#why-it-is-splitted-like-this-)
  - [References](https://github.com/Probe-Particle/ppafm/wiki#references)
    - [Main references](https://github.com/Probe-Particle/ppafm/wiki#main-references)
    - [OPLS Force Field](https://github.com/Probe-Particle/ppafm/wiki#opls-force-field)
    - [Quadrupole](https://github.com/Probe-Particle/ppafm/wiki#using-of-multipoles-quadrupole)
    - [Double Electrostatics](https://github.com/Probe-Particle/ppafm/wiki#double-electrostatics)
    - [Full-density based model](https://github.com/Probe-Particle/ppafm/wiki#full-density-based-model-to-be-updated)
- - [How It Works](https://github.com/Probe-Particle/ppafm/wiki#how-it-works)
-   - [Why Like This](https://github.com/Probe-Particle/ppafm/wiki#why-it-is-splitted-like-this-)
 
 ## Other important Wiki pages:
 
