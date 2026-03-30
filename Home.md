@@ -176,6 +176,36 @@ This splitting of the computation (first sampling of the force field on the grid
 * **It is faster** - if there are ~100 atoms of a sample, summing over each pairwise Lennard-Jones interaction, is much slower, than just interpolating the force field from the grid. Because the force evaluation is done several times for each voxel of the 3D scanning grid, it is more efficient to precompute it just once for each voxel, and then interpolate.
 * **It is more flexible and general** - Decoupling of the relaxation process and computation of the force field allows us to plug in any force field. The original motivation was to use an electrostatic force field obtained from a Hartree potential from a DFT calculation. However, it is not limited to that. We can plug in e.g. a derivative of the potential energy of the PP (i.e. Xe or CO ) obtained by scanning it in DFT code, in a similar way as Guo did in [JPC C  119, 3, 1483-1488 (2015)](http://pubs.acs.org/doi/abs/10.1021/jp511214e). The only limitation here is the computational cost of obtaining such a potential from an ab-initio calculation.
 
+## ppafm simulation models and implementations
+
+Since 2014 ppafm developed into the toolbox of various methodologies adjusted for a particular use case.
+
+1. **CPU version:** - Original implementation using Python & C/C++.
+It can simulate a typical AFM experiment (3D stack of AFM images) in a matter of a few minutes.
+It is the base version for the development of new features and methodology.
+All available simulation models are implemented in this version, including:
+   1. **Point charge electrostatics + Lennard-Jones:** Original fully classical implementation allows the user to set up calculation without any ab initio input by specifying atomic positions, types and (optionally) charges.
+   1. **Hartree-potential electrostatics + Lennard-Jones:** Electrostatics is considerably improved by using Hartree potential from DFT calculation and using the Quadrupole model for CO-tip.
+   We found this crucial to properly simulate polar molecules (e.g. H2O clusters, carboxylic acids, PTCDA) which exhibit strong electrostatic distortions of AFM images.
+   1. **Hartree-potential electrostatics + Density overlap:** Further accuracy improvement is achieved when Pauli repulsion between electron shells of atoms is modelled by the overlap between electron density of tip and sample.
+   This repulsive term replaces the repulsive part of Lennard-Jones while the attractive part (C6) remains.
+   This modification considerably improves especially the simulation of molecules with electron pairs (-NH-, -OH, =O group), triple bonds and other strongly concentrated electrons.
+1. **GPU version:** - Version specially designed for the generation of training data for machine learning.
+Implementation using `pyOpenCL` can parallelize the evaluation of forcefield and relaxation of probe-particle positions over hundreds or thousands of stream processors of the graphical accelerator.
+The further speed-up is achieved by using hardware-accelerated trilinear interpolation of 3D textures available in most GPUs.
+This allows simulating 10-100 AFM experiments per second on consumer-grade desktop GPU.
+_GPU version is designed to work in collaboration with machine-learning software for AFM (https://github.com/SINGROUP/ASD-AFM) and use various generators of molecular geometry._
+1. **GUI @ GPU** - The speed of GPU implementation enables interactive GUI where AFM images of molecules can be updated on the fly (<<0.1s) on a common laptop computer, while the user is editing molecular geometry or parameters of the tip.
+This provides an invaluable tool, especially for experimentalists trying to identify and interpret the structure and configuration of molecules in experiments on the fly while running the experiment.
+
+## Other branches
+
+* **master_backup** is the old `master` branch that was recently significantly updated and named `main`.
+For users who miss the old master branch, we provided a backup copy.
+However, this version is very old and its use is discouraged.
+* **PhotonMap** implements the latest developments concerning sub-molecular scanning probes combined with Raman spectroscopy (TERS) and fluorescent spectroscopy (LSTM).
+* **complex_tip** is a modification of the Probe-Particle Model with 2 particles that allows a better fit to experimental results at the cost of additional fitting parameters.
+
 
 ## References:
 
