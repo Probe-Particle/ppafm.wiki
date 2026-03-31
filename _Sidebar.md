@@ -55,7 +55,7 @@
 
 [Double-electrostatics](https://github.com/Probe-Particle/ppafm/wiki/Double-electrostatics)
 
-[Omitted KPFM approximations](https://github.com/Probe-Particle/ppafm/wiki/Omitted-KPFM-approximations)
+[discontinued development](https://github.com/Probe-Particle/ppafm/wiki/non%E2%80%90continued-development)
 
 ## Related codes:
 
