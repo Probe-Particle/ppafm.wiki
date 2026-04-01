@@ -138,6 +138,10 @@ The code expects, that your system is in the cell starting in 0,0,0, given by th
 **If not -- you have to specify:** `gridA`, `gridB` and `gridC` by hand (default values do not make any sense):
 - if you have a system that is periodic in _x_ and _y_ (surface) then adjust `gridA` and `gridB` with the exact lattice vector; `gridC` needs to have enough space about the atoms (as mentioned above).
 
+- In reality, a probe particle cannot approach the sample closer than ~3.5-4.0 Å (because the van der Waals radius of most atoms is typically 1.5-2.0 Å). For this reason, we do not want to sample a region closer than 1.0-2.0 Å to the molecule where the Pauli repulsion would be extremely high, and where quantum mechanical interactions (chemical force) would be important.
+
+- The region of scanning (`scanMax`, `scanMin`) is defined as the position of the tip apex (not the probe particle). This means that the probe particle can be outside the sampled forcefield grid. The real position of the probe particle (i.e., the point where the force is interpolated from the forcefield grid) is shifted from this position by a considerable distance (~4.0 Å). For example, at the beginning of each tip approach, the shift is `r0Probe` (relaxation is negligible).
+
 **Scan definitions**
 
 ![](IMG/image_z_distance.png)
