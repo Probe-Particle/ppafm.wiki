@@ -39,6 +39,31 @@ The electrostatics of the metal tip-base can be represented via two metal (Cu) a
     scanMax          20.0   20.0    19.0      # end of scanning (x,y,z)
     Amplitude 1.0                             # [Å] oscilation amplitude for conversion Fz->df
 
+## Notes on heights:
+
+The heights of the outputted images seem to be correct (starting from z component of scanMin + Amplitude/2.0) but in the datafile df.xsf and df_vec.npy, the origin is not matching.
+
+In the dev branch (PP), both of these exported datasets seem to match.
+
+## more details
+
+in params.ini:
+
+> scanMin 0.0 0.0 26.4
+> scanMax 26.53199 25.530419 30.4
+> Amplitude 1.4
+
+i would expect the heights to start at 26.4+1.4/2 = 27.1
+
+When I do plot_results.py --df, the outputted images do start from that height, it is correct.
+
+But when i output the datafiles with plot_results.py --save_df, the heights are different. The outputted 'lvec' data is then (first line origin and 3 bottom lines are the cell)
+
+> array([[ 0.       ,  0.       , 23.4231254],
+>        [26.53199  ,  0.       ,  0.       ],
+>        [ 0.       , 25.530419 ,  0.       ],
+>        [ 0.       ,  0.       ,  4.       ]])
+
 
 ## References:
 
