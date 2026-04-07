@@ -1,9 +1,16 @@
+# Overview:
+
+
+# General notes
 Simulation parameters to ppafm can be set in multiple ways:
 
 * Using command line arguments of the scripts.
 * Using the `params.ini/params.toml` file put in the simulation folder. If no such file is provided, the [defaults](https://github.com/Probe-Particle/ppafm/blob/main/ppafm/common.py) are used (see `PpafmParameters` class).
+    - Any line in the `params.ini` file can be commented on by using `# ` (ideally with space).
 
+**We strongly recommend keeping all the parameters for the calculations (mainly multipole = `tip`, `sigma`, `PBC` and the second multipole = `tip_base`) in the `params.ini` instead of using flags.**
 
+# Tables
 In the table below we list all accepted parameters.
 
 The parameter types stand for
@@ -96,3 +103,78 @@ The Giessibl's Formula is used to perform the conversion.
 | permit       | `0.00552634959` | `real`  | (e^2)/(eV·Ångström) |  Vacuum permittivity. |
 | Vrange       |   `0.0`         | `real`  | Volts |  Range of voltages within which the LCPD parabolas are calculated in KPFM. The default 0.0 means implies that no KPFM will be performed. |
 | Vbias       |   `0.0`         | `real`  | Volts |  TBC |
+
+
+
+
+
+
+
+
+# Additional notes
+
+## Note on parameters in `params.in`:
+
+* Multipole (dipole, quadrupole) charge **is not** multipole moment. Dipole moment can be calculated as `charge * sigma [e*Å]`; quadrupole moment is `charge * sigmaˆ2 [e*Åˆ2]`.
+
+* CO quadrupole charge varies from -0.05 to -0.30 (using sigma = 0.71 or 0.7) depending on the experiment.
+
+* Stiffness of 0.24-0.25 N/m (`stiffness 0.24 0.24 20.0`) is mostly used for CO-tips ([Nat. Commun. 7, 11560 (2016)](https://www.nature.com/articles/ncomms11560)).
+
+* `gridN` can be assigned automatically (commented or missing in `params.ini`) with a division of 0.1 A. 
+
+* The scanning height is referred to the position of _the last atom of the metal tip-base_. The equilibrium position of the PP is then by `r0Probe`-z component lower. (4Å is default; e.g. in [Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251) and [ACS Nano 12, 5274−5283 (2018)](https://pubs.acs.org/doi/10.1021/acsnano.7b08997) 3Å were used.) More on this is explained in [Scan definitions]()
+
+* If in IETS you get many negative frequencies, try to change the scanning grid or `gridN`. There are always a few negative energies, especially at really close distances.
+
+* `PBC` affects only calculations of LJ potential. The code is always periodic from the nature of its design: `PBC False` means `nPBC 0 0 0` ; `PBC True` means read `nPBC` parameter.
+
+* `nPBC` affects only calculations of LJ potential -- how many cells around the original one are used for LJ force-field calculation. The last number plays no role. The total amount of cells is given by (nPBC(x).2+1).(nPBC(y).2+1) and the final geometry is always centered in the original geometry as given in the input file. `nPBC 0 0 0` means only the original cell;  `nPBC 1 1 1` 3x3 cells around the original one and so on. See the image below for a graphical representation.
+
+![](IMG/nPBC_PP.png)
+
+### Cell definitions
+
+The code expects, that your system is in the cell starting in 0,0,0, given by the 3 lattice vectors - each of them is a row: **1st** is `gridA`; **2nd** `gridB` and the **last** one is `gridC` (normally 0. 0. _height of cell_ ) - basically the same strategy as in [ASE](https://wiki.fysik.dtu.dk/ase/index.html):
+- For example, if your system has the centre of mass at 0,0,0 you can run into problems (sometimes problems with FHI-aims).
+- Or if your geometry is below 0 in _z_ then the atoms are not captured properly, regardless of stated `PBC` or `nPBC`. 
+- it is also good practice to leave enough space above the top-most atoms in the _z_ direction: 15 Angstrom is pretty safe.
+- which leads to another good practice to shift the system to a lower part of your cell.
+
+**If you are using Hartree potential (xsf or cube files)**; Then you do not need to care about these - the points of the grid are the same as in those files with potential.
+- If you want better (more dense) spacing or larger cell, then you need to redo your DFT calculations with adjusted parameters.
+
+**If not -- you have to specify:** `gridA`, `gridB` and `gridC` by hand (default values do not make any sense):
+- if you have a system that is periodic in _x_ and _y_ (surface) then adjust `gridA` and `gridB` with the exact lattice vector; `gridC` needs to have enough space about the atoms (as mentioned above).
+
+- In reality, a probe particle cannot approach the sample closer than ~3.5-4.0 Å (because the van der Waals radius of most atoms is typically 1.5-2.0 Å). For this reason, we do not want to sample a region closer than 1.0-2.0 Å to the molecule where the Pauli repulsion would be extremely high, and where quantum mechanical interactions (chemical force) would be important.
+
+- The region of scanning (`scanMax`, `scanMin`) is defined as the position of the tip apex (not the probe particle). This means that the probe particle can be outside the sampled forcefield grid. The real position of the probe particle (i.e., the point where the force is interpolated from the forcefield grid) is shifted from this position by a considerable distance (~4.0 Å). For example, at the beginning of each tip approach, the shift is `r0Probe` (relaxation is negligible).
+
+### Scan definitions
+
+![](IMG/image_z_distance.png)
+_The estimation of appropriate scan height for forces. Be aware that for the frequency shift we need to account for the oscillation, so this height corresponds to the closest point of the oscillation. You can say that the real scanning distance is the closest point of the oscillation + A/2, where A (peak-to-peak amplitude), when describing the tip-height. However, from the computational point of view it makes more sense to refer to the closest point of oscillation in description, while clearly stating it. Finally, the real tip-sample distance is unknown, as any parametrization we provide, cannot ensure the exact match of short-range F(z) forces. This is even more pronounced, when the long-range forces are in the experiment._
+
+## Further outputs from `ppafm-plot-results`
+
+The z-component of the force acting on the tip can be plotted into `Fz_???.png` files by using the `--Fz` flag. (Second electrostatics is not taken into account in the plotted force!)
+
+The IETS signal (as calculated in [PRL 113, 226101 (2014)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.226101), that means using variation of CO frustrated translation peak energy approximation, see [PRL 119, 166001 (2017)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.166001) for more details) will be calculated and plotted via applying `--iets=M,V,W` flag, where: M - PP mass [a.u.]; V - bias offset [eV]; W - peak width [eV].
+
+Both of these quantities can be printed into `*.xyz` files by means of the `--WSxM` flag.
+
+**Optional flags:**
+
+ - `--cbar`: adds a color bar with absolute numbers to the `*.png` images.   
+ - `--atoms`: adds a position of atoms saved in `input_plot.xyz` into the plotted `*.png` images.   
+ - `--bonds`: adds also lines in between close-by atoms ...
+ - `--no_int`: allows for plotting of images without any interpolation between pixels
+
+You can also speed up the calculations and spare approx. 1/2 of your disc memory by using `--npy` behind all the scripts. It will save all your intermediate data into "machine-readable" `*.npy` files, which on the other hand are inconvenient for debugging.
+
+There are also other flags, that are connected with other developments. For example, see [KPFM approximations here](https://github.com/Probe-Particle/ppafm).
+
+
+
+
