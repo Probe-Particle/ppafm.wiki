@@ -9,7 +9,7 @@
     - [Conversion parameters Fz -> df](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#conversion-parameters-fz-df)
     - [Plotting parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#plotting--conversions-parameters)
     - [KPFM parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#kpfm-parameters)
- - [Additional notes]https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#additional-notes
+ - [Additional notes](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#additional-notes)
     - [note on parameters in `params.ini`](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#note-on-parameters-in-paramsini)
          - [cell definitions](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#cell-definitions)
          - [scan definitions](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#scan-definitions)
