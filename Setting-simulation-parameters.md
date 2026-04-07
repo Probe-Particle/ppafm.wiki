@@ -77,7 +77,7 @@ The parameter types stand for
 | Parameter    | Default value | Type      | Units      |  Description |
 |--------------|---------------|-----------|------------|--------------|
 | scanStep     | `[0.10, 0.10, 0.10]` | `list(real)` | Ångström | Sampling step of 3D volume of resulting AFM Force data grid. |
-| scanMin      | `[0.0, 0.0, 5.0]` | `list(real)`    | Ångström | The start of scanning volume grid relative to sample coordinates. Normally you start max(sample_atom)_z+rProbe_z + 2.8 or even higher. | 
+| scanMin      | `[0.0, 0.0, 5.0]` | `list(real)`    | Ångström | The start of scanning volume grid relative to sample coordinates. Detailed description [here](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#scan-definitions). Normally you start max(sample_atom)_z+rProbe_z + 2.8 or even higher. | 
 | scanMax      | `[20.0, 20.0, 8.0 ]` | `list(real)` | Ångström | The end of scanning volume grid relative to sample coordinates. |
 | scanTilt     | `[0.0, 0.0, -0.1]` | `list(real)`   | Ångström | Tip oscillation direction when `tiltedScan==True`. |
 | tiltedScan   | `False` | `bool` | - |Optionally, the tip can oscillate in a tilted direction (e.g. in Lateral-mode AFM). |
