@@ -4,6 +4,11 @@
  - [Tables](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#tables)
     - [Force field grid parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#force-field-grid-parameters)
     - [Force field model parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#force-field-model-parameters)
+    - [Tip parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#tip-parameters)
+    - [Scan parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#scan-parameters)
+    - [Conversion parameters Fz -> df](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#conversion-parameters-fz-df)
+    - [Plotting parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#plotting--conversions-parameters)
+    - [KPFM parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#kpfm-parameters)
 
 # General notes
 Simulation parameters to ppafm can be set in multiple ways:
