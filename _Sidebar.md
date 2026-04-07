@@ -43,9 +43,9 @@
 
 [Command line interface](https://github.com/Probe-Particle/ppafm/wiki/Command-line-interface)
 
-[For Developers](https://github.com/Probe-Particle/ppafm/wiki/For-Developers)
-
 [Setting simulation parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters)
+
+[For Developers](https://github.com/Probe-Particle/ppafm/wiki/For-Developers)
 
 [Technical details](https://github.com/Probe-Particle/ppafm/wiki/Technical-details)
 
