@@ -9,6 +9,11 @@
     - [Conversion parameters Fz -> df](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#conversion-parameters-fz-df)
     - [Plotting parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#plotting--conversions-parameters)
     - [KPFM parameters](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#kpfm-parameters)
+ - [Additional notes]https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#additional-notes
+    - [note on parameters in `params.ini`](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#note-on-parameters-in-paramsini)
+         - [cell definitions](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#cell-definitions)
+         - [scan definitions](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#scan-definitions)
+    - [Further outputs from ppafm plot results](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#further-outputs-from-ppafm-plot-results)
 
 # General notes
 Simulation parameters to ppafm can be set in multiple ways:
@@ -115,14 +120,9 @@ The Giessibl's Formula is used to perform the conversion.
 
 
 
-
-
-
-
-
 # Additional notes
 
-## Note on parameters in `params.in`:
+## Note on parameters in `params.ini`:
 
 * Multipole (dipole, quadrupole) charge **is not** multipole moment. Dipole moment can be calculated as `charge * sigma [e*Å]`; quadrupole moment is `charge * sigmaˆ2 [e*Åˆ2]`.
 
@@ -132,7 +132,7 @@ The Giessibl's Formula is used to perform the conversion.
 
 * `gridN` can be assigned automatically (commented or missing in `params.ini`) with a division of 0.1 A. 
 
-* The scanning height is referred to the position of _the last atom of the metal tip-base_. The equilibrium position of the PP is then by `r0Probe`-z component lower. (4Å is default; e.g. in [Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251) and [ACS Nano 12, 5274−5283 (2018)](https://pubs.acs.org/doi/10.1021/acsnano.7b08997) 3Å were used.) More on this is explained in [Scan definitions]()
+* The scanning height is referred to the position of _the last atom of the metal tip-base_. The equilibrium position of the PP is then by `r0Probe`-z component lower. (4Å is default; e.g. in [Nano Lett. 16, pp 1974–1980 (2016)](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.5b05251) and [ACS Nano 12, 5274−5283 (2018)](https://pubs.acs.org/doi/10.1021/acsnano.7b08997) 3Å were used.) More on this is explained in [Scan definitions](https://github.com/Probe-Particle/ppafm/wiki/Setting-simulation-parameters#scan-definitions)
 
 * If in IETS you get many negative frequencies, try to change the scanning grid or `gridN`. There are always a few negative energies, especially at really close distances.
 
