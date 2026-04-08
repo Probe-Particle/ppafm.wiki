@@ -143,12 +143,12 @@ The essential script and last part for the simulation which loads the calculated
 ## Controlling logging level
 The ppafm code prints out various pieces of information during execution. While the default output options are adequate for most users, the level and format of information output can be controlled by setting the following environment variables:
 
-| Variable                | Explanation                                                                                                                                                                                                                                                                                                                                                                                                           | Example                                                                                         |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `PPAFM_LOG_LEVEL`      | Controls the logging level. The possible values follow the [Python logging levels](https://docs.python.org/3/library/logging.html#levels): `DEBUG`, `INFO`, `WARNING`,  and `ERROR`. The default level is `INFO`.                                                                                                                                                                                                     | `PPAFM_LOG_LEVEL=WARNING` only outputs warnings and errors                                      |
-| `PPAFM_LOG_PATH`        | Path of the file where the log is printed. By default prints to terminal stdout.                                                                                                                                                                                                                                                                                                                                      | `PPAFM_LOG_PATH=example.log`                                                                      |
+| Variable | Explanation | Example |
+| -------- | ----------- | ------- |
+| `PPAFM_LOG_LEVEL`       | Controls the logging level. The possible values follow the [Python logging levels](https://docs.python.org/3/library/logging.html#levels): `DEBUG`, `INFO`, `WARNING`,  and `ERROR`. The default level is `INFO`. | `PPAFM_LOG_LEVEL=WARNING` only outputs warnings and errors |
+| `PPAFM_LOG_PATH`        | Path of the file where the log is printed. By default (when not set) prints to terminal stdout. | `PPAFM_LOG_PATH=example.log` |
 | `PPAFM_LOG_FORMAT`      | Format of printed log messages. Uses the standard format for [Python log format attributes](https://docs.python.org/3/library/logging.html#logrecord-attributes). By default only the plain message is printed for info level messages or "WARNING/ERROR: message" for more severe levels, or if the log level is at DEBUG then more detailed message with timestamp and the originating module name is printed. | `PPAFM_LOG_FORMAT="%(asctime)s - %(message)s"` prints a timestamp in front of each log message. |
-| `PPAFM_LOG_PERFORMANCE` | Controls whether to print additional timing info for benchmarking. Mostly used for debugging by developers. Setting any value to the variable enables the log.                                                                                                                                                                                                                                                        | `PPAFM_LOG_PERFORMANCE=1`                                                                       |
+| `PPAFM_LOG_PERFORMANCE` | Controls whether to print additional timing info for benchmarking. Mostly used for debugging by developers. Setting any value to the variable enables the log. | `PPAFM_LOG_PERFORMANCE=1` |
 
 Example of controlling the log in a script:
 ```bash
@@ -162,7 +162,7 @@ ppafm-plot-results -k 0.5 -q -0.05
 ```
 
 > [!NOTE]
-> The logging feature is not quite complete yet. Only the messages originating in the Python code are controlled by the logging system, while message from the C++ backend still always go to stdout. If you want to filter out the backend prints, you can set the log path to a file and send stdout to devnull, e.g.:
+> The logging feature is not quite complete yet. Only the messages originating in the Python code are controlled by the logging system, while messages from the C++ backend still always go to stdout. If you want to filter out the backend prints, you can set the log path to a file and send stdout to devnull, e.g.:
 > ```bash
 > PPAFM_LOG_PATH=example.log ./run.sh > /dev/null
 > ```
