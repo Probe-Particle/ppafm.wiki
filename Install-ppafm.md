@@ -5,7 +5,7 @@ The standard way of installing ppafm is to use `pip`:
 pip install ppafm
 ```
 This should install the package and all its dependencies.
-The approach should work in most cases on all platforms. If you run into problems on MAC, skip to [here]().
+The approach should work in most cases on all platforms. If you run into problems on MAC, skip to [here](https://github.com/Probe-Particle/ppafm/wiki/Install-ppafm#mac).
 
 ## Enable GPU/GUI support
 The `ppafm-gui` application requires additional Python dependencies.
