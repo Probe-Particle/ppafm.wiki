@@ -55,7 +55,7 @@ pip install ppafm[opencl]
 
 ## MAC
 
-As for August 2026, the only known way, how to run ppafm on the MAC M platform is through conda, with the current `environment.yml` file:
+As for August 2026, the only known way, how to run ppafm on the Apple M platform is through conda, with the current `environment.yml` file:
 ```
 name: ppafm-mac
 
