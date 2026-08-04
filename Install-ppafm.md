@@ -5,7 +5,7 @@ The standard way of installing ppafm is to use `pip`:
 pip install ppafm
 ```
 This should install the package and all its dependencies.
-The approach should work in most cases on all platforms.
+The approach should work in most cases on all platforms. If you run into problems on MAC, skip to [here]().
 
 ## Enable GPU/GUI support
 The `ppafm-gui` application requires additional Python dependencies.
@@ -52,6 +52,57 @@ pip install ppafm[opencl]
 conda install pyqt -c conda-forge
 pip install ppafm[opencl]
 ```
+
+## MAC
+
+As for August 2026, the only known way, how to run ppafm on the MAC M platform is through conda, with the current `environment.yml` file:
+```
+name: ppafm-mac
+
+channels:
+  - conda-forge
+
+dependencies:
+  - clangxx_osx-arm64=22.1.8 # clang++-22 necessary for comlilation on MAC
+  - llvm-openmp=22.1.8 # clang++-22 necessary for comlilation on MAC
+  - make=4.4.1
+  - python=3.12.13
+  - numpy=2.4.6
+  - scipy=1.17.1
+  - matplotlib=3.10.9
+  - tomli=2.4.1
+  - pyopencl=2026.1.1
+  - ocl_icd_wrapper_apple=1.0.0
+  - pip=26.1.2
+  - pip:
+    - pyqt5
+```
+Then follow this procedure, including :
+```
+conda env create --file environment.yml
+conda activate ppafm-max
+git clone https://github.com/Probe-Particle/ppafm.git
+cd ppafm
+pip install . -e
+```
+While this install the python libraries, the C++ libraries needs to be compiled. This needs to change the 
+```
+cd ppafm/cpp
+nano Makefile # or use whichever preferred editor
+```
+Change the `g++` compilers on lines 1 and 2 to `clang++-22` and then compile the C++ libraries by:
+```
+make all
+```
+Check if everything is working by trying `ppafm-generate-ljff`. Which should end with an error message of missing input file (rather than non-compiled libraries, which leads to wrong compilation).
+
+This make the all CPU/C++ and python code working. If you want to use the OpenCL version running or want to use the GUI, you need to change the path in the OCL library, starting from the last point:
+```
+cd ../ocl/cl
+pwd
+nano FF.cl # or use whichever preferred editor
+```
+And add the full way from the pwd command to the ["splines.cl"](https://github.com/Probe-Particle/ppafm/blob/f37a09bb4fcab8e2e2ac8c36dd3f2d9d901abd06/ppafm/ocl/cl/FF.cl#L15) . Check if everything is working by trying `ppafm-gui`.
 
 # Using Docker
 
