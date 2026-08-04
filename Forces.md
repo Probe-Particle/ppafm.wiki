@@ -99,6 +99,9 @@ The Pauli force field from the FDBM can be calculated in the ppafm CLI by using 
 ppafm-conv-rho -s sample/CHGCAR.xsf -t tip/CHGCAR.xsf -B 1.0 -E
 ```
 where we provide the sample electron density using the `-s` option and the tip electron density using the `-t` option. Both densities, `sample/CHGCAR.xsf` and `tip/CHGCAR.xsf`, must be defined for the same unit cell geometry. The value of the $\beta$-exponent is set with the `--Bpauli`/`-B` option. The output force field is saved in the three files `FFpauli_{x,y,z}.xsf` for each of the spatial directions. Also note that we have to subsequently call the `ppafm-relaxed-scan` with the `--noLJ` option to use the Pauli from the separate files as well as `--Apauli` to set the value of the $A$-parameter.
+
+There are few differences in the GPU implementation, summarized [here](https://github.com/Probe-Particle/ppafm/wiki/Differences-between-the-CPU-and-GPU-implementations). 
+
 ### DFT-D3 vdW
 
 In their implementation of the FDBM, Ellner et al. chose to use the DFT-D3 instead of Lennard-Jones vdW interaction to accompany the Pauli interaction. Following this choice, the DFT-D3 energy/force calculation is also implemented in ppafm, specifically in the [Becke-Johnson damping](https://doi.org/10.1063/1.2065267) form:
