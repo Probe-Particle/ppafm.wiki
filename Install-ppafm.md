@@ -76,6 +76,7 @@ dependencies:
   - pip=26.1.2
   - pip:
     - pyqt5
+    - reikna
 ```
 Then follow this procedure, including :
 ```
