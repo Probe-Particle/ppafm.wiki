@@ -55,7 +55,7 @@ pip install ppafm[opencl]
 
 ## MAC
 
-As for August 2026, the only known way, how to run ppafm on the Apple M platform is through conda, with the current `environment.yml` file:
+As for September 2026 (after PR #399 is merged), the most common way, how to run ppafm on the Apple M platform is through **conda*** and manual compilation of C/C++ libraries. However, the conda installation with the current `environment.yml` file also support acceleration through OpenCL:
 ```
 name: ppafm-mac
 
@@ -86,24 +86,12 @@ git clone https://github.com/Probe-Particle/ppafm.git
 cd ppafm
 pip install . -e
 ```
-While this install the python libraries, the C++ libraries needs to be compiled. This needs to change the 
+While this install the python libraries, the C++ libraries needs to be compiled. This can be done through: 
 ```
 cd ppafm/cpp
-nano Makefile # or use whichever preferred editor
+make Mall
 ```
-Change the `g++` compilers on lines 1 and 2 to `clang++-22` and then compile the C++ libraries by:
-```
-make all
-```
-Check if everything is working by trying `ppafm-generate-ljff`. Which should end with an error message of missing input file (rather than non-compiled libraries, which leads to wrong compilation).
-
-This make the all CPU/C++ and python code working. If you want to use the OpenCL version running or want to use the GUI, you need to change the path in the OCL library, starting from the last point:
-```
-cd ../ocl/cl
-pwd
-nano FF.cl # or use whichever preferred editor
-```
-And add the full way from the pwd command to the ["splines.cl"](https://github.com/Probe-Particle/ppafm/blob/f37a09bb4fcab8e2e2ac8c36dd3f2d9d901abd06/ppafm/ocl/cl/FF.cl#L15) . Check if everything is working by trying `ppafm-gui`.
+This should install the C/C++ libraries using `clang++25`. Please check if everything is running through trial of some [examples](https://github.com/Probe-Particle/ppafm/tree/main/examples). 
 
 # Using Docker
 
@@ -138,7 +126,9 @@ Here `<ppafm command>` stands for any of the standard scripting commands in ppaf
 
 This type of installation is handy for development, in that case, please also check our [development wiki pages](https://github.com/Probe-Particle/ppafm/wiki/For-Developers).
 To compile the code from the source you need a C++ compiler - Install dependencies:
-* Linux/MacOS: Install `g++` and `make`. On Ubuntu, for example, `sudo apt install g++ make`. See [lower](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions#notes-on-different-platforms) for additional instructions, if you have problems.
+* Linux: Install `g++` and `make`. On Ubuntu, for example, `sudo apt install g++ make`. See [lower](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions#notes-on-different-platforms) for additional instructions, if you have problems.
+
+* MacOS: Try to follow the **Linux** installation above. If you have problems with the `g++` version, please check the [**conda** installation](https://github.com/Probe-Particle/ppafm/wiki/Install-ppafm#mac).
 
 * Windows: Install Visual Studio Build Tools: https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022. Make sure to check the "Desktop development with C++" option during the installation. Launch the newly-installed `x64 Native Tools Command Prompt for VS 2022` and run the following commands inside this prompt.
 
@@ -197,13 +187,12 @@ Note for `zsh` users: attempting to install the GPU version with `pip install pp
 ## MacOS
 
 The basic installation should work without problems on Intel MACs.
-However, for the more recent ARM processors you need to have the build dependencies installed on your system (see above).
+However, for the more recent ARM or apple M processors you need to have the build dependencies installed on your system (see above).
 Support for the GPU version [is not guaranteed](https://github.com/Probe-Particle/ppafm/wiki/PPAFM-GUI#macos-support).
 
 **Building from the source - additional instructions:**
 If the original `g++` compiler doesn't compile the code (e.g. `1.0d` is not recognized) - consider updating it.
-If you do not have _sudo_ rights to update your system, please try to get a new compiler through [anaconda](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions#anaconda) or through [homebrew](https://brew.sh/).
-You might also use [this script](https://gist.github.com/skyl/36563a5be809e54dc139) to install Homebrew with no sudo rights.
+If you do not have _sudo_ rights to update your system, please try to get a new compiler through [anaconda](https://github.com/Probe-Particle/ppafm/wiki/Additional-installation-instructions#anaconda) and [anaconda MAC installation procedure](https://github.com/Probe-Particle/ppafm/wiki/Install-ppafm#mac) or through [homebrew](https://brew.sh/) as [sudo rights are not necessary](https://docs.brew.sh/Installation).
 
 ## Windows
 
