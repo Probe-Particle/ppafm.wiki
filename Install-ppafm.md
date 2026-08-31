@@ -33,9 +33,9 @@ On Ubuntu:
 You can install `ppafm` with [Anaconda](https://www.anaconda.com/).
 For that, we highly recommend creating a dedicated environment:
 ```
-conda create -n ppafm python=3.11
+conda create -n ppafm python=3.14
 ```
-You can optionally modify the environment name (`ppafm`) and Python version (`3.11`).
+You can optionally modify the environment name (`ppafm`) and Python version (`3.14`).
 
 Next, activate the environment, and install ppafm:
 ```
@@ -55,7 +55,7 @@ pip install ppafm[opencl]
 
 ## MAC
 
-As for September 2026 (after PR #399 is merged), the most common way, how to run ppafm on the Apple M platform is through **conda*** and manual compilation of C/C++ libraries. However, the conda installation with the current `environment.yml` file also support acceleration through OpenCL:
+As for September 2026 (after PR #399 is merged), the most common way, how to run ppafm on the Apple M platform is through anaconda environment and manual compilation of C/C++ libraries. However, the conda installation with the current `environment.yml` file also support acceleration through OpenCL:
 ```
 name: ppafm-mac
 
